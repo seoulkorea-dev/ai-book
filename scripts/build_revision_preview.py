@@ -75,15 +75,15 @@ def build_chapter(source, titles):
     assert not re.search(r'<h[23][^>]*>참고 (자료|문헌)</h[23]>', body), f"Chapter {num}: references belong in appendix"
     shell = TEMPLATE.read_text(encoding="utf-8")
     def citation(m):
-        n = CITATIONS[m[1]]
-        return f'<sup class="cite"><a href="../../appendix/references.html#bib-{n}">{n}</a></sup>'
+        n = REFERENCE_ORDER[CITATIONS[m[1]]]
+        return f'<sup class="cite"><a href="../appendix/references.html#bib-{n}">{n}</a></sup>'
     body = re.sub(r'<sup class="cite" data-ref="([^"]+)"></sup>', citation, body)
     nav = "\n".join(f'<li><a href="#{ident}">{title}</a></li>' for ident, title in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', body))
-    note = '<p class="preview-note" style="color:#625D52;font-size:14px">개정 집필 검토본 · 최종 출판 검수 전 · 20261206-r8</p>'
-    shell = shell.replace("20261206-r5", "20261206-r8")
+    note = '<p class="preview-note" style="color:#625D52;font-size:14px">개정 집필 검토본 · 최종 출판 검수 전 · 20261206-r9</p>'
+    shell = shell.replace("20261206-r5", "20261206-r9").replace('href="../../index.html"', 'href="../index.html"')
     shell = re.sub(r"<title>.*?</title>", f"<title>Chapter {num} {titles[num]} | 개정 검토본</title>", shell)
     items = "".join(f'<li><a href="ch{i:02d}.html"' + (' aria-current="page"' if i == num else "") + f'>Chapter {i} {title}</a></li>' for i, title in titles.items())
-    shell = re.sub(r'(<nav class="sidenav"[^>]*>.*?<ul>).*?(</ul></nav>)', lambda m:m[1]+items+'<li><a href="../../index.html">기존 원고 목차</a></li>'+m[2], shell, count=1, flags=re.S)
+    shell = re.sub(r'(<nav class="sidenav"[^>]*>.*?<ul>).*?(</ul></nav>)', lambda m:m[1]+items+'<li><a href="../index.html">머리말·전체 목차</a></li><li><a href="../epilogue.html">마치며</a></li><li><a href="../appendix/prompts.html">부록 1. 프롬프트 예문</a></li><li><a href="../appendix/terms.html">부록 2. 용어 풀이</a></li><li><a href="../appendix/references.html">부록 3. 참고 자료</a></li>'+m[2], shell, count=1, flags=re.S)
     covers = (divider("Part", *PARTS[num]) if num in PARTS else "") + divider("Chapter", num, titles[num], SUBTITLES[num])
     html = re.sub(r'<article>.*?</article>', lambda _: covers+'<article>'+note+'\n'+body+'\n</article>', shell, count=1, flags=re.S)
     assert html.count('class="book-divider ') == (2 if num in PARTS else 1)
@@ -94,6 +94,57 @@ def build_chapter(source, titles):
         assert len(re.findall(r'<svg\b', html)) == 2
     assert len(re.findall(r'<svg\b', html)) >= 1, f"Chapter {num}: missing figure"
     return html
+
+
+def supplementary_page(body, title, depth, titles):
+    prefix = "../" * depth
+    relative = "" if depth == 1 else "../"
+    nav = '<li><a href="'+relative+'index.html">머리말·전체 목차</a></li>'
+    nav += "".join(f'<li><a href="{relative}chapters/ch{i:02d}.html">Chapter {i} {escape(t)}</a></li>' for i,t in titles.items())
+    nav += f'<li><a href="{relative}epilogue.html">마치며</a></li>'
+    nav += "".join(f'<li><a href="{relative}appendix/{p}.html">{t}</a></li>' for p,t in (("prompts","부록 1. 프롬프트 예문"),("terms","부록 2. 용어 풀이"),("references","부록 3. 참고 자료")))
+    return f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><link rel="stylesheet" href="{prefix}assets/style.css?v=20261206-r9"><link rel="stylesheet" href="{prefix}assets/revision.css?v=20261206-r9"></head><body><header class="topbar"><a class="brand" href="{relative}index.html">생성형 AI, 묻고 확인하고 활용하기</a><span>개정 검토본</span></header><div class="layout"><nav class="sidenav" aria-label="개정 목차"><h2>개정 원고</h2><ul>{nav}</ul></nav><main id="main"><article>{body}</article></main></div></body></html>'
+
+def prepare_references(sources):
+    intro = (ROOT / "src/revision/index.html").read_text(encoding="utf-8")
+    order = list(dict.fromkeys(int(n) for n in re.findall(r'#bib-(\d+)', intro)))
+    for source in sources:
+        for key in re.findall(r'data-ref="([^"]+)"', source.read_text(encoding="utf-8")):
+            n = CITATIONS[key]
+            if n not in order:
+                order.append(n)
+    raw = (ROOT / "appendix/references.html").read_text(encoding="utf-8")
+    records = {int(n): t for n,t in re.findall(r'<li id="bib-(\d+)">([\s\S]*?)</li>', raw)}
+    used = len(order)
+    order += [n for n in sorted(records) if n not in order]
+    assert set(order) == set(records), "Missing bibliography entry"
+    global REFERENCE_ORDER
+    REFERENCE_ORDER = {old: i for i,old in enumerate(order,1)}
+    items = "".join(f'<li id="bib-{i}">{records[old]}</li>' for i,old in enumerate(order[:used],1))
+    supplemental = "".join(f'<li id="bib-{i}">{records[old]}</li>' for i,old in enumerate(order[used:],used+1))
+    body = '<h1><span class="h-num">Appendix 3</span> <span class="h-title">참고 자료</span></h1><p class="lead">본문에서 처음 인용되는 순서로 번호를 부여합니다. 같은 자료는 동일한 번호를 사용합니다.</p><ol class="bib">'+items+'</ol>'
+    if supplemental:
+        body += f'<h2 id="supplemental">추가 참고 자료</h2><p>기존 원고에서 보존한 참고 자료입니다.</p><ol class="bib" start="{used+1}">{supplemental}</ol>'
+    return body
+
+def build_supplements(titles, sources, references):
+    files = []
+    for name, depth in (("index",1),("epilogue",1),("appendix/prompts",2),("appendix/terms",2),("appendix/references",2)):
+        body = references if name == "appendix/references" else (ROOT / ("src/revision/"+name+".html")).read_text(encoding="utf-8")
+        if name == "index":
+            body = re.sub(r'(#bib-)(\d+)("?>)(\d+)(</a>)', lambda m:m[1]+str(REFERENCE_ORDER[int(m[2])])+m[3]+str(REFERENCE_ORDER[int(m[2])])+m[5],body)
+        if name == "epilogue":
+            principles = []
+            for i, source in enumerate(sources,1):
+                s = source.read_text(encoding="utf-8")
+                principle = re.search(r'<p class="principle">([\s\S]*?)</p>',s)[1]
+                principles.append(f'<li><b>Chapter {i}. {escape(titles[i])}</b> — {principle}</li>')
+            body = body.replace('<div class="chapter-principles"></div>', '<ul>'+"".join(principles)+'</ul>')
+        path = SITE / ("revision/"+name+".html")
+        path.parent.mkdir(parents=True,exist_ok=True)
+        path.write_text(supplementary_page(body, name+" | 개정 검토본", depth, titles),encoding="utf-8")
+        files.append(path)
+    return files
 
 def main():
     if SITE.exists():
@@ -108,12 +159,14 @@ def main():
     titles = {}
     for source in sources:
         titles[int(source.stem[2:])] = re.search(r'<span class="h-title">([^<]+)</span>', source.read_text(encoding="utf-8"))[1]
+    references = prepare_references(sources)
     paths = []
     for source in sources:
         path = SITE / "revision/chapters" / source.name
         path.parent.mkdir(parents=True, exist_ok=True)
         path.write_text(build_chapter(source, titles), encoding="utf-8")
         paths.append(path)
+    paths += build_supplements(titles, sources, references)
     for path in paths:
         doc = parse(path.read_text(encoding="utf-8"))
         for href in doc.links:
@@ -130,7 +183,7 @@ def main():
         if not urlsplit(link).scheme:
             assert (css.parent / link).is_file(), f"Missing CSS asset: {link}"
     print("PASS: review HTML generated; local CSS, font assets, links and citation anchors checked.")
-    print("Generated", len(paths), "review chapters")
+    print("Generated", len(paths), "review pages")
 
 if __name__ == "__main__":
     main()
