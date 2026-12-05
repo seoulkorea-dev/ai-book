@@ -143,8 +143,7 @@ jobs:
                           layout.extend(widths)
                       except Exception as e:
                           warnings.append(f"table {i}: {str(e)}")
-                          if n == 1:
-                              raise
+                          raise
                       finally:
                           table.evaluate("(t) => t.removeAttribute('data-review-current')")
                   for i, figure in enumerate(page.locator("article svg.revision-diagram").all(), 1):
