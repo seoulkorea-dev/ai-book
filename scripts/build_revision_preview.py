@@ -38,20 +38,13 @@ def build_chapter():
         n = CITATIONS[m[1]]
         return f'<sup class="cite"><a href="../../appendix/references.html#bib-{n}">{n}</a></sup>'
     body = re.sub(r'<sup class="cite" data-ref="([^"]+)"></sup>', citation, body)
-    def table(m):
-        inner = m[1]
-        cols = len(re.findall(r'<th>.*?</th>', inner, flags=re.S))
-        labels = re.findall(r'<tr>\s*<t[dh]>(.*?)</t[dh]>', inner, flags=re.S)
-        widest = max(sum(1 if ord(c)>127 else .55 for c in re.sub(r'<[^>]+>', '', x)) for x in labels)
-        width = int(widest + 2.999)
-        return f'<table><colgroup><col style="width:{width}em">' + "<col>"*(cols-1) + "</colgroup>" + inner + "</table>"
-    body = re.sub(r'<table\b[^>]*><colgroup>.*?</colgroup>(.*?)</table>', table, body, flags=re.S)
     nav = "\n".join(f'<li><a href="#{ident}">{title}</a></li>' for ident, title in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', body))
-    note = '<p class="preview-note" style="color:#625D52;font-size:14px">개정 집필 초안 · 기존 원고 및 main 변경 없음</p>'
+    note = '<p class="preview-note" style="color:#625D52;font-size:14px">개정 집필 검토본 · 최종 출판 검수 전</p>'
     html = re.sub(r'<article>.*?</article>', lambda _: '<article>'+note+'\n'+body+'\n</article>', shell, count=1, flags=re.S)
     html = re.sub(r'(<aside class="pagetoc"[^>]*>.*?<ol>).*?(</ol></aside>)', lambda m:m[1]+nav+m[2], html, count=1, flags=re.S)
     assert 'data-ref=' not in html
-    assert len(re.findall(r'<table>', html)) == 7, "Unexpected table count; update validation after approved changes"
+    assert len(re.findall(r'<table\b', html)) == 7, "Unexpected table count; update validation after approved changes"
+    assert len(re.findall(r'<svg\b', html)) >= 1, 'At least one figure required in each chapter'
     return html
 
 def main():

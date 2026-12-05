@@ -47,6 +47,46 @@ jobs:
               assert page.locator(".topbar").evaluate("(e) => getComputedStyle(e).position") == "sticky"
               assert page.locator("thead th").first.evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(239, 245, 247)"
               assert page.locator("table").count() == 7
+              assert page.locator("article svg.revision-diagram").count() >= 1
+              for selector in ("article .summary", "article .principle"):
+                  assert page.locator(selector).evaluate("(e) => getComputedStyle(e).borderLeftWidth") == "0px"
+              widths = page.evaluate("""() => Array.from(document.querySelectorAll('article table')).map(table => {
+                  const n = Number(table.dataset.labelCols || 1);
+                  const columns = Array.from(table.querySelectorAll('colgroup col'));
+                  const rows = Array.from(table.rows);
+                  const widths = [];
+                  for (let i=0; i<n; i++) {
+                      let max = 0;
+                      for (const row of rows) {
+                          const cell = row.cells[i];
+                          const span = document.createElement('span');
+                          span.textContent = cell.textContent.trim();
+                          Object.assign(span.style,{display:'inline-block',whiteSpace:'nowrap',position:'absolute',visibility:'hidden',font:getComputedStyle(cell).font});
+                          document.body.appendChild(span);
+                          const cs = getComputedStyle(cell);
+                          max = Math.max(max,span.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2);
+                          span.remove();
+                      }
+                      widths.push(Math.ceil(max));
+                      columns[i].style.width = widths[i] + 'px';
+                  }
+                  for(let i=n;i<columns.length;i++) columns[i].style.width = '';
+                  return widths;
+              })""")
+              assert len(widths[2]) == 2
+              print("Measured label widths:", widths)
+              page.evaluate("""() => {
+                  for (const table of document.querySelectorAll('article table')) {
+                      const n=Number(table.dataset.labelCols||1);
+                      for (const row of table.rows) for(let i=0;i<n;i++) {
+                          const cell=row.cells[i];
+                          if(cell.scrollWidth > cell.clientWidth+1) throw new Error('label overflow: '+cell.textContent);
+                      }
+                  }
+              }""")
+              Path("_site/revision/chapters/ch01.html").write_text(page.content(), encoding="utf-8")
+              page.locator("article svg.revision-diagram").screenshot(path="figure-1-1.png")
+
               assert page.locator("body").evaluate("(e) => getComputedStyle(e).fontSize") == "20px"
               Path("review-check").mkdir(exist_ok=True)
               page.screenshot(path="review-check/ch01.png", full_page=True)
@@ -61,6 +101,7 @@ jobs:
           path: |
             _site/
             review-check/
+            figure-1-1.png
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

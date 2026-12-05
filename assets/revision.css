@@ -1,0 +1,15 @@
+/* 개정 원고 공통 — 최신 저자 승인 및 STRUCTURE_GUIDE */
+article .summary, article .principle, article .tip, article .version-note { border-left:0 !important; }
+article .diagram .svg-wrap { border:0; padding:0; background:#fff; }
+article .diagram svg { width:100%; min-width:0; height:auto; display:block; }
+article .fig figcaption { color:#2B2A26; }
+article .fig figcaption .caption-number { color:#036892; font-weight:700; }
+article figure[id^="tbl-"] > figcaption { margin:0 0 .6em; font-weight:700; }
+article .table-wrap { overflow-x:auto; }
+article .table-wrap table { width:100%; table-layout:fixed; border:0; border-top:2px solid #738B96; border-collapse:collapse; background:#fff; }
+article .table-wrap th, article .table-wrap td { border:0; border-bottom:1px solid #D6DCE0; padding:.45em .35em; color:#2B2A26; background:#fff; text-align:left; vertical-align:top; font-weight:400; white-space:normal; overflow-wrap:anywhere; width:auto; }
+article .table-wrap thead th { background:#EFF5F7; color:#244555; font-weight:700; }
+article .table-wrap tbody td:first-child { font-weight:700; }
+article .table-wrap table :is(th,td):first-child, article .table-wrap table[data-label-cols="2"] :is(th,td):nth-child(2) { white-space:nowrap; overflow-wrap:normal; width:auto; }
+@media (max-width:600px) { article .table-wrap table { min-width:540px; } }
+@media print { @page { size:176mm 250mm; margin:15mm 13mm; } body { font:10pt/1.65 "Bookk Gothic","부크크 고딕",sans-serif; } article table {font-size:9pt; min-width:0!important;} article .table-wrap {overflow:visible;} article figure.fig {break-inside:avoid;} article table thead {display:table-header-group;} article table tr {break-inside:avoid;} .preview-note {display:none;} * {print-color-adjust:exact;} }

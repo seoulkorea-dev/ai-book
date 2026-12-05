@@ -8,22 +8,32 @@
 <h3 id="hierarchy">데이터에서 학습하는 모델</h3>
 <p>머신 러닝(Machine Learning)은 데이터를 바탕으로 패턴을 학습하여 새로운 입력에 대한 예측이나 분류, 생성 등에 이용하는 방법입니다. 학습은 모델의 내부 값을 정하는 과정이고, 추론은 학습을 마친 모델에 입력을 주고 출력을 얻는 과정입니다. 예를 들어 과거 판매량과 관련 조건으로 판매량을 예측하는 모델을 학습할 수 있습니다. 새 달의 조건을 입력해 예측값을 얻는 것은 추론입니다.</p>
 <p>딥 러닝(Deep Learning)은 여러 층으로 구성된 신경망을 활용하는 머신 러닝 방법입니다. 이미지에서 물체를 인식하는 모델과 문장을 생성하는 모델 모두 딥 러닝으로 구현할 수 있습니다. 오늘날 널리 활용하는 대규모 생성형 모델도 이러한 방법으로 학습하지만, 생성형 모델이라는 개념 자체가 딥 러닝에만 한정되는 것은 아닙니다.</p>
-<figure class="fig" id="tbl-1-1"><div class="table-wrap"><table class="fit-1"><colgroup><col><col><col></colgroup><thead><tr><th>구분</th><th>핵심 역할</th><th>활용 사례</th></tr></thead><tbody><tr><td>인공지능</td><td>지적 작업에 해당하는 기능 구현</td><td>계획, 규칙 기반 판단, 인식</td></tr>
+<p>그림 1-1은 인공지능 안에 머신 러닝과 딥 러닝이 포함되는 관계를 보여 줍니다. 생성형 모델은 딥 러닝에만 한정되지 않으므로 딥 러닝을 이용하는 대규모 생성형 모델과 그 밖의 생성형 모델을 구분해 표시합니다.</p>
+<figure class="fig diagram" id="fig-1-1"><div class="svg-wrap"><svg class="revision-diagram" viewBox="0 0 960 570" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="인공지능 영역 안에 머신 러닝, 머신 러닝 안에 딥 러닝이 포함됩니다. 딥 러닝 안에는 대규모 생성형 모델과 이미지·음성 인식 모델이 별도로 표시됩니다. 딥 러닝 밖의 머신 러닝 영역에는 딥 러닝 외 생성형 모델도 표시됩니다.">
+<rect id="f11-title" x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/><text x="40" y="55" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="26" font-weight="700" fill="#2B2A26">인공지능 안에서 학습 방법과 생성형 모델의 범위를 구분합니다</text><text x="40" y="89" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52">학습 방법의 포함 관계와 생성형 모델의 적용 범위</text>
+<rect id="f11-ai" x="20" y="136" width="920" height="416" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/><text x="40" y="171" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26">인공지능</text><text x="200" y="171" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52">규칙 기반 접근 등 다양한 기술 포함</text>
+<rect id="f11-ml" x="52" y="194" width="856" height="338" rx="14" fill="#FFFFFF" stroke="#94A3B8" stroke-width="1.6"/><text x="72" y="228" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26">머신 러닝</text><text x="240" y="228" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52">데이터에서 패턴을 학습하는 방법</text>
+<rect id="f11-dl" x="84" y="250" width="512" height="262" rx="14" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6"/><text x="104" y="285" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26">딥 러닝</text><text x="104" y="318" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52">여러 층의 신경망을 사용하는 학습 방법</text>
+<rect id="f11-gen" x="104" y="342" width="472" height="78" rx="10" fill="#E0F2FE" stroke="#0284C7" stroke-width="2"/><path id="f11-gen-header" d="M114 342 H566 Q576 342 576 352 V382 H104 V352 Q104 342 114 342Z" fill="#0284C7"/><text x="120" y="370" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#FFFFFF">대규모 생성형 모델</text><text x="120" y="406" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52">텍스트·이미지·음성 등 생성</text>
+<rect id="f11-recognition" x="104" y="434" width="472" height="58" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/><text x="120" y="470" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26">이미지·음성 인식 모델</text>
+<rect id="f11-nondeep" x="620" y="342" width="268" height="150" rx="8" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="1.6"/><text x="640" y="379" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26">딥 러닝 외</text><text x="640" y="409" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="22" font-weight="700" fill="#2B2A26">생성형 모델</text><text x="640" y="450" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52">딥 러닝에 한정되지</text><text x="640" y="477" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-size="20" font-weight="400" fill="#625D52">않는 생성형 모델</text>
+</svg></div><figcaption><b class="caption-number">그림 1-1.</b> 인공지능의 기술 범위와 생성형 모델</figcaption></figure>
+<figure class="fig" id="tbl-1-1"><figcaption><b class="caption-number">표 1-1.</b> 인공지능 관련 기술의 구분</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col><col><col></colgroup><thead><tr><th>구분</th><th>핵심 역할</th><th>활용 사례</th></tr></thead><tbody><tr><td>인공지능</td><td>지적 작업에 해당하는 기능 구현</td><td>계획, 규칙 기반 판단, 인식</td></tr>
 <tr><td>머신 러닝</td><td>데이터로부터 패턴 학습</td><td>판매량 예측, 스팸 분류</td></tr>
 <tr><td>딥 러닝</td><td>여러 층의 신경망으로 특징 학습</td><td>음성 인식, 이미지 인식</td></tr>
-<tr><td>생성형 AI</td><td>학습한 패턴을 바탕으로 결과물 생성</td><td>문장, 이미지, 음성 생성</td></tr></tbody></table></div><figcaption><b>표 1-1. 인공지능 관련 기술의 구분</b></figcaption></figure>
+<tr><td>생성형 AI</td><td>학습한 패턴을 바탕으로 결과물 생성</td><td>문장, 이미지, 음성 생성</td></tr></tbody></table></div></figure>
 <p>표 1-1에서 인공지능, 머신 러닝, 딥 러닝은 기술 범위와 구현 방법을 설명하며, 생성형 AI는 결과물을 만드는 기술의 성격을 나타냅니다. 이 구분은 어떤 기술을 선택할지 판단할 때 중요합니다. 규칙이 분명한 작업에 생성형 모델을 추가하더라도 정확도가 자동으로 높아지는 것은 아닙니다. 정해진 수식을 계산하는 일은 계산기나 프로그램을, 다양한 표현의 초안을 만드는 일은 생성형 모델을 활용하는 방식이 적합할 수 있습니다.</p>
 <h2 id="definition">판별형 모델과 생성형 모델의 차이</h2>
-<p>판별형 모델(Discriminative Model)은 입력에 대한 분류나 예측을 수행하는 모델입니다. 스팸 메일 분류에서는 메일의 특징을 바탕으로 스팸 여부를 판단합니다. 생성형 모델(Generative Model)은 학습한 데이터의 특성을 반영하여 새로운 데이터나 콘텐츠를 생성할 수 있는 모델입니다. 같은 메일을 읽고 답장 초안을 작성하는 작업이 대표적인 활용 사례입니다.</p>
+<p>판별형 모델(Discriminative Model)은 입력이 주어졌을 때 분류나 예측에 필요한 관계를 학습하는 모델입니다. 스팸 메일 분류에서는 메일의 특징을 바탕으로 스팸 여부를 판단합니다. 생성형 모델(Generative Model)은 데이터 자체의 분포를 학습하여 새로운 데이터나 콘텐츠를 생성할 수 있는 모델입니다. 같은 메일을 읽고 답장 초안을 작성하는 작업이 대표적인 활용 사례입니다.</p>
 <p>여기에서 비교하는 것은 모델의 대표적인 활용 방식입니다. 생성형 모델도 분류 결과를 텍스트로 반환할 수 있고, 하나의 제품 안에 분류 모델과 생성 모델이 함께 사용될 수 있습니다. 따라서 출력이 분류 항목이라는 이유만으로 사용된 모델의 학습 방식까지 단정하지 않습니다.</p>
-<figure class="fig" id="tbl-1-2"><div class="table-wrap"><table class="fit-1"><colgroup><col><col><col></colgroup><thead><tr><th>구분</th><th>판별형 모델</th><th>생성형 모델</th></tr></thead><tbody><tr><td>입력</td><td>분류·예측 대상 자료</td><td>요청과 입력 자료</td></tr>
+<figure class="fig" id="tbl-1-2"><figcaption><b class="caption-number">표 1-2.</b> 판별형 모델과 생성형 모델의 대표 활용</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col><col><col></colgroup><thead><tr><th>구분</th><th>판별형 모델</th><th>생성형 모델</th></tr></thead><tbody><tr><td>입력</td><td>분류·예측 대상 자료</td><td>요청과 입력 자료</td></tr>
 <tr><td>출력</td><td>분류 항목, 점수, 예측값</td><td>새 문장, 이미지, 음성 등</td></tr>
 <tr><td>업무 예시</td><td>메일 스팸 여부 판단</td><td>메일 답장 초안 작성</td></tr>
-<tr><td>확인 방법</td><td>기준 데이터의 정답과 비교</td><td>원문 사실, 요청 조건, 표현 확인</td></tr></tbody></table></div><figcaption><b>표 1-2. 판별형 모델과 생성형 모델의 대표 활용</b></figcaption></figure>
+<tr><td>확인 방법</td><td>기준 데이터의 정답과 비교</td><td>원문 사실, 요청 조건, 표현 확인</td></tr></tbody></table></div></figure>
 <p>두 모델은 대표적인 오류의 형태도 다릅니다. 스팸 분류에서 정상 메일을 스팸으로 판단하면 정상 메일이 차단될 수 있습니다. 답장 초안에서 실제로 합의하지 않은 일정이 추가되면 상대방에게 잘못된 약속을 전달할 수 있습니다. 분류 기준과 원문 사실, 결과물의 용도가 달라지면 검증 기준도 달라져야 합니다.</p>
 <h2 id="modality">입력과 출력 형태에 따른 생성형 AI 분류</h2>
-<p>텍스트, 이미지, 음성처럼 데이터가 표현되는 형태를 모달리티(Modality)라고 합니다. 생성형 AI는 텍스트 외의 모달리티도 다룹니다. 사용자는 사진을 입력해 설명을 받거나, 글을 입력해 이미지를 받을 수 있습니다. 입력과 출력의 조합을 기준으로 생성형 AI의 활용 방법을 구분할 수 있습니다. 조합에 따라 활용 방식과 결과의 확인 방법이 달라집니다. 표 1-3는 조합별 대표 활용을 정리합니다.</p>
-<figure class="fig" id="tbl-1-3"><div class="table-wrap"><table class="fit-1 fit-2"><colgroup><col><col><col class="w60"></colgroup>
+<p>텍스트, 이미지, 음성처럼 데이터가 표현되는 형태를 모달리티(Modality)라고 합니다. 생성형 AI는 텍스트 외의 모달리티도 다룹니다. 사용자는 사진을 입력해 설명을 받거나, 글을 입력해 이미지를 받을 수 있습니다. 입력과 출력의 조합을 기준으로 생성형 AI의 활용 방법을 구분할 수 있습니다. 조합에 따라 활용 방식과 결과의 확인 방법이 달라집니다. 표 1-3은 조합별 대표 활용을 정리합니다.</p>
+<figure class="fig" id="tbl-1-3"><figcaption><b class="caption-number">표 1-3.</b> 모달리티별 생성형 AI</figcaption><div class="table-wrap"><table class="fit-1 fit-2" data-label-cols="2"><colgroup><col><col><col class="w60"></colgroup>
 <thead><tr><th>입력</th><th>출력</th><th>대표 활용</th></tr></thead>
 <tbody>
 <tr><td>텍스트</td><td>텍스트</td><td>요약, 번역, 질의응답, 초안 작성</td></tr>
@@ -33,45 +43,44 @@
 <tr><td>텍스트, 이미지</td><td>영상</td><td>사진의 영상 변환, 짧은 영상 생성</td></tr>
 <tr><td>이미지</td><td>텍스트</td><td>사진 설명, 표 읽기, 스캔 문서 인식</td></tr>
 <tr><td>음성</td><td>텍스트, 음성</td><td>회의 녹음 정리, 실시간 음성 대화</td></tr>
-</tbody></table></div>
-<figcaption><b>표 1-3. 모달리티별 생성형 AI</b></figcaption></figure>
-<p>여러 모달리티를 함께 처리하는 모델을 멀티모달(Multimodal) 모델이라고 합니다. 초기 대화형 제품은 텍스트만 처리했습니다. OpenAI의 GPT-4 기술 보고서(2023)는 이미지와 텍스트를 입력으로 받는 모델을 소개했습니다<sup class="cite" data-ref="openai-2023"></sup>. 이후 대화형 제품에는 음성 대화와 이미지, 영상 생성 기능이 더해졌습니다.</p><p>사실이 아니거나 입력과 맞지 않는 내용을 사실처럼 생성하는 현상을 환각(Hallucination)이라고 합니다. 환각은 텍스트뿐 아니라 이미지와 음성 입력에서도 생길 수 있습니다. 이미지 설명 모델이 이미지에 없는 물체를 묘사한 사례가 논문으로 보고되었습니다<sup class="cite" data-ref="rohrbach-2018"></sup>. 음성 인식 모델의 결과에 말하지 않은 문구가 들어간 사례도 보고되었습니다<sup class="cite" data-ref="koenecke-2024"></sup>.</p>
+</tbody></table></div></figure>
+<p>여러 모달리티를 함께 처리하는 모델을 멀티모달(Multimodal) 모델이라고 합니다. OpenAI의 GPT-4 기술 보고서(2023)는 이미지와 텍스트를 입력으로 받는 모델을 소개했습니다<sup class="cite" data-ref="openai-2023"></sup>. 이후 대화형 제품에는 음성 대화와 이미지, 영상 생성 기능이 더해졌습니다.</p><p>사실이 아니거나 입력과 맞지 않는 내용을 사실처럼 생성하는 현상을 환각(Hallucination)이라고 합니다. 환각은 텍스트뿐 아니라 이미지와 음성 입력에서도 생길 수 있습니다. 이미지 설명 모델이 이미지에 없는 물체를 묘사한 사례가 논문으로 보고되었습니다<sup class="cite" data-ref="rohrbach-2018"></sup>. 음성 인식 모델의 결과에 말하지 않은 문구가 들어간 사례도 보고되었습니다<sup class="cite" data-ref="koenecke-2024"></sup>.</p>
 
 
 <h2 id="model-product">모델과 제품의 구분</h2>
 <p>AI 모델은 입력을 받아 결과를 생성하거나 예측하는 계산 체계입니다. 대화형 제품은 사용자가 모델에 요청을 전달하고 결과를 확인할 수 있게 만든 애플리케이션입니다. 같은 모델을 사용하는 제품이라도 파일을 처리하는 기능, 검색 기능, 저장 방식과 권한이 다를 수 있습니다. 모델이 지원하는 기능이 제품의 모든 계정에서 제공된다는 뜻은 아닙니다.</p>
-<p>대규모 언어 모델(Large Language Model, LLM)은 언어를 처리하는 모델입니다. 현대의 생성형 언어 모델은 입력과 앞서 생성한 토큰을 바탕으로 다음 토큰을 선택하는 과정을 반복하여 문장을 만듭니다. 토큰과 생성 과정은 Chapter 2에서 설명합니다. 이미지와 음성을 처리하는 모델도 있으며, 여러 형태의 입력 또는 출력을 함께 처리하는 모델도 있습니다.</p>
+<p>대규모 언어 모델(Large Language Model, LLM)은 언어를 처리하는 모델입니다. 토큰(Token)은 모델이 처리하는 텍스트 단위입니다. 현대의 생성형 언어 모델은 입력과 앞서 생성한 토큰을 바탕으로 다음 토큰을 선택하는 과정을 반복하여 문장을 만듭니다. 토큰과 생성 과정은 Chapter 2에서 설명합니다. 이미지와 음성을 처리하는 모델도 있으며, 여러 형태의 입력 또는 출력을 함께 처리하는 모델도 있습니다.</p>
 <p>도구(Tool)는 모델의 출력과 실제 작업을 연결하는 수단입니다. 모델에게 최신 정보를 물었을 때 웹 검색 기능이 제공되면 외부 자료를 조회한 결과를 바탕으로 답변을 생성할 수 있습니다. 검색 기능이 없거나 사용되지 않았다면 최신 자료를 직접 확인했다고 볼 수 없습니다. 코드 실행이나 파일 저장 기능도 마찬가지입니다. 요청에 그런 기능이 언급되었다는 사실만으로 실제 실행 여부가 확인되지는 않습니다.</p>
 <p>에이전트(Agent)는 주어진 목표에 따라 모델이 다음 행동을 결정하고 도구의 실행 결과를 받아 작업을 이어 가는 시스템입니다. 모델의 종류를 구분하는 분류 항목이 아니라 모델과 실행 환경을 이용하는 시스템의 구성 방식입니다. 대화형 제품에 에이전트 기능이 포함될 수도 있습니다. 구체적인 제품 선택과 에이전트 활용은 Chapter 10에서 다룹니다.</p>
-<figure class="fig" id="tbl-1-4"><div class="table-wrap"><table class="fit-1"><colgroup><col><col><col></colgroup><thead><tr><th>구분</th><th>역할</th><th>업무 예시</th></tr></thead><tbody><tr><td>모델</td><td>입력에 따른 출력 생성</td><td>메일 문장 초안 생성</td></tr>
+<figure class="fig" id="tbl-1-4"><figcaption><b class="caption-number">표 1-4.</b> 모델·제품·도구·에이전트의 역할</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col><col><col></colgroup><thead><tr><th>구분</th><th>역할</th><th>업무 예시</th></tr></thead><tbody><tr><td>모델</td><td>입력에 따른 출력 생성</td><td>메일 문장 초안 생성</td></tr>
 <tr><td>제품</td><td>사용자 요청과 결과 전달</td><td>대화 화면에서 초안 확인</td></tr>
 <tr><td>도구</td><td>외부 자료 조회 또는 작업 수행</td><td>주소록 조회, 메일 발송</td></tr>
-<tr><td>에이전트</td><td>모델 판단과 도구 실행을 반복</td><td>목표에 따라 자료 확인과 초안 준비</td></tr></tbody></table></div><figcaption><b>표 1-4. 모델·제품·도구·에이전트의 역할</b></figcaption></figure>
+<tr><td>에이전트</td><td>모델 판단과 도구 실행을 반복</td><td>목표에 따라 자료 확인과 초안 준비</td></tr></tbody></table></div></figure>
 <h2 id="selection">업무에 맞는 기술 선택</h2>
 <p>기술을 선택할 때는 업무의 이름보다 필요한 결과와 확인 기준을 먼저 정합니다. 업무 처리에는 조건이 분명한 계산, 학습한 패턴을 이용한 예측, 표현의 생성, 외부 시스템 실행이 함께 포함될 수 있습니다. 한 가지 AI 제품에 모든 작업을 맡기기보다 각 작업의 성격에 맞는 방법을 선택합니다.</p>
 <p>예를 들어 고객 문의를 정리하는 업무에는 문의를 유형별로 분류하는 작업, 관련 규정을 조회하는 작업, 답변 문장을 작성하는 작업, 실제 답변을 보내는 작업이 포함됩니다. 분류에는 사전에 정의한 분류 기준을 적용하고, 규정 조회에는 최신 원문이 필요합니다. 생성형 AI가 작성한 답변은 담당자가 고객의 문의 내용과 규정을 대조한 뒤 확정합니다. 발송은 승인받은 내용과 수신자를 기준으로 수행합니다.</p>
-<figure class="fig" id="tbl-1-5"><div class="table-wrap"><table class="fit-1"><colgroup><col><col><col></colgroup><thead><tr><th>업무 유형</th><th>적합한 처리 방법</th><th>확인 기준</th></tr></thead><tbody><tr><td>정확한 계산</td><td>수식, 계산기, 프로그램</td><td>원본 값과 계산 결과</td></tr>
+<figure class="fig" id="tbl-1-5"><figcaption><b class="caption-number">표 1-5.</b> 업무 유형에 따른 처리 방법</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col><col><col></colgroup><thead><tr><th>업무 유형</th><th>적합한 처리 방법</th><th>확인 기준</th></tr></thead><tbody><tr><td>정확한 계산</td><td>수식, 계산기, 프로그램</td><td>원본 값과 계산 결과</td></tr>
 <tr><td>정해진 분류</td><td>규칙 또는 분류 모델</td><td>분류 기준과 정답</td></tr>
 <tr><td>문서 초안</td><td>생성형 모델</td><td>원문, 목적, 형식</td></tr>
 <tr><td>최신 정보 조회</td><td>검색 도구와 원문</td><td>발행일, 출처, 사실</td></tr>
-<tr><td>외부 실행</td><td>권한이 있는 실행 도구</td><td>승인 범위와 실제 결과</td></tr></tbody></table></div><figcaption><b>표 1-5. 업무 유형에 따른 처리 방법</b></figcaption></figure>
+<tr><td>외부 실행</td><td>권한이 있는 실행 도구</td><td>승인 범위와 실제 결과</td></tr></tbody></table></div></figure>
 <h2 id="example">예제: 업무 문의를 분류하고 답변 준비하기</h2>
 <p>아래 사례는 기술 선택 기준을 이해하기 위한 가상 업무입니다. 모델을 실행하여 얻은 결과가 아니라 담당자가 정한 입력 자료와 예상 처리 방법입니다.</p>
 <p>가상의 회사에 직원 한 명이 “출장비 정산은 언제까지 제출해야 하나요?”라고 문의했다고 가정합니다. 내부 업무 기준에서 출장비 정산 문의는 경비 처리로 분류하고, 제출 기한은 담당 부서가 관리하는 최신 규정에서 확인하기로 정합니다. 문의 자체에는 제출 기한을 판단할 자료가 없으므로 AI가 임의로 날짜를 정하면 안 됩니다.</p>
-<figure class="fig" id="tbl-1-6"><div class="table-wrap"><table class="fit-1"><colgroup><col><col><col></colgroup><thead><tr><th>단계</th><th>처리 방법</th><th>확인 기준</th></tr></thead><tbody><tr><td>문의 분류</td><td>경비 처리 유형 선택</td><td>분류 기준에 부합</td></tr>
+<figure class="fig" id="tbl-1-6"><figcaption><b class="caption-number">표 1-6.</b> 문의 처리 단계와 담당 역할</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col><col><col></colgroup><thead><tr><th>단계</th><th>처리 방법</th><th>확인 기준</th></tr></thead><tbody><tr><td>문의 분류</td><td>경비 처리 유형 선택</td><td>분류 기준에 부합</td></tr>
 <tr><td>규정 확인</td><td>담당 부서의 최신 문서 조회</td><td>적용 대상과 제출 기한 확인</td></tr>
 <tr><td>답변 초안</td><td>규정의 기한과 조건을 사용해 작성</td><td>규정에 없는 조건을 추가하지 않음</td></tr>
-<tr><td>답변 확정</td><td>담당자가 내용과 수신자 검토</td><td>사실 및 전달 범위 확인</td></tr></tbody></table></div><figcaption><b>표 1-6. 문의 처리 단계와 담당 역할</b></figcaption></figure>
+<tr><td>답변 확정</td><td>담당자가 내용과 수신자 검토</td><td>사실 및 전달 범위 확인</td></tr></tbody></table></div></figure>
 <p>모델에게 전달할 요청에는 문의 내용, 확인한 규정 원문, 답변 대상과 형식이 포함되어야 합니다. 규정이 없으면 확인이 필요하다고 표시하고 답변을 확정하지 않습니다. 실제 업무에서는 규정의 버전과 확인 날짜도 함께 기록합니다. 이 사례는 생성형 모델의 결과물과 업무를 완료하기 위해 필요한 절차가 서로 다르다는 점을 보여 줍니다.</p>
 <h2 id="check">결과의 확인 방법</h2>
-<figure class="fig" id="tbl-1-7"><div class="table-wrap"><table class="fit-1"><colgroup><col><col><col></colgroup><thead><tr><th>확인 항목</th><th>확인 방법</th><th>확인 기준</th></tr></thead><tbody><tr><td>업무 성격</td><td>필요한 출력을 먼저 정의</td><td>분류·계산·생성·실행을 구분함</td></tr>
+<figure class="fig" id="tbl-1-7"><figcaption><b class="caption-number">표 1-7.</b> 기술 선택과 결과의 확인</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col><col><col></colgroup><thead><tr><th>확인 항목</th><th>확인 방법</th><th>확인 기준</th></tr></thead><tbody><tr><td>업무 성격</td><td>필요한 출력을 먼저 정의</td><td>분류·계산·생성·실행을 구분함</td></tr>
 <tr><td>모델과 제품</td><td>선택한 제품 기능과 지원 조건 확인</td><td>필요한 기능이 실제로 제공됨</td></tr>
 <tr><td>입력 자료</td><td>업무 기준과 원문 대조</td><td>필요한 자료가 준비됨</td></tr>
 <tr><td>생성 결과</td><td>원문과 목적에 따라 검토</td><td>사실과 제약 조건을 충족함</td></tr>
-<tr><td>실행 결과</td><td>실제 실행 기록과 승인 범위 확인</td><td>요청한 범위에서 작업이 확인됨</td></tr></tbody></table></div><figcaption><b>표 1-7. 기술 선택과 결과의 확인</b></figcaption></figure>
+<tr><td>실행 결과</td><td>실제 실행 기록과 승인 범위 확인</td><td>요청한 범위에서 작업이 확인됨</td></tr></tbody></table></div></figure>
 <h2 id="principle">설계 원칙과 점검 질문</h2>
 <p class="principle">업무의 목적과 필요한 결과에 따라 기술을 선택하고, 모델의 출력과 실제 작업 결과를 구분하여 확인합니다.</p>
 <ul><li>이 작업에서 필요한 것은 분류, 계산, 콘텐츠 생성, 외부 실행 중 무엇입니까?</li><li>선택한 모델과 제품은 필요한 입력 및 출력 형태와 도구를 실제로 지원합니까?</li><li>결과를 사용하기 전에 어떤 자료와 기준으로 확인해야 합니까?</li></ul>
-<p>생성형 모델의 출력은 어떻게 만들어지고 어떤 조건에서 한계가 나타날까요? Chapter 2에서는 대규모 언어 모델의 작동 원리를 살펴봅니다.</p>
+<p>Chapter 2에서는 대규모 언어 모델의 작동 원리를 살펴봅니다.</p>
 <h2 id="sources">참고 자료</h2>
-<ul><li>Google for Developers, Machine Learning Glossary, <a href="https://developers.google.com/machine-learning/glossary">공식 용어집</a> (2026-12-05 확인).</li><li>Google for Developers, Background: What is a Generative Model?, <a href="https://developers.google.com/machine-learning/gan/generative">공식 설명</a> (2026-12-05 확인).</li><li>NIST CSRC Glossary, <a href="https://csrc.nist.gov/glossary/term/generative_artificial_intelligence">Generative artificial intelligence</a>, <a href="https://csrc.nist.gov/glossary/term/artificial_intelligence_model">Artificial intelligence model</a> (2026-12-05 확인).</li><li>Anthropic, <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> (2026-12-05 확인).</li><li>기존 원고의 GPT-4 기술 보고서와 이미지·음성 환각 관련 인용 키는 유지하며 통합 참고 문헌에서 번호를 확정합니다.</li></ul>
+<ul><li>Google for Developers, Machine Learning Glossary, <a href="https://developers.google.com/machine-learning/glossary">공식 용어집</a> (2026-12-06 확인).</li><li>Google for Developers, Background: What is a Generative Model?, <a href="https://developers.google.com/machine-learning/gan/generative">공식 설명</a> (2026-12-06 확인).</li><li>NIST CSRC Glossary, <a href="https://csrc.nist.gov/glossary/term/generative_artificial_intelligence">Generative artificial intelligence</a> (2026-12-06 확인).</li><li>Anthropic, <a href="https://www.anthropic.com/research/building-effective-agents">Building effective agents</a> (2026-12-06 확인).</li></ul>
