@@ -46,8 +46,8 @@ jobs:
               assert page.locator("h1").inner_text().find("인공지능과 생성형 AI") >= 0
               assert page.locator(".topbar").evaluate("(e) => getComputedStyle(e).position") == "sticky"
               assert page.locator("thead th").first.evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(239, 245, 247)"
-              assert page.locator("table").count() == 7
-              assert page.locator("article svg.revision-diagram").count() >= 1
+              assert page.locator("table").count() == 4
+              assert page.locator("article svg.revision-diagram").count() == 2
               for selector in ("article .summary", "article .principle"):
                   assert page.locator(selector).evaluate("(e) => getComputedStyle(e).borderLeftWidth") == "0px"
               widths = page.evaluate("""() => Array.from(document.querySelectorAll('article table')).map(table => {
@@ -73,7 +73,7 @@ jobs:
                   for(let i=n;i<columns.length;i++) columns[i].style.width = '';
                   return widths;
               })""")
-              assert len(widths[2]) == 2
+              assert len(widths[1]) == 2
               print("Measured label widths:", widths)
               page.evaluate("""() => {
                   for (const table of document.querySelectorAll('article table')) {
@@ -85,7 +85,18 @@ jobs:
                   }
               }""")
               Path("_site/revision/chapters/ch01.html").write_text(page.content(), encoding="utf-8")
-              page.locator("article svg.revision-diagram").screenshot(path="figure-1-1.png")
+              for i, figure in enumerate(page.locator("article svg.revision-diagram").all(), 1):
+                  assert figure.is_visible()
+                  bounds = figure.bounding_box()
+                  assert bounds and bounds["width"] > 0 and bounds["height"] > 0
+                  figure.screenshot(path=f"figure-1-{i}.png")
+              assert page.locator("#fig-1-1").is_visible()
+              assert page.locator("#fig-1-2").is_visible()
+              page.evaluate("""() => {
+                  for (const e of document.querySelectorAll('article .summary, article .principle, article .tip, article .version-note')) {
+                      if (parseFloat(getComputedStyle(e).borderLeftWidth) !== 0) throw new Error('Decorative border remains');
+                  }
+              }""")
 
               assert page.locator("body").evaluate("(e) => getComputedStyle(e).fontSize") == "20px"
               Path("review-check").mkdir(exist_ok=True)
@@ -102,6 +113,7 @@ jobs:
             _site/
             review-check/
             figure-1-1.png
+            figure-1-2.png
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v4
         with:

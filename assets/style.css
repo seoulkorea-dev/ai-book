@@ -112,7 +112,7 @@ td > ol.levels { margin: 0; padding-left: 1.4rem; }
 
 ul.summary {
   background: var(--panel);
-  border-left: 4px solid var(--accent);
+  border-left:0;
   padding: 0.9rem 1.2rem 0.9rem 2.4rem;
 }
 
@@ -229,7 +229,7 @@ aside.footnote h4 { margin: 0 0 0.3rem; font-size: 18px; }
 figcaption ul.capnote { margin: 0.25rem 0 0; padding-left: 1.1rem; }
 figcaption ul.capnote li { margin: 0.1rem 0; }
 /* 부록 머리의 한 줄 안내 상자(요점 상자와 구분) */
-.tip { margin: 0 0 1.6rem; padding: 0.6rem 0.9rem; background: var(--panel); border-left: 3px solid var(--accent); border-radius: 4px; color: var(--ink); }
+.tip { margin: 0 0 1.6rem; padding: 0.6rem 0.9rem; background: var(--panel); border-left:0; border-radius: 4px; color: var(--ink); }
 /* 시작하며 쪽 책 표지(2026-10-04, Stitch 시안 2차): 512x686 비율, 어두운 바탕과 주황 강조, 외부 글꼴과 외부 이미지 없음 */
 .book-cover { width: 100%; max-width: 512px; aspect-ratio: 512 / 686; margin: 0 0 2.5rem; background: #FFFFFF; color: #2B2A26; border: 1px solid #EAEAE6; display: flex; flex-direction: column; overflow: hidden; }
 .book-cover-art { display: block; width: 100%; height: auto; flex-shrink: 0; }
@@ -252,8 +252,8 @@ figcaption ul.capnote li { margin: 0.1rem 0; }
 /* 플레이북 장 틀(harness-book 스타일에서 옮김, 2026-10-25): 주장 줄, 원칙 문장, 버전 주석, 위첨자 인용, 참고 자료 */
 .claim { font-size: 23px; font-weight: 700; line-height: 1.5; margin: 0 0 1.1rem; word-break: keep-all; }
 h1 + .claim { margin-top: 0; }
-p.principle { background: var(--panel); border-left: 4px solid var(--accent); padding: 0.9rem 1.2rem; font-weight: 700; }
-aside.version-note { margin: 1rem 0; padding: 0.7rem 0.9rem; border-left: 3px solid #0284c7; background: #F8F8F6; font-size: 0.92em; }
+p.principle { background: var(--panel); border-left:0; padding: 0.9rem 1.2rem; font-weight: 700; }
+aside.version-note { margin: 1rem 0; padding: 0.7rem 0.9rem; border-left:0; background: #F8F8F6; font-size: 0.92em; }
 sup.cite { font-size: 0.7em; line-height: 0; margin-left: 1px; }
 sup.cite a { text-decoration: none; }
 ol.bib { padding-left: 2rem; line-height: 1.6; }
