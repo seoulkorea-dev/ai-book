@@ -1,0 +1,85 @@
+name: AI-Book revision preview
+
+on:
+  push:
+    branches:
+      - ai-book-reversion-20261205
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-book-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout review branch
+        uses: actions/checkout@v6
+      - name: Build and validate review HTML
+        run: python3 scripts/build_revision_preview.py
+      - name: Install browser for CSS validation
+        run: |
+          python3 -m pip install playwright
+          python3 -m playwright install --with-deps chromium
+      - name: Render review page and verify CSS
+        run: |
+          python3 - <<'PY'
+          import functools
+          import http.server
+          import threading
+          from pathlib import Path
+          from playwright.sync_api import sync_playwright
+          handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory="_site")
+          server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+          threading.Thread(target=server.serve_forever, daemon=True).start()
+          base = f"http://127.0.0.1:{server.server_port}"
+          with sync_playwright() as p:
+              browser = p.chromium.launch()
+              page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
+              response = page.goto(base + "/revision/chapters/ch01.html", wait_until="networkidle")
+              assert response.ok
+              page.evaluate("document.fonts.ready")
+              assert page.locator("h1").inner_text().find("인공지능과 생성형 AI") >= 0
+              assert page.locator(".topbar").evaluate("(e) => getComputedStyle(e).position") == "sticky"
+              assert page.locator("thead th").first.evaluate("(e) => getComputedStyle(e).backgroundColor") == "rgb(239, 245, 247)"
+              assert page.locator("table").count() == 7
+              assert page.locator("body").evaluate("(e) => getComputedStyle(e).fontSize") == "20px"
+              Path("review-check").mkdir(exist_ok=True)
+              page.screenshot(path="review-check/ch01.png", full_page=True)
+              print("PASS: Chromium rendered Chapter 1 with common CSS and revised table style.")
+              browser.close()
+          server.shutdown()
+          PY
+      - name: Upload review evidence
+        uses: actions/upload-artifact@v4
+        with:
+          name: chapter-1-html-and-render
+          path: |
+            _site/
+            review-check/
+      - name: Upload Pages artifact
+        uses: actions/upload-pages-artifact@v4
+        with:
+          path: _site
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/ai-book-reversion-20261205'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+      - name: Deploy preview
+        id: deployment
+        uses: actions/deploy-pages@v4
