@@ -10,7 +10,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
 SRC = ROOT / "src/revision/chapters/ch01.html"
 TEMPLATE = ROOT / "revision/chapters/ch01.html"
-CITATIONS = {"openai-2023": 10, "rohrbach-2018": 11, "koenecke-2024": 12}
+CITATIONS = {"openai-2023":10,"rohrbach-2018":11,"koenecke-2024":12,"vaswani-2017":13,"gemini-2023":14,"liu-2023":15,"petrov-2023":16,"ouyang-2022":17,"bai-2022":18,"moran-2024":19,"teo-2023":20,"anthropic-xml-tags":21,"zheng-2024":22,"brown-2020":23,"kojima-2022":24,"wang-2022":25,"yao-2023":26,"zhao-2021":27,"wei-2022":28,"turpin-2023":29,"anthropic-2025-cot-faithfulness":30,"openai-reasoning-best-practices":31,"anthropic-opus-4-6":32,"anthropic-thinking":33,"yao-2022":34,"wu-2022":35,"holtzman-2019":36,"anthropic-api-2026-10-21":37,"anthropic-model-migration":38,"ji-2023":39,"kalai-2025":40,"lewis-2020":41,"mata-2023":9,"reuters-2023-bard":42,"eso-2m1207b":43,"parasuraman-2010":44,"walters-2023":45,"nature-2023":46,"openai-classifier-2023":47,"liang-2023":48,"anthropic-economic-index-2025":49,"anthropic-mcp-2024":50,"anthropic-mcp-aaif-2025":51,"reuters-2018-amazon":52,"kr-copyright-act":53,"usco-zarya-2023":54,"usco-ai-guidance-2023":55,"getty-v-stability-2025":56,"nyt-v-openai-2023":57,"bartz-fair-use-2025":58,"bartz-settlement-2026":59,"eu-omnibus-2026":60,"kr-ai-basic-act":61,"msit-ai-act-2026":8,"msit-guideline-2026":62,"iea-2025":63,"lee-2025":64,"owasp-llm-2025":65,"anthropic-agents-2024":66,"eu-ai-act-2024":7,"dellacqua-2026":6}
 
 class Links(HTMLParser):
     def __init__(self):
@@ -31,20 +31,27 @@ def parse(html):
     p.feed(html)
     return p
 
-def build_chapter():
-    body = SRC.read_text(encoding="utf-8")
+def build_chapter(source, titles):
+    num = int(source.stem[2:])
+    body = source.read_text(encoding="utf-8")
     shell = TEMPLATE.read_text(encoding="utf-8")
     def citation(m):
         n = CITATIONS[m[1]]
         return f'<sup class="cite"><a href="../../appendix/references.html#bib-{n}">{n}</a></sup>'
     body = re.sub(r'<sup class="cite" data-ref="([^"]+)"></sup>', citation, body)
     nav = "\n".join(f'<li><a href="#{ident}">{title}</a></li>' for ident, title in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', body))
-    note = '<p class="preview-note" style="color:#625D52;font-size:14px">개정 집필 검토본 · 최종 출판 검수 전 · 20261206-r5</p>'
+    note = '<p class="preview-note" style="color:#625D52;font-size:14px">개정 집필 검토본 · 최종 출판 검수 전 · 20261206-r6</p>'
+    shell = shell.replace("20261206-r5", "20261206-r6")
+    shell = re.sub(r"<title>.*?</title>", f"<title>Chapter {num} {titles[num]} | 개정 검토본</title>", shell)
+    items = "".join(f'<li><a href="ch{i:02d}.html"' + (' aria-current="page"' if i == num else "") + f'>Chapter {i} {title}</a></li>' for i, title in titles.items())
+    shell = re.sub(r'(<nav class="sidenav"[^>]*>.*?<ul>).*?(</ul></nav>)', lambda m:m[1]+items+'<li><a href="../../index.html">기존 원고 목차</a></li>'+m[2], shell, count=1, flags=re.S)
     html = re.sub(r'<article>.*?</article>', lambda _: '<article>'+note+'\n'+body+'\n</article>', shell, count=1, flags=re.S)
     html = re.sub(r'(<aside class="pagetoc"[^>]*>.*?<ol>).*?(</ol></aside>)', lambda m:m[1]+nav+m[2], html, count=1, flags=re.S)
     assert 'data-ref=' not in html
-    assert len(re.findall(r'<table\b', html)) == 4, "Chapter 1 approved table count mismatch"
-    assert len(re.findall(r'<svg\b', html)) == 2, 'Chapter 1 approved figure count mismatch'
+    if num == 1:
+        assert len(re.findall(r'<table\b', html)) == 4
+        assert len(re.findall(r'<svg\b', html)) == 2
+    assert len(re.findall(r'<svg\b', html)) >= 1, f"Chapter {num}: missing figure"
     return html
 
 def main():
@@ -55,26 +62,34 @@ def main():
         shutil.copytree(ROOT / name, SITE / name)
     shutil.copy2(ROOT / "index.html", SITE / "index.html")
     (SITE / ".nojekyll").touch()
-    path = SITE / "revision/chapters/ch01.html"
-    path.parent.mkdir(parents=True)
-    html = build_chapter()
-    path.write_text(html, encoding="utf-8")
-    doc = parse(html)
-    for href in doc.links:
-        u = urlsplit(href)
-        if u.scheme or u.netloc:
-            continue
-        target = (path.parent / unquote(u.path)).resolve() if u.path else path
-        assert target.is_file(), f"Missing asset or page: {href}"
-        if u.fragment:
-            assert u.fragment in (doc.ids if target == path else parse(target.read_text(encoding="utf-8")).ids), f"Missing anchor: {href}"
+    sources = sorted((ROOT / "src/revision/chapters").glob("ch*.html"))
+    assert len(sources) == 12
+    titles = {}
+    for source in sources:
+        titles[int(source.stem[2:])] = re.search(r'<span class="h-title">([^<]+)</span>', source.read_text(encoding="utf-8"))[1]
+    paths = []
+    for source in sources:
+        path = SITE / "revision/chapters" / source.name
+        path.parent.mkdir(parents=True, exist_ok=True)
+        path.write_text(build_chapter(source, titles), encoding="utf-8")
+        paths.append(path)
+    for path in paths:
+        doc = parse(path.read_text(encoding="utf-8"))
+        for href in doc.links:
+            u = urlsplit(href)
+            if u.scheme or u.netloc:
+                continue
+            target = (path.parent / unquote(u.path)).resolve() if u.path else path
+            assert target.is_file(), f"Missing asset or page: {path.name}: {href}"
+            if u.fragment:
+                assert u.fragment in (doc.ids if target == path else parse(target.read_text(encoding="utf-8")).ids), f"Missing anchor: {path.name}: {href}"
     css = SITE / "assets/style.css"
     assert css.is_file() and css.stat().st_size > 0
     for link in re.findall(r'url\(["\']?([^)"\']+)["\']?\)', css.read_text(encoding="utf-8")):
         if not urlsplit(link).scheme:
             assert (css.parent / link).is_file(), f"Missing CSS asset: {link}"
     print("PASS: review HTML generated; local CSS, font assets, links and citation anchors checked.")
-    print(path.relative_to(ROOT))
+    print("Generated", len(paths), "review chapters")
 
 if __name__ == "__main__":
     main()
