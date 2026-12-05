@@ -29,3 +29,18 @@ article .table-wrap table :is(th,td):first-child, article .table-wrap table[data
   pre { font-size:8.5pt; line-height:1.5; padding:6pt; white-space:pre-wrap; overflow:visible; overflow-wrap:anywhere; word-break:break-word; } pre code { font-size:inherit; }
   a { color:inherit; text-decoration:none; } * { print-color-adjust:exact; }
 }
+
+/* Part/Chapter 간지: 하네스 도서의 승인 남색 스타일, AI-Book B5 176×250mm. */
+.book-divider { box-sizing:border-box; display:block; position:relative; width:100%; max-width:176mm; aspect-ratio:176/250; margin:0 auto 3rem; padding:1.72%; background:#fff; container-type:inline-size; }
+.book-divider-panel { position:relative; width:100%; height:100%; background-color:#182330; background-image:url("chapter-divider-texture.svg"),radial-gradient(ellipse at 50% 44%,#23303d 0%,#182330 62%,#141d29 100%); background-size:160px 160px,100% 100%; background-blend-mode:soft-light,normal; color:#e5e3da; text-align:center; }
+.book-divider .book-divider-number { position:absolute; top:12%; left:0; width:100%; display:flex; align-items:center; flex-direction:column; gap:1.65cqw; color:#e5e3da; }
+.book-divider .book-divider-number span { display:block; width:.85cqw; height:.85cqw; background:#8d9ca8; }
+.book-divider .book-divider-number p { font-size:2.8cqw; font-weight:400; letter-spacing:.12em; line-height:1.5; margin:0; }
+.book-divider .book-divider-heading { position:absolute; top:36.6%; left:12.35%; right:12.35%; padding:3.8cqw 1cqw 4.2cqw; border-top:.35cqw solid #8d9ca8; border-bottom:.35cqw solid #8d9ca8; }
+.book-divider .book-divider-title { color:#e5e3da; font-size:5.55cqw; font-weight:700; line-height:1.38; letter-spacing:-.04em; word-break:keep-all; overflow-wrap:break-word; margin:0 0 1.5cqw; }
+.book-divider .book-divider-subtitle { color:#bac4cc; font-size:3.55cqw; font-weight:400; line-height:1.45; letter-spacing:-.035em; word-break:keep-all; overflow-wrap:break-word; margin:0; }
+.part-divider .book-divider-title { font-size:6.2cqw; }
+@media print {
+  .book-divider { width:150mm; max-width:100%; height:218mm; aspect-ratio:auto; margin:0; padding:1.72%; break-inside:avoid; break-after:page; page-break-after:always; print-color-adjust:exact; }
+  .book-divider-panel { print-color-adjust:exact; }
+}
