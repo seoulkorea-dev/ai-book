@@ -1,0 +1,134 @@
+# Chapter 3~12 개정 초안 이동 기록
+
+기존 main 원고에서 절 단위 이동 및 장별 도입 설명 보강. 본문 원문·예제·인용 키 보존 우선. 장별 심화 집필, 중복 표 정리, 미수록 그림 설계와 기존 그림 재설계, 인용 번호 및 교차 참조 검수, 법·제품 정보 현행 확인, 렌더링·B5 인쇄 검수 미완료. 원고는 아직 배포 대상이 아니며 저자 최종 승인 전이다.
+
+- Chapter 3: 10064자 / 49문단 / 표 8 / 그림 1
+- Chapter 4: 2484자 / 14문단 / 표 2 / 그림 1
+- Chapter 5: 9436자 / 53문단 / 표 10 / 그림 2
+- Chapter 6: 6664자 / 42문단 / 표 6 / 그림 1
+- Chapter 7: 6276자 / 32문단 / 표 5 / 그림 0
+- Chapter 8: 4251자 / 26문단 / 표 1 / 그림 1
+- Chapter 9: 3270자 / 19문단 / 표 3 / 그림 0
+- Chapter 10: 6613자 / 38문단 / 표 9 / 그림 2
+- Chapter 11: 6274자 / 27문단 / 표 9 / 그림 0
+- Chapter 12: 9535자 / 48문단 / 표 10 / 그림 0
+
+## 원문 추적
+- 기존 2장 #elements → Chapter 3 #elements
+- 기존 2장 #frameworks → Chapter 3 #frameworks
+- 기존 2장 #clarity → Chapter 3 #clarity
+- 기존 2장 #role → Chapter 3 #role
+- 기존 2장 #format → Chapter 3 #format
+- 기존 2장 #fix → Chapter 3 #fix
+- 기존 2장 #example → Chapter 3 #example
+- 기존 3장 #overview → Chapter 3 #overview
+- 기존 3장 #fewshot → Chapter 3 #fewshot
+- 기존 3장 #cot → Chapter 3 #cot
+- 기존 3장 #react → Chapter 3 #react
+- 기존 3장 #chaining → Chapter 3 #chaining
+- 기존 3장 #korean → Chapter 3 #korean
+- 기존 3장 #combine → Chapter 3 #combine
+- 기존 3장 #example → Chapter 3 #old3-example
+- 기존 2장 #types → Chapter 4 #types
+- 기존 2장 #delimiters → Chapter 4 #delimiters
+- 기존 2장 #input-position → Chapter 4 #input-position
+- 기존 4장 #conversation → Chapter 4 #conversation
+- 기존 4장 #types → Chapter 5 #types
+- 기존 4장 #features → Chapter 5 #features
+- 기존 4장 #causes → Chapter 5 #causes
+- 기존 4장 #signals → Chapter 5 #signals
+- 기존 4장 #measures → Chapter 5 #measures
+- 기존 4장 #crosscheck → Chapter 5 #crosscheck
+- 기존 4장 #checklist → Chapter 5 #checklist
+- 기존 4장 #practice → Chapter 5 #practice
+- 기존 4장 #automation-bias → Chapter 5 #automation-bias
+- 기존 3장 #reverse → Chapter 5 #reverse
+- 기존 3장 #improve → Chapter 5 #improve
+- 기존 4장 #cycle → Chapter 5 #cycle
+- 기존 4장 #criteria → Chapter 5 #criteria
+- 기존 4장 #fixes → Chapter 5 #fixes
+- 기존 4장 #testset → Chapter 5 #testset
+- 기존 4장 #record → Chapter 5 #record
+- 기존 4장 #revision → Chapter 5 #revision
+- 기존 4장 #feedback → Chapter 5 #feedback
+- 기존 4장 #parallel → Chapter 5 #parallel
+- 기존 4장 #example → Chapter 5 #example
+- 기존 4장 #check → Chapter 5 #check
+- 기존 5장 #uses → Chapter 6 #uses
+- 기존 5장 #explain → Chapter 6 #explain
+- 기존 5장 #tutor → Chapter 6 #tutor
+- 기존 5장 #socratic → Chapter 6 #socratic
+- 기존 5장 #notes → Chapter 6 #notes
+- 기존 5장 #plan → Chapter 6 #plan
+- 기존 5장 #language → Chapter 6 #language
+- 기존 5장 #research → Chapter 6 #research
+- 기존 5장 #sources → Chapter 6 #sources
+- 기존 5장 #summary → Chapter 6 #summary
+- 기존 5장 #integrity → Chapter 6 #integrity
+- 기존 5장 #example → Chapter 6 #example
+- 기존 5장 #check → Chapter 6 #check
+- 기존 6장 #before → Chapter 7 #before
+- 기존 6장 #tasks → Chapter 7 #tasks
+- 기존 6장 #modes → Chapter 7 #modes
+- 기존 6장 #data → Chapter 7 #data
+- 기존 6장 #hr → Chapter 7 #hr
+- 기존 6장 #work-types → Chapter 7 #work-types
+- 기존 6장 #communication → Chapter 7 #communication
+- 기존 6장 #strategy → Chapter 7 #strategy
+- 기존 6장 #analysis → Chapter 7 #analysis
+- 기존 6장 #example → Chapter 7 #example
+- 기존 6장 #check → Chapter 7 #check
+- 기존 6장 #project → Chapter 8 #project
+- 기존 6장 #project-start → Chapter 8 #project-start
+- 기존 6장 #project-wbs → Chapter 8 #project-wbs
+- 기존 6장 #project-schedule → Chapter 8 #project-schedule
+- 기존 6장 #project-risk → Chapter 8 #project-risk
+- 기존 6장 #project-report → Chapter 8 #project-report
+- 기존 6장 #project-manager → Chapter 8 #project-manager
+- 기존 6장 #creative → Chapter 9 #creative
+- 기존 6장 #types → Chapter 9 #types
+- 기존 6장 #workflow → Chapter 9 #workflow
+- 기존 6장 #story → Chapter 9 #story
+- 기존 6장 #platform → Chapter 9 #platform
+- 기존 6장 #image-prompt → Chapter 9 #image-prompt
+- 기존 6장 #presentation → Chapter 9 #presentation
+- 기존 7장 #choose → Chapter 10 #choose
+- 기존 7장 #layers → Chapter 10 #layers
+- 기존 7장 #products → Chapter 10 #products
+- 기존 7장 #specialized → Chapter 10 #specialized
+- 기존 7장 #open → Chapter 10 #open
+- 기존 7장 #mcp → Chapter 10 #mcp
+- 기존 7장 #procedure → Chapter 10 #procedure
+- 기존 7장 #tracking → Chapter 10 #tracking
+- 기존 7장 #tool-sheet → Chapter 10 #tool-sheet
+- 기존 8장 #agents → Chapter 10 #agents
+- 기존 7장 #competencies → Chapter 11 #competencies
+- 기존 7장 #foundation → Chapter 11 #foundation
+- 기존 7장 #self-assessment → Chapter 11 #self-assessment
+- 기존 7장 #practice → Chapter 11 #practice
+- 기존 7장 #example → Chapter 11 #example
+- 기존 8장 #personal → Chapter 11 #personal
+- 기존 8장 #overreliance → Chapter 11 #overreliance
+- 기존 8장 #before-use → Chapter 11 #before-use
+- 기존 8장 #balance → Chapter 11 #balance
+- 기존 6장 #organization → Chapter 11 #organization
+- 기존 6장 #stages → Chapter 11 #stages
+- 기존 6장 #industry → Chapter 11 #industry
+- 기존 6장 #statistics → Chapter 11 #statistics
+- 기존 8장 #principles → Chapter 12 #principles
+- 기존 8장 #bias → Chapter 12 #bias
+- 기존 8장 #bias-check → Chapter 12 #bias-check
+- 기존 8장 #privacy → Chapter 12 #privacy
+- 기존 8장 #rights → Chapter 12 #rights
+- 기존 8장 #copyright → Chapter 12 #copyright
+- 기존 8장 #plagiarism → Chapter 12 #plagiarism
+- 기존 8장 #transparency → Chapter 12 #transparency
+- 기존 8장 #disclosure → Chapter 12 #disclosure
+- 기존 8장 #labeling → Chapter 12 #labeling
+- 기존 8장 #responsibility → Chapter 12 #responsibility
+- 기존 8장 #environment → Chapter 12 #environment
+- 기존 8장 #policy → Chapter 12 #policy
+- 기존 8장 #security → Chapter 12 #security
+- 기존 8장 #regulation → Chapter 12 #regulation
+- 기존 8장 #example → Chapter 12 #example
+- 기존 8장 #check → Chapter 12 #check
