@@ -5,6 +5,12 @@ on:
     branches:
       - ai-book-reversion-20261205
   workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Explicitly approved Pages preview deployment'
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -297,7 +303,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.ref == 'refs/heads/ai-book-reversion-20261205'
+    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/ai-book-reversion-20261205' && inputs.publish == true
     runs-on: ubuntu-latest
     permissions:
       contents: read
