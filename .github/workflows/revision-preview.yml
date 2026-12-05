@@ -48,7 +48,7 @@ jobs:
                   response = page.goto(base + "/revision/chapters/" + filename, wait_until="networkidle")
                   assert response.ok
                   page.evaluate("document.fonts.ready")
-                  assert page.locator("h1").inner_text().find(f"Chapter {n}") >= 0
+                  assert page.locator("h1 .h-num").text_content().strip() == f"Chapter {n}", page.locator("h1").text_content()
                   assert page.locator("article svg.revision-diagram").count() >= 1
                   if n == 1:
                       assert page.locator("table").count() == 4
