@@ -119,15 +119,9 @@
 <p>개선 절차는 프롬프트를 수정해 다시 실행하는 방법입니다. 반면, 대화 중 답변 수정은 첫 답변이 기대와 다를 때 같은 대화 안에서 답변을 다듬는 방법입니다. 이때 피드백의 내용과 방식에 따라 원하는 답변까지의 반복 횟수가 달라집니다. 피드백 방식, 대화의 유지 여부, 안의 수의 세 가지는 수정을 시작하기 전에 정합니다.</p>
 <ul><li><b>피드백 방식</b>: 피드백은 현상, 기준, 요청의 세 부분으로 나눠 전달합니다.</li><li><b>대화의 유지 여부</b>: 앞의 대화 기록이 도움이 되면 같은 대화에서 이어 가고, 잘못된 가정이 쌓였으면 새 대화에서 시작합니다.</li><li><b>안의 수</b>: 방향이 정해져 있으면 한 안을 다듬고, 방향이 정해지지 않았으면 서로 다른 안을 여러 개 받아 비교하는 병렬 탐색을 합니다.</li></ul>
 <h3 id="feedback">구조화된 피드백</h3>
-<p>현상, 기준, 요청의 세 부분으로 나눠 작성한 피드백을 구조화된 피드백이라고 합니다. "다시 해 줘", "더 좋게" 같은 피드백은 수정 방향을 알려 주지 않습니다. 그래서 사용자는 피드백을 세 부분으로 나눠 작성합니다(표 5-6).</p>
-<figure class="fig" id="tbl-5-6"><figcaption><b class="caption-number">표 5-6.</b> 피드백 구성</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col><col class="w30"><col class="w60"></colgroup>
-<thead><tr><th>부분</th><th>기재 사항</th><th>작성 예제</th></tr></thead>
-<tbody>
-<tr><td>현상</td><td>답변에서 문제가 된 부분을 지목</td><td>두 번째 문단의 매출 수치가 표와 달라.</td></tr>
-<tr><td>기준</td><td>무엇이 맞는지, 왜 문제인지</td><td>표의 3분기 매출은 12억 원이야.</td></tr>
-<tr><td>요청</td><td>수정 범위와 방식</td><td>두 번째 문단만 표 수치로 수정하고 나머지는 그대로 둬.</td></tr>
-</tbody></table></div>
-</figure>
+<p>현상, 기준, 요청의 세 부분으로 나눠 작성한 피드백을 구조화된 피드백이라고 합니다. "다시 해 줘", "더 좋게" 같은 피드백은 수정 방향을 알려 주지 않습니다. 그래서 사용자는 피드백을 세 부분으로 나눠 작성합니다(앞의 설명).</p>
+<p>피드백 구성의 주요 항목은 다음과 같습니다.</p>
+<ul><li><b>현상</b>: 답변에서 문제가 된 부분을 지목 — 두 번째 문단의 매출 수치가 표와 달라.</li><li><b>기준</b>: 무엇이 맞는지, 왜 문제인지 — 표의 3분기 매출은 12억 원이야.</li><li><b>요청</b>: 수정 범위와 방식 — 두 번째 문단만 표 수치로 수정하고 나머지는 그대로 둬.</li></ul>
 <p>요청 부분에는 수정 범위를 적습니다. 범위가 없으면 모델이 문제가 없던 부분까지 다시 작성할 수 있습니다. 그러면 이미 확인한 부분도 다시 검토해야 합니다.</p>
 <h3 id="parallel">여러 안을 받아 비교하는 병렬 탐색</h3>
 <p>서로 다른 초안을 여러 개 받아 사람이 비교하고 선택하는 방법을 병렬 탐색이라고 합니다. 병렬 탐색은 결과물의 방향이 정해지지 않았을 때 사용합니다. 한 안을 계속 수정하면 처음 방향에서 벗어나기 어렵기 때문입니다.</p>
@@ -147,8 +141,8 @@
 <p>이 요청은 세 안의 시작 방식을 각각 지정해 구성이 겹치지 않게 합니다. 슬라이드 수의 상한, 예상 반발에 답하는 위치, 맞는 청중의 세 가지 공통 항목은 세 안을 같은 기준으로 비교하게 합니다. 사례 자리를 비워 두게 한 것은 모델이 사례를 지어내는 외재적 환각을 줄이기 위해서입니다.</p>
 <h2 id="example">예제: 교육 안내문 정리의 원문 대조</h2>
 <p>문서 보안 교육 안내문 정리는 사내 교육 안내문을 표로 정리하게 한 뒤, 답변의 각 행을 원문인 안내문과 대조하는 예제입니다. 예제 프롬프트는 모델에 출처 표시와 모름 허용을 지시합니다. 안내문, 날짜, 부서, 내선 번호는 가상의 예입니다.</p>
-<p>예제 프롬프트를 만들기 전에 같은 안내문으로 개선 절차를 진행했습니다. 처음 요청은 세 차례 실행하는 동안 출력 형식과 제약 조건을 한 번씩 수정한 뒤 모든 기준에 합격했습니다(표 5-7).</p>
-<figure class="fig" id="tbl-5-7"><figcaption><b class="caption-number">표 5-7.</b> 프롬프트 수정 기록 예</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col><col class="w30"><col class="w35"><col></colgroup>
+<p>예제 프롬프트를 만들기 전에 같은 안내문으로 개선 절차를 진행했습니다. 처음 요청은 세 차례 실행하는 동안 출력 형식과 제약 조건을 한 번씩 수정한 뒤 모든 기준에 합격했습니다(표 5-6).</p>
+<figure class="fig" id="tbl-5-6"><figcaption><b class="caption-number">표 5-6.</b> 프롬프트 수정 기록 예</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col><col class="w30"><col class="w35"><col></colgroup>
 <thead><tr><th>차수</th><th>변경한 요소</th><th>결과</th><th>다음에 할 일</th></tr></thead>
 <tbody>
 <tr><td>1</td><td>처음 요청 "이 교육 안내문 정리해 줘."</td><td>문단으로 요약되어 신청 기한이 문장 속에 묻힘</td><td>출력 형식 지정</td></tr>
@@ -168,8 +162,8 @@
 - 준비물: 노트북(사내 보안 프로그램 설치)
 - 문의: 인재개발팀 내선 2040
 &lt;/안내문&gt;</code></pre>
-<p>표 5-8는 대조 과정을 보이려고 오류 두 곳을 일부러 포함한 가상의 답변입니다. 항목, 세부 사항, 근거의 세 열 가운데 근거 열이 대조할 안내문 줄을 가리킵니다.</p>
-<figure class="fig" id="tbl-5-8"><figcaption><b class="caption-number">표 5-8.</b> 교육 안내문 정리의 답변 예</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col class="w20"><col class="w55"><col class="w25"></colgroup>
+<p>표 5-7는 대조 과정을 보이려고 오류 두 곳을 일부러 포함한 가상의 답변입니다. 항목, 세부 사항, 근거의 세 열 가운데 근거 열이 대조할 안내문 줄을 가리킵니다.</p>
+<figure class="fig" id="tbl-5-7"><figcaption><b class="caption-number">표 5-7.</b> 교육 안내문 정리의 답변 예</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col class="w20"><col class="w55"><col class="w25"></colgroup>
 <thead><tr><th>항목</th><th>세부 사항</th><th>근거</th></tr></thead>
 <tbody>
 <tr><td>교육일</td><td>11월 12일(목) 14:00~16:00</td><td>교육일</td></tr>
@@ -180,8 +174,8 @@
 <tr><td>문의</td><td>인재개발팀 내선 2040</td><td>문의</td></tr>
 </tbody></table></div>
 </figure>
-<p>대조할 때는 행마다 근거 열이 가리키는 안내문 줄을 찾아 세부 사항과 한 단어씩 비교합니다. 대조 결과, 대상과 준비물의 두 행에서 오류가 나왔고 나머지 네 행은 안내문과 일치했습니다(표 5-9).</p>
-<figure class="fig" id="tbl-5-9"><figcaption><b class="caption-number">표 5-9.</b> 교육 안내문 정리의 원문 대조 결과</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col class="w15"><col class="w30"><col class="w35"><col class="w20"></colgroup>
+<p>대조할 때는 행마다 근거 열이 가리키는 안내문 줄을 찾아 세부 사항과 한 단어씩 비교합니다. 대조 결과, 대상과 준비물의 두 행에서 오류가 나왔고 나머지 네 행은 안내문과 일치했습니다(표 5-8).</p>
+<figure class="fig" id="tbl-5-8"><figcaption><b class="caption-number">표 5-8.</b> 교육 안내문 정리의 원문 대조 결과</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col class="w15"><col class="w30"><col class="w35"><col class="w20"></colgroup>
 <thead><tr><th>항목</th><th>원문의 해당 줄</th><th>판정</th><th>조치</th></tr></thead>
 <tbody>
 <tr><td>대상</td><td>신청자 가운데 선착순 40명</td><td>내재적 환각(인원이 안내문과 다름)</td><td>40명으로 수정</td></tr>
@@ -190,12 +184,12 @@
 </tbody></table></div>
 </figure>
 <p>두 오류 모두 근거 열은 올바른 줄을 가리켰습니다. 출처 표시는 대조할 위치를 알려 줄 뿐 내용이 맞다는 보증은 아닙니다. 그래서 근거가 적혀 있어도 사용자는 내용을 원문과 비교합니다.</p>
-<p>표 5-8의 답변은 오류를 일부러 포함한 가상의 답변이므로, 제약 조건만으로 원문에 없는 내용을 막을 수 있는지는 이 예제로 판단하지 않습니다.</p>
+<p>표 5-7의 답변은 오류를 일부러 포함한 가상의 답변이므로, 제약 조건만으로 원문에 없는 내용을 막을 수 있는지는 이 예제로 판단하지 않습니다.</p>
 <p>근거 열에 항목 이름 대신 안내문 줄을 그대로 옮겨 적게 하면 다음 실행에서 대조가 쉬워집니다. 세부 사항과 근거를 한 행 안에서 비교할 수 있기 때문입니다.</p>
 <p>안내문은 발행 부서가 유일한 원자료이므로 따로 확인할 독립된 출처가 없습니다. 내용에 의문이 있으면 사용자는 안내문의 문의처에 직접 확인합니다.</p>
 <h2 id="check">결과의 확인 방법</h2>
-<p>확인 대상과 기준을 결과 사용 전에 정해 두면, 확인이 사람의 기억이나 그날의 주의력에 좌우되지 않습니다. 이 장의 확인 대상은 요청 방식, 결과의 사실, 확인 순서, 프롬프트 수정에 걸쳐 있고, 대상마다 확인 방법과 기준이 다릅니다(표 5-10).</p>
-<figure class="fig" id="tbl-5-10"><figcaption><b class="caption-number">표 5-10.</b> 환각 대응과 결과 개선의 확인 방법</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col class="w25"><col class="w40"><col class="w35"></colgroup>
+<p>확인 대상과 기준을 결과 사용 전에 정해 두면, 확인이 사람의 기억이나 그날의 주의력에 좌우되지 않습니다. 이 장의 확인 대상은 요청 방식, 결과의 사실, 확인 순서, 프롬프트 수정에 걸쳐 있고, 대상마다 확인 방법과 기준이 다릅니다(표 5-9).</p>
+<figure class="fig" id="tbl-5-9"><figcaption><b class="caption-number">표 5-9.</b> 환각 대응과 결과 개선의 확인 방법</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col class="w25"><col class="w40"><col class="w35"></colgroup>
 <thead><tr><th>확인 항목</th><th>확인 방법</th><th>확인 기준</th></tr></thead>
 <tbody>
 <tr><td>근거 자료와 출처 표시</td><td>근거 자료를 제공하고 주장마다 근거 위치를 표시하게 함</td><td>답변의 주장마다 근거 위치가 있음</td></tr>
@@ -208,4 +202,7 @@
 <tr><td>개선한 프롬프트</td><td>대표 입력 모음으로 다시 실행</td><td>모든 입력이 평가 기준 네 가지에 합격</td></tr>
 </tbody></table></div>
 </figure>
+<h2 id="applied-details">오류의 영향을 기준으로 확인하기</h2>
+<p>문장의 어색한 표현과 계약 금액의 오류는 업무에 미치는 영향이 다릅니다. 결과를 사용하는 목적에 따라 원문으로 확인할 값, 계산으로 확인할 값, 추가 확인이 필요한 주장을 구분합니다.</p>
+<p>교육 안내문에 날짜와 요일이 모두 표시되어 있다면 둘 다 확인합니다. 원문 자체에서 날짜와 요일이 충돌하면 담당 부서에 문의합니다. 대표 입력에 누락과 충돌 사례도 포함하면 개선한 요청이 정상 자료에만 맞추어져 있는지 확인할 수 있습니다.</p>
 <h2 id="principle">정리와 점검 질문</h2><p class="principle">원문과 독립 자료로 검증하고 사전에 정한 평가 기준에 따라 개선합니다.</p>
