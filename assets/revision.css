@@ -7,7 +7,7 @@ article .fig figcaption .caption-number { color:#036892; font-weight:700; }
 article figure[id^="tbl-"] > figcaption { margin:0 0 .6em; font-weight:700; }
 article .table-wrap { overflow-x:auto; }
 article .table-wrap table { width:100%; table-layout:fixed; border:0; border-top:2px solid #738B96; border-collapse:collapse; background:#fff; }
-article .table-wrap th, article .table-wrap td { border:0; border-bottom:1px solid #D6DCE0; padding:.45em .35em; color:#2B2A26; background:#fff; text-align:left; vertical-align:top; font-weight:400; white-space:normal; overflow-wrap:anywhere; width:auto; }
+article .table-wrap th, article .table-wrap td { border:0; border-bottom:1px solid #D6DCE0; padding:8px 12px; color:#2B2A26; background:#fff; text-align:left; vertical-align:top; font-weight:400; white-space:normal; overflow-wrap:anywhere; width:auto; }
 article .table-wrap thead th { background:#EFF5F7; color:#244555; font-weight:700; }
 article .table-wrap tbody td:first-child { font-weight:700; }
 article .table-wrap table :is(th,td):first-child, article .table-wrap table[data-label-cols="2"] :is(th,td):nth-child(2) { white-space:nowrap; overflow-wrap:normal; width:auto; }

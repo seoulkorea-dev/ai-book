@@ -54,36 +54,83 @@ jobs:
                   const n = Number(table.dataset.labelCols || 1);
                   const columns = Array.from(table.querySelectorAll('colgroup col'));
                   const rows = Array.from(table.rows);
-                  const widths = [];
-                  for (let i=0; i<n; i++) {
-                      let max = 0;
-                      for (const row of rows) {
-                          const cell = row.cells[i];
-                          const span = document.createElement('span');
-                          span.textContent = cell.textContent.trim();
-                          Object.assign(span.style,{display:'inline-block',whiteSpace:'nowrap',position:'absolute',visibility:'hidden',font:getComputedStyle(cell).font});
-                          document.body.appendChild(span);
-                          const cs = getComputedStyle(cell);
-                          max = Math.max(max,span.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 2);
-                          span.remove();
+                  const total = table.getBoundingClientRect().width;
+                  const needs = columns.map((_, i) => Math.ceil(Math.max(...rows.map(row => {
+                      const cell = row.cells[i];
+                      const cs = getComputedStyle(cell);
+                      const span = document.createElement('span');
+                      span.textContent = cell.textContent.trim();
+                      Object.assign(span.style,{display:'inline-block',whiteSpace:'nowrap',position:'absolute',visibility:'hidden',font:cs.font});
+                      document.body.appendChild(span);
+                      const width = span.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 1;
+                      span.remove();
+                      return width;
+                  }))));
+                  const left = needs.slice(0,n);
+                  const available = total - left.reduce((a,b)=>a+b,0);
+                  const detail = needs.slice(n);
+                  if (available <= 0 || !detail.length) throw new Error('Insufficient detail width');
+                  const apply = values => columns.forEach((col,i) => {
+                      col.removeAttribute('width');
+                      col.className='';
+                      col.style.width = i<n ? values[i]+'px' : (values[i]/available*100*(available/total))+'%';
+                  });
+                  const equal = available/detail.length;
+                  let values = [...left,...detail.map(()=>equal)];
+                  apply(values);
+                  const lineCount = cell => {
+                      const range = document.createRange();
+                      range.selectNodeContents(cell);
+                      const ys = new Set(Array.from(range.getClientRects()).filter(r=>r.width>0 && r.height>0).map(r=>Math.round(r.top)));
+                      return Math.max(1,ys.size);
+                  };
+                  const evaluate = () => {
+                      const scores = rows.flatMap(row=>Array.from(row.cells).slice(n).map(lineCount));
+                      return {wraps:scores.filter(v=>v>1).length, lines:scores.reduce((a,b)=>a+b,0)};
+                  };
+                  const initial = evaluate();
+                  let mode = detail.length===1?'single':'equal';
+                  if (detail.length>1 && initial.wraps>0) {
+                      let best=values.slice(), bestScore=initial;
+                      const consider = candidate => {
+                          apply(candidate);
+                          const score=evaluate();
+                          if(score.wraps<bestScore.wraps || (score.wraps===bestScore.wraps && score.lines<bestScore.lines)) {
+                              best=candidate.slice(); bestScore=score;
+                          }
+                      };
+                      if(detail.length===2) {
+                          const min=Math.min(available*.33,Math.max(90,available*.2));
+                          const exact=[detail[0],available-detail[1],available*detail[0]/(detail[0]+detail[1])];
+                          for(const x of exact) if(x>=min && x<=available-min) consider([...left,x,available-x]);
+                          for(let x=min;x<=available-min;x+=4) consider([...left,x,available-x]);
+                      } else {
+                          const sum=detail.reduce((a,b)=>a+b,0);
+                          consider([...left,...detail.map(v=>available*v/sum)]);
                       }
-                      widths.push(Math.ceil(max));
-                      columns[i].style.width = widths[i] + 'px';
+                      values=best;
+                      if(values.slice(n).some(v=>Math.abs(v-equal)>1)) mode='content-adjusted';
+                      else mode='equal-best-fit';
+                      apply(values);
                   }
-                  for(let i=n;i<columns.length;i++) columns[i].style.width = '';
-                  return widths;
+                  const final=evaluate();
+                  if (final.wraps>initial.wraps || (final.wraps===initial.wraps && final.lines>initial.lines)) throw new Error('Layout worsened');
+                  for(const row of rows) {
+                      for(let i=0;i<n;i++) if(lineCount(row.cells[i])!==1 || row.cells[i].scrollWidth>row.cells[i].clientWidth+1) throw new Error('Label overflow: '+row.cells[i].textContent);
+                      for(const cell of row.cells) {
+                          const cs=getComputedStyle(cell);
+                          if(cs.paddingLeft!=='12px'||cs.paddingRight!=='12px'||cs.paddingTop!=='8px'||cs.paddingBottom!=='8px') throw new Error('Padding mismatch');
+                          if(cell.scrollWidth>cell.clientWidth+1) throw new Error('Cell overflow: '+cell.textContent);
+                      }
+                  }
+                  return {id:table.closest('figure').id,labelColumns:n,mode,needs,widths:Array.from(rows[0].cells).map(cell=>Math.round(cell.getBoundingClientRect().width*10)/10),initial,final};
               })""")
-              assert len(widths[1]) == 2
-              print("Measured label widths:", widths)
-              page.evaluate("""() => {
-                  for (const table of document.querySelectorAll('article table')) {
-                      const n=Number(table.dataset.labelCols||1);
-                      for (const row of table.rows) for(let i=0;i<n;i++) {
-                          const cell=row.cells[i];
-                          if(cell.scrollWidth > cell.clientWidth+1) throw new Error('label overflow: '+cell.textContent);
-                      }
-                  }
-              }""")
+              assert len(widths)==4 and widths[1]["labelColumns"]==2
+              assert all(x["mode"] in ("single","equal") for x in widths if x["initial"]["wraps"]==0)
+              import json
+              print("TABLE_LAYOUT "+json.dumps(widths,ensure_ascii=False))
+              Path("review-check").mkdir(exist_ok=True)
+              Path("review-check/table-layout.json").write_text(json.dumps(widths,ensure_ascii=False,indent=2),encoding="utf-8")
               Path("_site/revision/chapters/ch01.html").write_text(page.content(), encoding="utf-8")
               for i, figure in enumerate(page.locator("article svg.revision-diagram").all(), 1):
                   assert figure.is_visible()
