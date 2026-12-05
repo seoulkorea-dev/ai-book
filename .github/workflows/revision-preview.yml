@@ -23,7 +23,7 @@ jobs:
         run: python3 scripts/build_revision_preview.py
       - name: Install browser for CSS validation
         run: |
-          python3 -m pip install playwright
+          python3 -m pip install playwright pypdf
           python3 -m playwright install --with-deps chromium
       - name: Render review page and verify CSS
         run: |
@@ -43,6 +43,11 @@ jobs:
               import json
               Path("review-check").mkdir(exist_ok=True)
               report = []
+              print_report = []
+              from pypdf import PdfReader
+              print_page = browser.new_page(viewport={"width": 567, "height": 831}, device_scale_factor=1)
+              print_page.emulate_media(media="print")
+              Path("review-check/print").mkdir(exist_ok=True)
               for n in range(1, 13):
                   filename = f"ch{n:02d}.html"
                   response = page.goto(base + "/revision/chapters/" + filename, wait_until="networkidle")
@@ -154,9 +159,106 @@ jobs:
                   report.append({"chapter": n, "tables": page.locator("article table").count(), "figures": page.locator("article svg.revision-diagram").count(), "layout": layout, "warnings": warnings})
                   Path("_site/revision/chapters", filename).write_text(page.content(), encoding="utf-8")
                   page.screenshot(path=f"review-check/{filename[:-5]}.png", full_page=True)
+                  response = print_page.goto(base + "/revision/chapters/" + filename, wait_until="networkidle")
+                  assert response.ok
+                  print_page.evaluate("document.fonts.ready")
+                  print_layout = print_page.evaluate("""() => Array.from(document.querySelectorAll('article table')).map(table => {
+                              const n = Number(table.dataset.labelCols || 1);
+                              const columns = Array.from(table.querySelectorAll('colgroup col'));
+                              const rows = Array.from(table.rows);
+                              const total = table.getBoundingClientRect().width;
+                              const needs = columns.map((_, i) => Math.ceil(Math.max(...rows.map(row => {
+                                  const cell = row.cells[i];
+                                  const cs = getComputedStyle(cell);
+                                  const span = document.createElement('span');
+                                  span.textContent = cell.textContent.trim();
+                                  Object.assign(span.style,{display:'inline-block',whiteSpace:'nowrap',position:'absolute',visibility:'hidden',font:cs.font});
+                                  document.body.appendChild(span);
+                                  const width = span.getBoundingClientRect().width + parseFloat(cs.paddingLeft) + parseFloat(cs.paddingRight) + 1;
+                                  span.remove();
+                                  return width;
+                              }))));
+                              const left = needs.slice(0,n);
+                              const available = total - left.reduce((a,b)=>a+b,0);
+                              const detail = needs.slice(n);
+                              if (available <= 0 || !detail.length) throw new Error('Insufficient detail width');
+                              const apply = values => columns.forEach((col,i) => {
+                                  col.removeAttribute('width');
+                                  col.className='';
+                                  col.style.setProperty('--print-col-width', values[i]+'px');
+                              });
+                              const equal = available/detail.length;
+                              let values = [...left,...detail.map(()=>equal)];
+                              apply(values);
+                              const lineCount = cell => {
+                                  const range = document.createRange();
+                                  range.selectNodeContents(cell);
+                                  const ys = new Set(Array.from(range.getClientRects()).filter(r=>r.width>0 && r.height>0).map(r=>Math.round(r.top)));
+                                  return Math.max(1,ys.size);
+                              };
+                              const evaluate = () => {
+                                  const scores = rows.flatMap(row=>Array.from(row.cells).slice(n).map(lineCount));
+                                  return {wraps:scores.filter(v=>v>1).length, lines:scores.reduce((a,b)=>a+b,0)};
+                              };
+                              const initial = evaluate();
+                              let mode = detail.length===1?'single':'equal';
+                              if (detail.length>1 && initial.wraps>0) {
+                                  let best=values.slice(), bestScore=initial;
+                                  const consider = candidate => {
+                                      apply(candidate);
+                                      const score=evaluate();
+                                      if(score.wraps<bestScore.wraps || (score.wraps===bestScore.wraps && score.lines<bestScore.lines)) {
+                                          best=candidate.slice(); bestScore=score;
+                                      }
+                                  };
+                                  if(detail.length===2) {
+                                      const min=Math.min(available*.33,Math.max(90,available*.2));
+                                      const exact=[detail[0],available-detail[1],available*detail[0]/(detail[0]+detail[1])];
+                                      for(const x of exact) if(x>=min && x<=available-min) consider([...left,x,available-x]);
+                                      for(let x=min;x<=available-min;x+=4) consider([...left,x,available-x]);
+                                  } else {
+                                      const sum=detail.reduce((a,b)=>a+b,0);
+                                      consider([...left,...detail.map(v=>available*v/sum)]);
+                                  }
+                                  values=best;
+                                  if(values.slice(n).some(v=>Math.abs(v-equal)>1)) mode='content-adjusted';
+                                  else mode='equal-best-fit';
+                                  apply(values);
+                              }
+                              const final=evaluate();
+                              if (final.wraps>initial.wraps || (final.wraps===initial.wraps && final.lines>initial.lines)) throw new Error('Layout worsened');
+                              for(const row of rows) {
+                                  for(let i=0;i<n;i++) if(lineCount(row.cells[i])!==1 || row.cells[i].scrollWidth>row.cells[i].clientWidth+1) throw new Error('Label overflow: '+row.cells[i].textContent);
+                                  for(const cell of row.cells) {
+                                      const cs=getComputedStyle(cell);
+                                      if(Math.abs(parseFloat(cs.paddingLeft)-20/3)>0.1||Math.abs(parseFloat(cs.paddingRight)-20/3)>0.1||Math.abs(parseFloat(cs.paddingTop)-16/3)>0.1||Math.abs(parseFloat(cs.paddingBottom)-16/3)>0.1) throw new Error('Padding mismatch');
+                                      if(cell.scrollWidth>cell.clientWidth+1) throw new Error('Cell overflow: '+cell.textContent);
+                                  }
+                              }
+                              return {id:table.closest('figure').id,labelColumns:n,mode,needs,widths:Array.from(rows[0].cells).map(cell=>Math.round(cell.getBoundingClientRect().width*10)/10),initial,final};
+                          })""")
+                  assert len(print_layout) == len(layout)
+                  page.evaluate("""widths => {
+                      Array.from(document.querySelectorAll('article table')).forEach((table,i) => {
+                          Array.from(table.querySelectorAll('colgroup col')).forEach((col,j) => col.style.setProperty('--print-col-width', widths[i].widths[j]+'px'));
+                      });
+                  }""", print_layout)
+                  Path("_site/revision/chapters", filename).write_text(page.content(), encoding="utf-8")
+                  pdf_path = Path("review-check/print", filename.replace(".html", ".pdf"))
+                  print_page.pdf(path=str(pdf_path), prefer_css_page_size=True, print_background=True)
+                  pdf = PdfReader(str(pdf_path))
+                  size = pdf.pages[0].mediabox
+                  width_mm = float(size.width) * 25.4 / 72
+                  height_mm = float(size.height) * 25.4 / 72
+                  assert abs(width_mm-176)<1 and abs(height_mm-250)<1, (width_mm, height_mm)
+                  print_report.append({"chapter": n, "pages": len(pdf.pages), "width_mm": round(width_mm,2), "height_mm": round(height_mm,2), "tables": print_layout, "font_status": "Bookk Gothic not bundled; fallback proof only"})
+                  print("B5_REVIEW", n, "PAGES", len(pdf.pages), "TABLES", len(print_layout))
                   print("CHAPTER_REVIEW", n, "TABLES", len(layout), "WARNINGS", len(warnings))
               Path("review-check/table-layout.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
               print("REVIEW_REPORT "+json.dumps(report, ensure_ascii=False))
+              Path("review-check/print-layout.json").write_text(json.dumps(print_report, ensure_ascii=False, indent=2), encoding="utf-8")
+              print("B5_TOTAL", sum(x["pages"] for x in print_report))
+              print_page.close()
               browser.close()
           server.shutdown()
           PY
