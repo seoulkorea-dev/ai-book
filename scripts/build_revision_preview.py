@@ -16,23 +16,23 @@ CITATIONS = {"openai-2023":10,"rohrbach-2018":11,"koenecke-2024":12,"vaswani-201
 
 PARTS = {
     1: (1, "생성형 AI의 이해", "기술의 범위와 생성 모델의 작동 원리"),
-    3: (2, "생성형 AI 활용 기술", "요청·정보 전달·결과 검증"),
-    6: (3, "생성형 AI의 실무 활용", "학습·업무·프로젝트·콘텐츠 제작"),
-    10: (4, "AI 활용의 확장과 책임", "도구 선택·역량·윤리와 보안"),
+    3: (2, "생성형 AI 활용 기술", "요청, 정보 전달, 결과 검증"),
+    6: (3, "생성형 AI의 실무 활용", "학습, 업무, 프로젝트, 콘텐츠 제작"),
+    10: (4, "AI 활용의 확장과 책임", "도구 선택, 역량, 윤리와 보안"),
 }
 SUBTITLES = {
-    1: "기술의 범위와 모델·제품의 역할",
-    2: "토큰 생성·학습·처리 한도",
+    1: "기술의 범위와 모델과 제품의 역할",
+    2: "토큰 생성, 학습, 처리 한도",
     3: "목적과 조건을 전달하는 요청 설계",
     4: "작업에 필요한 자료와 지시의 구성",
     5: "원문 대조와 평가 기준에 따른 개선",
-    6: "이해·학습·문헌 확인",
-    7: "문서 작성·계산·해석과 검증",
-    8: "범위·일정·위험과 담당자의 결정",
+    6: "이해, 학습, 문헌 확인",
+    7: "문서 작성, 계산, 해석과 검증",
+    8: "범위, 일정, 위험과 담당자의 결정",
     9: "매체별 제작 조건과 결과 확인",
-    10: "제품·모델·실행 권한의 구분",
+    10: "제품, 모델, 실행 권한의 구분",
     11: "행동 기반 역량 평가와 조직 확대",
-    12: "공정성·권리·보안과 조직의 책임",
+    12: "공정성, 권리, 보안과 조직의 책임",
 }
 
 def divider(kind, num, title, subtitle):
@@ -83,7 +83,7 @@ def build_chapter(source, titles):
     shell = shell.replace("20261206-r5", "20261206-r9").replace('href="../../index.html"', 'href="../index.html"')
     shell = re.sub(r"<title>.*?</title>", f"<title>Chapter {num} {titles[num]} | 개정 검토본</title>", shell)
     items = "".join(f'<li><a href="ch{i:02d}.html"' + (' aria-current="page"' if i == num else "") + f'>Chapter {i} {title}</a></li>' for i, title in titles.items())
-    shell = re.sub(r'(<nav class="sidenav"[^>]*>.*?<ul>).*?(</ul></nav>)', lambda m:m[1]+items+'<li><a href="../index.html">머리말·전체 목차</a></li><li><a href="../epilogue.html">마치며</a></li><li><a href="../appendix/prompts.html">부록 1. 프롬프트 예문</a></li><li><a href="../appendix/terms.html">부록 2. 용어 풀이</a></li><li><a href="../appendix/references.html">부록 3. 참고 자료</a></li>'+m[2], shell, count=1, flags=re.S)
+    shell = re.sub(r'(<nav class="sidenav"[^>]*>.*?<ul>).*?(</ul></nav>)', lambda m:m[1]+items+'<li><a href="../index.html">시작하며와 전체 목차</a></li><li><a href="../epilogue.html">마치며</a></li><li><a href="../appendix/prompts.html">부록 1. 프롬프트 예문</a></li><li><a href="../appendix/terms.html">부록 2. 용어 풀이</a></li><li><a href="../appendix/references.html">부록 3. 참고 자료</a></li>'+m[2], shell, count=1, flags=re.S)
     covers = (divider("Part", *PARTS[num]) if num in PARTS else "") + divider("Chapter", num, titles[num], SUBTITLES[num])
     html = re.sub(r'<article>.*?</article>', lambda _: covers+'<article>'+note+'\n'+body+'\n</article>', shell, count=1, flags=re.S)
     assert html.count('class="book-divider ') == (2 if num in PARTS else 1)
@@ -99,7 +99,7 @@ def build_chapter(source, titles):
 def supplementary_page(body, title, depth, titles):
     prefix = "../" * depth
     relative = "" if depth == 1 else "../"
-    nav = '<li><a href="'+relative+'index.html">머리말·전체 목차</a></li>'
+    nav = '<li><a href="'+relative+'index.html">시작하며와 전체 목차</a></li>'
     nav += "".join(f'<li><a href="{relative}chapters/ch{i:02d}.html">Chapter {i} {escape(t)}</a></li>' for i,t in titles.items())
     nav += f'<li><a href="{relative}epilogue.html">마치며</a></li>'
     nav += "".join(f'<li><a href="{relative}appendix/{p}.html">{t}</a></li>' for p,t in (("prompts","부록 1. 프롬프트 예문"),("terms","부록 2. 용어 풀이"),("references","부록 3. 참고 자료")))
