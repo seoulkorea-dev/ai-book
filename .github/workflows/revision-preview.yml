@@ -303,7 +303,7 @@ jobs:
 
   deploy:
     needs: build
-    if: github.event_name == 'workflow_dispatch' && github.ref == 'refs/heads/ai-book-reversion-20261205' && inputs.publish == true
+    if: github.ref == 'refs/heads/ai-book-reversion-20261205' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
     runs-on: ubuntu-latest
     permissions:
       contents: read
