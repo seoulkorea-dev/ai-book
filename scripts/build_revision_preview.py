@@ -103,7 +103,7 @@ def supplementary_page(body, title, depth, titles):
     nav += "".join(f'<li><a href="{relative}chapters/ch{i:02d}.html">Chapter {i} {escape(t)}</a></li>' for i,t in titles.items())
     nav += f'<li><a href="{relative}epilogue.html">마치며</a></li>'
     nav += "".join(f'<li><a href="{relative}appendix/{p}.html">{t}</a></li>' for p,t in (("prompts","부록 1. 프롬프트 예문"),("terms","부록 2. 용어 풀이"),("references","부록 3. 참고 자료")))
-    return f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><link rel="stylesheet" href="{prefix}assets/style.css?v=20261206-r9"><link rel="stylesheet" href="{prefix}assets/revision.css?v=20261206-r9"></head><body><header class="topbar"><a class="brand" href="{relative}index.html">생성형 AI, 묻고 확인하고 활용하기</a><span>개정 검토본</span></header><div class="layout"><nav class="sidenav" aria-label="개정 목차"><h2>개정 원고</h2><ul>{nav}</ul></nav><main id="main"><article>{body}</article></main></div></body></html>'
+    return f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><link rel="stylesheet" href="{prefix}assets/style.css?v=20261206-r9"><link rel="stylesheet" href="{prefix}assets/revision.css?v=20261206-r9"></head><body><header class="topbar"><a class="brand" href="{relative}index.html">묻고 확인하여 활용하는 생성형 AI</a><span>개정 검토본</span></header><div class="layout"><nav class="sidenav" aria-label="개정 목차"><h2>개정 원고</h2><ul>{nav}</ul></nav><main id="main"><article>{body}</article></main></div></body></html>'
 
 def prepare_references(sources):
     intro = (ROOT / "src/revision/index.html").read_text(encoding="utf-8")
