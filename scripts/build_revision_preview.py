@@ -143,7 +143,8 @@ def build_supplements(titles, sources, references):
             body = body.replace('<div class="chapter-principles"></div>', '<ul>'+"".join(principles)+'</ul>')
         path = SITE / ("revision/"+name+".html")
         path.parent.mkdir(parents=True,exist_ok=True)
-        path.write_text(supplementary_page(body, name+" | 개정 검토본", depth, titles),encoding="utf-8")
+        page_title = "묻고 확인하여 활용하는 생성형 AI" if name == "index" else name+" | 개정 검토본"
+        path.write_text(supplementary_page(body, page_title, depth, titles),encoding="utf-8")
         files.append(path)
     return files
 
@@ -153,7 +154,7 @@ def main():
     SITE.mkdir()
     for name in ("assets", "chapters", "appendix"):
         shutil.copytree(ROOT / name, SITE / name)
-    shutil.copy2(ROOT / "index.html", SITE / "index.html")
+    shutil.copy2(ROOT / "index.html", SITE / "legacy.html")
     (SITE / ".nojekyll").touch()
     sources = sorted((ROOT / "src/revision/chapters").glob("ch*.html"))
     assert len(sources) == 12
@@ -168,6 +169,21 @@ def main():
         path.write_text(build_chapter(source, titles), encoding="utf-8")
         paths.append(path)
     paths += build_supplements(titles, sources, references)
+    # Keep the legacy source intact; the public entry point opens the current book.
+    root = SITE / "index.html"
+    root.write_text(
+        '<!doctype html><html lang="ko"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<title>묻고 확인하여 활용하는 생성형 AI</title>'
+        '<meta name="description" content="실무에서 믿고 쓰는 AI 활용 기준과 검증 습관">'
+        '<meta http-equiv="refresh" content="0; url=revision/index.html">'
+        '<link rel="canonical" href="revision/index.html"></head>'
+        '<body><main><h1>묻고 확인하여 활용하는 생성형 AI</h1>'
+        '<p>실무에서 믿고 쓰는 AI 활용 기준과 검증 습관</p>'
+        '<p><a href="revision/index.html">최신 원고 읽기</a></p></main></body></html>',
+        encoding="utf-8")
+    assert '<title>묻고 확인하여 활용하는 생성형 AI</title>' in (SITE / "revision/index.html").read_text(encoding="utf-8")
+    paths.append(root)
     for path in paths:
         doc = parse(path.read_text(encoding="utf-8"))
         for href in doc.links:
