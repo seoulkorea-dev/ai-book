@@ -80,7 +80,7 @@ def build_chapter(source, titles):
     body = re.sub(r'<sup class="cite" data-ref="([^"]+)"></sup>', citation, body)
     nav = "\n".join(f'<li><a href="#{ident}">{title}</a></li>' for ident, title in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', body))
     note = '<p class="preview-note" style="color:#625D52;font-size:14px">개정 집필 검토본 · 최종 출판 검수 전 · 20261206-r9</p>'
-    shell = shell.replace("20261206-r5", "20261206-r9").replace('href="../../index.html"', 'href="../index.html"')
+    shell = shell.replace("20261206-r5", "20261206-r9").replace('href="../../index.html"', 'href="../index.html"').replace("생성형 AI, 묻고 확인하고 활용하기", "묻고 확인하여 활용하는 생성형 AI")
     shell = re.sub(r"<title>.*?</title>", f"<title>Chapter {num} {titles[num]} | 개정 검토본</title>", shell)
     items = "".join(f'<li><a href="ch{i:02d}.html"' + (' aria-current="page"' if i == num else "") + f'>Chapter {i} {title}</a></li>' for i, title in titles.items())
     shell = re.sub(r'(<nav class="sidenav"[^>]*>.*?<ul>).*?(</ul></nav>)', lambda m:m[1]+items+'<li><a href="../index.html">시작하며와 전체 목차</a></li><li><a href="../epilogue.html">마치며</a></li><li><a href="../appendix/prompts.html">부록 1. 프롬프트 예문</a></li><li><a href="../appendix/terms.html">부록 2. 용어 풀이</a></li><li><a href="../appendix/references.html">부록 3. 참고 자료</a></li>'+m[2], shell, count=1, flags=re.S)
@@ -89,6 +89,7 @@ def build_chapter(source, titles):
     assert html.count('class="book-divider ') == (2 if num in PARTS else 1)
     html = re.sub(r'(<aside class="pagetoc"[^>]*>.*?<ol>).*?(</ol></aside>)', lambda m:m[1]+nav+m[2], html, count=1, flags=re.S)
     assert 'data-ref=' not in html
+    assert "생성형 AI, 묻고 확인하고 활용하기" not in html
     if num == 1:
         assert len(re.findall(r'<table\b', html)) == 4
         assert len(re.findall(r'<svg\b', html)) == 2
