@@ -83,7 +83,7 @@ def build_chapter(source, titles):
     shell = shell.replace("20261206-r5", "20261207-expanded").replace('href="../../index.html"', 'href="../index.html"').replace("생성형 AI, 묻고 확인하고 활용하기", "묻고 확인하여 활용하는 생성형 AI")
     shell = re.sub(r"<title>.*?</title>", f"<title>Chapter {num} {titles[num]} | 개정 검토본</title>", shell)
     items = "".join(f'<li><a href="ch{i:02d}.html"' + (' aria-current="page"' if i == num else "") + f'>Chapter {i} {title}</a></li>' for i, title in titles.items())
-    shell = re.sub(r'(<nav class="sidenav"[^>]*>.*?<ul>).*?(</ul></nav>)', lambda m:m[1]+items+'<li><a href="../index.html">시작하며와 전체 목차</a></li><li><a href="../epilogue.html">마치며</a></li><li><a href="../appendix/prompts.html">부록 1. 프롬프트 예문</a></li><li><a href="../appendix/terms.html">부록 2. 용어 풀이</a></li><li><a href="../appendix/references.html">부록 3. 참고 자료</a></li>'+m[2], shell, count=1, flags=re.S)
+    shell = re.sub(r'(<nav class="sidenav"[^>]*>.*?<ul>).*?(</ul></nav>)', lambda m:m[1]+'<li><a href="../index.html">전체 목차</a></li><li><a href="../prologue.html">시작하며</a></li>'+items+'<li><a href="../epilogue.html">마치며</a></li><li><a href="../appendix/prompts.html">부록 1. 프롬프트 예문</a></li><li><a href="../appendix/terms.html">부록 2. 용어 풀이</a></li><li><a href="../appendix/references.html">부록 3. 참고 자료</a></li>'+m[2], shell, count=1, flags=re.S)
     covers = (divider("Part", *PARTS[num]) if num in PARTS else "") + divider("Chapter", num, titles[num], SUBTITLES[num])
     html = re.sub(r'<article>.*?</article>', lambda _: covers+'<article>'+note+'\n'+body+'\n</article>', shell, count=1, flags=re.S)
     assert html.count('class="book-divider ') == (2 if num in PARTS else 1)
@@ -100,14 +100,14 @@ def build_chapter(source, titles):
 def supplementary_page(body, title, depth, titles):
     prefix = "../" * depth
     relative = "" if depth == 1 else "../"
-    nav = '<li><a href="'+relative+'index.html">시작하며와 전체 목차</a></li>'
+    nav = '<li><a href="'+relative+'index.html">전체 목차</a></li><li><a href="'+relative+'prologue.html">시작하며</a></li>'
     nav += "".join(f'<li><a href="{relative}chapters/ch{i:02d}.html">Chapter {i} {escape(t)}</a></li>' for i,t in titles.items())
     nav += f'<li><a href="{relative}epilogue.html">마치며</a></li>'
     nav += "".join(f'<li><a href="{relative}appendix/{p}.html">{t}</a></li>' for p,t in (("prompts","부록 1. 프롬프트 예문"),("terms","부록 2. 용어 풀이"),("references","부록 3. 참고 자료")))
     return f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><link rel="stylesheet" href="{prefix}assets/style.css?v=20261207-expanded"><link rel="stylesheet" href="{prefix}assets/revision.css?v=20261207-expanded"></head><body><header class="topbar"><a class="brand" href="{relative}index.html">묻고 확인하여 활용하는 생성형 AI</a><span>개정 검토본</span></header><div class="layout"><nav class="sidenav" aria-label="개정 목차"><h2>개정 원고</h2><ul>{nav}</ul></nav><main id="main"><article>{body}</article></main></div></body></html>'
 
 def prepare_references(sources):
-    intro = (ROOT / "src/revision/index.html").read_text(encoding="utf-8")
+    intro = (ROOT / "src/revision/prologue.html").read_text(encoding="utf-8")
     order = list(dict.fromkeys(int(n) for n in re.findall(r'#bib-(\d+)', intro)))
     for source in sources:
         for key in re.findall(r'data-ref="([^"]+)"', source.read_text(encoding="utf-8")):
@@ -128,11 +128,30 @@ def prepare_references(sources):
         body += f'<h2 id="supplemental">추가 참고 자료</h2><p>기존 원고에서 보존한 참고 자료입니다.</p><ol class="bib" start="{used+1}">{supplemental}</ol>'
     return body
 
+def build_toc(titles):
+    items = ['<p class="toc-front"><a href="prologue.html">시작하며</a></p>']
+    for n, title in titles.items():
+        if n in PARTS:
+            if n != 1:
+                items.append('</ol></section>')
+            part, part_title, _ = PARTS[n]
+            items.append(f'<section class="toc-part"><h3>Part {part}. {escape(part_title)}</h3><ol class="toc-chapters" start="{n}">')
+        items.append(f'<li><a href="chapters/ch{n:02d}.html"><span class="toc-chapter-num">Chapter {n}</span> {escape(title)}</a></li>')
+    items.append('</ol></section>')
+    items.append('<p class="toc-back"><a href="epilogue.html">마치며</a></p>')
+    items.append('<section class="toc-part"><h3>부록</h3><ul class="toc-appendices"><li><a href="appendix/prompts.html">부록 1. 프롬프트 예문</a></li><li><a href="appendix/terms.html">부록 2. 용어 풀이</a></li><li><a href="appendix/references.html">부록 3. 참고 자료</a></li></ul></section>')
+    return "".join(items)
+
+
 def build_supplements(titles, sources, references):
     files = []
-    for name, depth in (("index",1),("epilogue",1),("appendix/prompts",2),("appendix/terms",2),("appendix/references",2)):
+    for name, depth in (("index",1),("prologue",1),("epilogue",1),("appendix/prompts",2),("appendix/terms",2),("appendix/references",2)):
         body = references if name == "appendix/references" else (ROOT / ("src/revision/"+name+".html")).read_text(encoding="utf-8")
         if name == "index":
+            marker = '<div class="book-toc-entries"></div>'
+            assert body.count(marker) == 1
+            body = body.replace(marker, '<div class="book-toc-entries">'+build_toc(titles)+'</div>')
+        if name == "prologue":
             body = re.sub(r'(#bib-)(\d+)("?>)(\d+)(</a>)', lambda m:m[1]+str(REFERENCE_ORDER[int(m[2])])+m[3]+str(REFERENCE_ORDER[int(m[2])])+m[5],body)
         if name == "epilogue":
             principles = []
@@ -143,7 +162,7 @@ def build_supplements(titles, sources, references):
             body = body.replace('<div class="chapter-principles"></div>', '<ul>'+"".join(principles)+'</ul>')
         path = SITE / ("revision/"+name+".html")
         path.parent.mkdir(parents=True,exist_ok=True)
-        page_title = "묻고 확인하여 활용하는 생성형 AI" if name == "index" else name+" | 개정 검토본"
+        page_title = {"index": "묻고 확인하여 활용하는 생성형 AI", "prologue": "시작하며 | 개정 검토본"}.get(name, name+" | 개정 검토본")
         path.write_text(supplementary_page(body, page_title, depth, titles),encoding="utf-8")
         files.append(path)
     return files
@@ -183,6 +202,11 @@ def main():
         '<p><a href="revision/index.html">최신 원고 읽기</a></p></main></body></html>',
         encoding="utf-8")
     assert '<title>묻고 확인하여 활용하는 생성형 AI</title>' in (SITE / "revision/index.html").read_text(encoding="utf-8")
+    toc_page = (SITE / "revision/index.html").read_text(encoding="utf-8")
+    intro_page = (SITE / "revision/prologue.html").read_text(encoding="utf-8")
+    assert 'id="toc"' in toc_page and 'id="why"' not in toc_page
+    assert 'id="why"' in intro_page and 'id="toc"' not in intro_page
+    assert 'id="fig-0-1"' in intro_page and 'id="fig-0-1"' not in toc_page
     paths.append(root)
     for path in paths:
         doc = parse(path.read_text(encoding="utf-8"))
