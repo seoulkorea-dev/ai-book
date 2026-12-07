@@ -48,6 +48,23 @@ jobs:
               page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
               import json
               Path("review-check").mkdir(exist_ok=True)
+              # Verify the original introduction artwork in an actual browser.
+              response = page.goto(base + "/revision/index.html", wait_until="networkidle")
+              assert response and response.ok
+              artwork = page.locator("article img.book-cover-art")
+              assert artwork.count() == 1, "Introduction artwork missing or duplicated"
+              artwork.evaluate("img => img.decode()")
+              assert artwork.is_visible(), "Introduction artwork hidden"
+              dimensions = artwork.evaluate("""img => ({
+                  width: img.naturalWidth,
+                  height: img.naturalHeight,
+                  displayedWidth: img.getBoundingClientRect().width,
+                  displayedHeight: img.getBoundingClientRect().height
+              })""")
+              assert all(v > 0 for v in dimensions.values()), dimensions
+              artwork.screenshot(path="review-check/introduction-artwork.png")
+              page.locator(".book-cover").screenshot(path="review-check/introduction-cover.png")
+              print("INTRODUCTION_ARTWORK_PASS", json.dumps(dimensions))
               report = []
               print_report = []
               from pypdf import PdfReader
