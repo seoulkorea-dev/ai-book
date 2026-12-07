@@ -11,7 +11,7 @@ ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "_site"
 SRC = ROOT / "src/revision/chapters/ch01.html"
 TEMPLATE = ROOT / "revision/chapters/ch01.html"
-CITATIONS = {"openai-2023":10,"rohrbach-2018":11,"koenecke-2024":12,"vaswani-2017":13,"gemini-2023":14,"liu-2023":15,"petrov-2023":16,"ouyang-2022":17,"bai-2022":18,"moran-2024":19,"teo-2023":20,"anthropic-xml-tags":21,"zheng-2024":22,"brown-2020":23,"kojima-2022":24,"wang-2022":25,"yao-2023":26,"zhao-2021":27,"wei-2022":28,"turpin-2023":29,"anthropic-2025-cot-faithfulness":30,"openai-reasoning-best-practices":31,"anthropic-opus-4-6":32,"anthropic-thinking":33,"yao-2022":34,"wu-2022":35,"holtzman-2019":36,"anthropic-api-2026-10-21":37,"anthropic-model-migration":38,"ji-2023":39,"kalai-2025":40,"lewis-2020":41,"mata-2023":9,"reuters-2023-bard":42,"eso-2m1207b":43,"parasuraman-2010":44,"walters-2023":45,"nature-2023":46,"openai-classifier-2023":47,"liang-2023":48,"anthropic-economic-index-2025":49,"anthropic-mcp-2024":50,"anthropic-mcp-aaif-2025":51,"reuters-2018-amazon":52,"kr-copyright-act":53,"usco-zarya-2023":54,"usco-ai-guidance-2023":55,"getty-v-stability-2025":56,"nyt-v-openai-2023":57,"bartz-fair-use-2025":58,"bartz-settlement-2026":59,"eu-omnibus-2026":60,"kr-ai-basic-act":61,"msit-ai-act-2026":8,"msit-guideline-2026":62,"iea-2025":63,"lee-2025":64,"owasp-llm-2025":65,"anthropic-agents-2024":66,"eu-ai-act-2024":7,"dellacqua-2026":6,"nist-generative-ai":67,"google-ml-glossary":68,"google-generative-model":69,"kr-privacy-act":70}
+CITATIONS = {"openai-2023":10,"rohrbach-2018":11,"koenecke-2024":12,"vaswani-2017":13,"gemini-2023":14,"liu-2023":15,"petrov-2023":16,"ouyang-2022":17,"bai-2022":18,"moran-2024":19,"teo-2023":20,"anthropic-xml-tags":21,"zheng-2024":22,"brown-2020":23,"kojima-2022":24,"wang-2022":25,"yao-2023":26,"zhao-2021":27,"wei-2022":28,"turpin-2023":29,"anthropic-2025-cot-faithfulness":30,"openai-reasoning-best-practices":31,"anthropic-opus-4-6":32,"anthropic-thinking":33,"yao-2022":34,"wu-2022":35,"holtzman-2019":36,"anthropic-api-2026-10-21":37,"anthropic-model-migration":38,"ji-2023":39,"kalai-2025":40,"lewis-2020":41,"mata-2023":9,"reuters-2023-bard":42,"eso-2m1207b":43,"parasuraman-2010":44,"walters-2023":45,"nature-2023":46,"openai-classifier-2023":47,"liang-2023":48,"anthropic-economic-index-2025":49,"anthropic-mcp-2024":50,"anthropic-mcp-aaif-2025":51,"reuters-2018-amazon":52,"kr-copyright-act":53,"usco-zarya-2023":54,"usco-ai-guidance-2023":55,"getty-v-stability-2025":56,"nyt-v-openai-2023":57,"bartz-fair-use-2025":58,"bartz-settlement-2026":59,"eu-omnibus-2026":60,"kr-ai-basic-act":61,"msit-ai-act-2026":8,"msit-guideline-2026":62,"iea-2025":63,"lee-2025":64,"owasp-llm-2025":65,"anthropic-agents-2024":66,"eu-ai-act-2024":7,"dellacqua-2026":6,"nist-generative-ai":67,"google-ml-glossary":68,"google-generative-model":69,"kr-privacy-act":70,"aicpa-soc2":71,"iso-27001":72,"google-gemini-notebook-2026":73}
 
 
 PARTS = {
@@ -79,8 +79,8 @@ def build_chapter(source, titles):
         return f'<sup class="cite"><a href="../appendix/references.html#bib-{n}">{n}</a></sup>'
     body = re.sub(r'<sup class="cite" data-ref="([^"]+)"></sup>', citation, body)
     nav = "\n".join(f'<li><a href="#{ident}">{title}</a></li>' for ident, title in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', body))
-    note = '<p class="preview-note" style="color:#625D52;font-size:14px">개정 집필 검토본 · 최종 출판 검수 전 · 20261206-r9</p>'
-    shell = shell.replace("20261206-r5", "20261206-r9").replace('href="../../index.html"', 'href="../index.html"').replace("생성형 AI, 묻고 확인하고 활용하기", "묻고 확인하여 활용하는 생성형 AI")
+    note = '<p class="preview-note" style="color:#625D52;font-size:14px">개정 집필 검토본 · 최종 출판 검수 전 · 20261207-expanded</p>'
+    shell = shell.replace("20261206-r5", "20261207-expanded").replace('href="../../index.html"', 'href="../index.html"').replace("생성형 AI, 묻고 확인하고 활용하기", "묻고 확인하여 활용하는 생성형 AI")
     shell = re.sub(r"<title>.*?</title>", f"<title>Chapter {num} {titles[num]} | 개정 검토본</title>", shell)
     items = "".join(f'<li><a href="ch{i:02d}.html"' + (' aria-current="page"' if i == num else "") + f'>Chapter {i} {title}</a></li>' for i, title in titles.items())
     shell = re.sub(r'(<nav class="sidenav"[^>]*>.*?<ul>).*?(</ul></nav>)', lambda m:m[1]+items+'<li><a href="../index.html">시작하며와 전체 목차</a></li><li><a href="../epilogue.html">마치며</a></li><li><a href="../appendix/prompts.html">부록 1. 프롬프트 예문</a></li><li><a href="../appendix/terms.html">부록 2. 용어 풀이</a></li><li><a href="../appendix/references.html">부록 3. 참고 자료</a></li>'+m[2], shell, count=1, flags=re.S)
@@ -91,8 +91,8 @@ def build_chapter(source, titles):
     assert 'data-ref=' not in html
     assert "생성형 AI, 묻고 확인하고 활용하기" not in html
     if num == 1:
-        assert len(re.findall(r'<table\b', html)) == 5
-        assert len(re.findall(r'<svg\b', html)) == 2
+        assert len(re.findall(r'<table\b', html)) == 8
+        assert len(re.findall(r'<svg\b', html)) == 3
     assert len(re.findall(r'<svg\b', html)) >= 1, f"Chapter {num}: missing figure"
     return html
 
@@ -104,7 +104,7 @@ def supplementary_page(body, title, depth, titles):
     nav += "".join(f'<li><a href="{relative}chapters/ch{i:02d}.html">Chapter {i} {escape(t)}</a></li>' for i,t in titles.items())
     nav += f'<li><a href="{relative}epilogue.html">마치며</a></li>'
     nav += "".join(f'<li><a href="{relative}appendix/{p}.html">{t}</a></li>' for p,t in (("prompts","부록 1. 프롬프트 예문"),("terms","부록 2. 용어 풀이"),("references","부록 3. 참고 자료")))
-    return f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><link rel="stylesheet" href="{prefix}assets/style.css?v=20261206-r9"><link rel="stylesheet" href="{prefix}assets/revision.css?v=20261206-r9"></head><body><header class="topbar"><a class="brand" href="{relative}index.html">묻고 확인하여 활용하는 생성형 AI</a><span>개정 검토본</span></header><div class="layout"><nav class="sidenav" aria-label="개정 목차"><h2>개정 원고</h2><ul>{nav}</ul></nav><main id="main"><article>{body}</article></main></div></body></html>'
+    return f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><link rel="stylesheet" href="{prefix}assets/style.css?v=20261207-expanded"><link rel="stylesheet" href="{prefix}assets/revision.css?v=20261207-expanded"></head><body><header class="topbar"><a class="brand" href="{relative}index.html">묻고 확인하여 활용하는 생성형 AI</a><span>개정 검토본</span></header><div class="layout"><nav class="sidenav" aria-label="개정 목차"><h2>개정 원고</h2><ul>{nav}</ul></nav><main id="main"><article>{body}</article></main></div></body></html>'
 
 def prepare_references(sources):
     intro = (ROOT / "src/revision/index.html").read_text(encoding="utf-8")
