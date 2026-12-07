@@ -65,6 +65,19 @@ jobs:
               artwork.screenshot(path="review-check/introduction-artwork.png")
               page.locator(".book-cover").screenshot(path="review-check/introduction-cover.png")
               print("INTRODUCTION_ARTWORK_PASS", json.dumps(dimensions))
+              roadmap = page.locator("#fig-0-1 svg.revision-diagram")
+              assert roadmap.count() == 1 and roadmap.is_visible()
+              assert roadmap.evaluate("""svg => {
+                  const b=svg.viewBox.baseVal;
+                  return Array.from(svg.querySelectorAll('text')).every(t=>{
+                      const r=t.getBBox();
+                      return r.x>=b.x && r.y>=b.y && r.x+r.width<=b.x+b.width && r.y+r.height<=b.y+b.height;
+                  });
+              }"""), "Introduction roadmap text outside viewBox"
+              assert page.locator("article a.book-ref").count() == 0
+              assert page.locator("article sup.cite a").count() == 9
+              page.locator("#fig-0-1").screenshot(path="review-check/introduction-roadmap.png")
+              print("INTRODUCTION_ROADMAP_PASS")
               report = []
               print_report = []
               from pypdf import PdfReader
@@ -92,7 +105,7 @@ jobs:
                   assert page.locator("h1 .h-num").text_content().strip() == f"Chapter {n}", page.locator("h1").text_content()
                   assert page.locator("article svg.revision-diagram").count() >= 1
                   if n == 1:
-                      assert page.locator("table").count() == 4
+                      assert page.locator("table").count() == 5
                       assert page.locator("article svg.revision-diagram").count() == 2
                   page.evaluate("""() => {
                       for (const e of document.querySelectorAll('article .summary, article .principle, article .tip, article .version-note')) {
