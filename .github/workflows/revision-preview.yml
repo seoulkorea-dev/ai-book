@@ -48,7 +48,7 @@ jobs:
               page = browser.new_page(viewport={"width": 1440, "height": 1000}, device_scale_factor=1)
               import json
               Path("review-check").mkdir(exist_ok=True)
-              # Verify the original introduction artwork in an actual browser.
+              # Verify the cover and separate contents page in an actual browser.
               response = page.goto(base + "/revision/index.html", wait_until="networkidle")
               assert response and response.ok
               artwork = page.locator("article img.book-cover-art")
@@ -65,6 +65,20 @@ jobs:
               artwork.screenshot(path="review-check/introduction-artwork.png")
               page.locator(".book-cover").screenshot(path="review-check/introduction-cover.png")
               print("INTRODUCTION_ARTWORK_PASS", json.dumps(dimensions))
+              assert page.locator("article #toc").is_visible()
+              assert page.locator("article #why").count() == 0
+              assert page.locator("article .toc-chapters li").count() == 12
+              assert page.locator("article .toc-part").count() == 5
+              assert page.locator("article #toc a").count() == 17
+              assert page.locator(".sidenav ul li a").all_text_contents()[:2] == ["전체 목차", "시작하며"]
+              page.locator("#toc").screenshot(path="review-check/contents.png")
+              response = page.goto(base + "/revision/prologue.html", wait_until="networkidle")
+              assert response and response.ok
+              assert page.locator("article #why").is_visible()
+              assert page.locator("article #toc").count() == 0
+              assert page.locator(".sidenav ul li a").all_text_contents()[:2] == ["전체 목차", "시작하며"]
+              page.screenshot(path="review-check/prologue.png", full_page=True)
+              print("CONTENTS_PROLOGUE_SPLIT_PASS")
               roadmap = page.locator("#fig-0-1 svg.revision-diagram")
               assert roadmap.count() == 1 and roadmap.is_visible()
               assert roadmap.evaluate("""svg => {
@@ -102,6 +116,7 @@ jobs:
                       }""")
                       cover.screenshot(path=f"review-check/{cover.get_attribute('id')}.png")
 
+                  assert page.locator(".sidenav ul li a").all_text_contents()[:2] == ["전체 목차", "시작하며"]
                   assert page.locator("h1 .h-num").text_content().strip() == f"Chapter {n}", page.locator("h1").text_content()
                   assert page.locator("article svg.revision-diagram").count() >= 1
                   if n == 1:
