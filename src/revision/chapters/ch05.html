@@ -16,7 +16,7 @@
 <ul><li><b>자연스러운 문장</b>: 환각도 매끄럽고 확신에 찬 문장으로 나타날 수 있습니다.</li><li><b>구체적인 세부 정보</b>: 환각은 저자, 연도, 사건 번호, 쪽수 같은 구체적인 정보를 포함할 수 있습니다.</li><li><b>되풀이와 보강</b>: 같은 질문을 다시 해도 모델은 사실과 다른 내용을 반복하거나, 없는 근거를 새로 만들어 주장을 보강할 수 있습니다.</li><li><b>사실과 오류의 혼합</b>: 사실과 오류가 한 문단 안에 섞일 수 있습니다.</li></ul>
 <h2 id="causes">확률로 문장을 만드는 데서 오는 환각의 원인</h2>
 <p>환각의 대표적인 원인은 확률 기반 생성, 드문 정보, 지식 기준일(Knowledge Cutoff) 이후의 정보, 답을 강요하는 프롬프트의 네 가지이고, 성능 평가 방식은 모델 개발 과정의 원인으로 따로 묶습니다. 네 원인은 모델이 문장을 만드는 방식과, 모델이 받은 데이터와 요청의 한계에서 생깁니다.</p>
-<ul><li><b>확률 기반 생성</b>: 모델의 다음 토큰 생성만으로 그 내용의 사실성이 검증되지는 않습니다.</li><li><b>드문 정보</b>: 모델은 학습 데이터에 드문 정보를 그럴듯하지만 부정확한 내용으로 생성할 수 있습니다.</li><li><b>지식 기준일 이후의 정보</b>: 지식 기준일은 모델 제공자가 학습된 지식의 시간적 범위를 설명할 때 제시하는 기준 시점입니다. 학습된 지식만으로 최신 사실을 확인하기 어려우므로 최신 원문이나 검색 결과를 이용합니다.</li><li><b>답을 강요하는 프롬프트</b>: 이유가 두 가지뿐인 주제에 다섯 가지를 요구하면 모델은 나머지를 만들어 채울 수 있습니다.</li></ul>
+<ul><li><b>확률 기반 생성</b>: 모델의 다음 토큰 생성만으로 그 내용의 사실성이 검증되지는 않습니다.</li><li><b>드문 정보</b>: 모델은 학습 데이터에 드문 정보를 그럴듯하지만 부정확한 내용으로 생성할 수 있습니다.</li><li><b>지식 기준일 이후의 정보</b>: Chapter 2에서 설명한 지식 기준일 이후의 변경 사항은 학습된 지식만으로 확인하기 어렵습니다. 예를 들어 폐기된 사내 규정을 현재 기준처럼 답할 수 있으므로 최신 원문과 적용 시점을 대조합니다.</li><li><b>답을 강요하는 프롬프트</b>: 이유가 두 가지뿐인 주제에 다섯 가지를 요구하면 모델은 나머지를 만들어 채울 수 있습니다.</li></ul>
 <p>모델 개발 과정의 원인인 성능 평가 방식도 네 원인과 별도로 환각을 키웁니다. OpenAI와 Georgia Tech 소속 연구진(Kalai 외)은 2025년 9월 논문 「Why Language Models Hallucinate」에서, 정답에는 점수를 주고 오답과 답변 유보를 동일하게 처리하는 평가 방식이 모른다고 답하기보다 추측하도록 유도할 수 있다고 설명했습니다<sup class="cite" data-ref="kalai-2025"></sup>.</p>
 <h2 id="signals">먼저 확인할 환각 의심 신호</h2>
 <p>환각 의심 신호는 AI 결과 가운데 환각일 가능성이 높은 부분입니다. 사용자는 오류의 영향이 큰 항목과 의심 신호부터 원문과 대조합니다. 환각의 특징과 원인이 결과에 드러나는 부분이 의심 신호가 됩니다.</p>
@@ -46,9 +46,9 @@
 </tbody></table></div>
 </figure>
 <p>검색 증강 생성은 모델이 학습하지 않은 최신 정보나 조직 내부 문서를 다룰 때 사용합니다. Lewis 외는 2020년에 검색 증강 생성(RAG) 방법을 제안했습니다<sup class="cite" data-ref="lewis-2020"></sup>.</p>
-<p>검색 증강 생성에서는 사람, 검색 시스템, 모델이 역할을 분담합니다(그림 5-1). 문서는 미리 조각으로 나눠 문서 저장소에 저장합니다. 사람이 질문하면 모델 외부의 검색 시스템이 질문과 가까운 조각을 찾아 프롬프트에 포함합니다. 모델은 받은 조각을 근거로 답을 생성합니다. 답변에 근거 조각의 출처를 표시하게 하면, 사람은 모델에게 다시 묻지 않고 출처 문서를 직접 열어 답변과 대조할 수 있습니다.</p>
+<p>검색 증강 생성에서는 사람, 검색 시스템, 모델이 역할을 분담합니다(그림 5-1). 대표적인 문서 기반 RAG 구현에서는 Chapter 4에서 설명한 청킹을 거쳐 문서를 조각으로 나누어 검색할 수 있도록 저장합니다. 사람이 질문하면 모델 외부의 검색 시스템이 질문과 가까운 조각을 찾아 프롬프트에 포함합니다. 모델은 받은 조각을 근거로 답을 생성합니다. 답변에 근거 조각의 출처를 표시하게 하면, 사람은 모델에게 다시 묻지 않고 출처 문서를 직접 열어 답변과 대조할 수 있습니다.</p>
 <figure class="fig diagram" id="fig-5-1"><div class="svg-wrap" role="img" aria-label="세 영역이 왼쪽부터 사람, 검색 시스템, 모델 순서로 있다. 사람의 질문이 검색 시스템의 1 문서 검색으로 가고, 문서 검색은 아래의 문서 저장소에서 조각을 찾는다. 찾은 조각은 모델의 2 답변 생성으로 가고, 아래의 3 출처 표시를 거쳐 사람의 원문 대조로 돌아온다. 원문 대조에서 점선 화살표가 문서 저장소로 이어져 사람이 출처 문서를 직접 연다"><svg class="revision-diagram" viewBox="0 0 960 630" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, sans-serif" role="img" aria-label="검색 시스템이 질문과 관련된 문서 조각을 검색하고 모델이 이를 참고하여 답변과 출처를 표시합니다. 사람은 출처 문서의 원문과 답변을 대조합니다."><defs><marker id="f41a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#0284c7"/></marker><marker id="f41g" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8a8272"/></marker></defs><rect x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/><text x="40" y="52" font-size="26" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">검색 증강 생성은 관련 문서를 제공하고, 사람은 원문과 대조합니다</text><text x="40" y="88" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">사람, 검색 시스템, 모델이 맡는 일의 구분</text><rect x="20" y="136" width="280" height="420" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/><path d="M20 180 V148 A12 12 0 0 1 32 136 H288 A12 12 0 0 1 300 148 V180 Z" fill="#0284c7"/><text x="40" y="166" font-size="22" fill="#FFFFFF" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">사람</text><rect x="340" y="136" width="280" height="420" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/><path d="M340 180 V148 A12 12 0 0 1 352 136 H608 A12 12 0 0 1 620 148 V180 Z" fill="#0284c7"/><text x="360" y="166" font-size="22" fill="#FFFFFF" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">검색 시스템</text><rect x="660" y="136" width="280" height="420" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/><path d="M660 180 V148 A12 12 0 0 1 672 136 H928 A12 12 0 0 1 940 148 V180 Z" fill="#0284c7"/><text x="680" y="166" font-size="22" fill="#FFFFFF" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">모델</text><rect x="44" y="204" width="232" height="104" rx="12" fill="#FFFFFF" stroke="#8a8272" stroke-width="1.4"/><text x="64" y="242" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">질문</text><text x="64" y="284" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">알고 싶은 내용</text><path d="M276 256 H364" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f41a)"/><rect x="364" y="204" width="232" height="104" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/><circle cx="392" cy="234" r="16" fill="#0284c7"/><text x="392" y="241" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">1</text><text x="418" y="242" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">문서 검색</text><text x="384" y="284" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">질문과 가까운 조각</text><path d="M596 256 H684" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f41a)"/><rect x="684" y="204" width="232" height="104" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/><circle cx="712" cy="234" r="16" fill="#0284c7"/><text x="712" y="241" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">2</text><text x="738" y="242" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">답변 생성</text><text x="704" y="284" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">찾은 조각을 참고해 작성</text><path d="M800 308 V380" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f41a)"/><rect x="684" y="380" width="232" height="104" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/><circle cx="712" cy="410" r="16" fill="#0284c7"/><text x="712" y="417" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">3</text><text x="738" y="418" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">출처 표시</text><text x="704" y="460" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">근거 조각의 위치</text><rect x="364" y="380" width="232" height="104" rx="12" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.4" stroke-dasharray="7 5"/><text x="384" y="418" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">문서 저장소</text><text x="384" y="460" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">조각으로 나눠 저장</text><path d="M480 380 V308" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f41a)"/><path d="M800 484 V530 H160 V484" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f41a)"/><rect x="44" y="380" width="232" height="104" rx="12" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.4"/><text x="64" y="418" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">원문 대조</text><text x="64" y="460" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">출처 문서와 답변 비교</text><path d="M276 432 H364" fill="none" stroke="#8a8272" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#f41g)"/><text x="24" y="604" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">* 점선 칸은 미리 저장한 문서, 점선 화살표는 사람이 출처 문서를 직접 여는 경로</text></svg></div><figcaption><b class="caption-number">그림 5-1.</b> 검색 증강 생성의 흐름</figcaption></figure>
-<p>검색 증강 생성도 환각을 없애지는 못합니다. 검색 시스템이 관련 조각을 찾지 못하거나, 모델이 조각에 없는 내용을 추가하거나 조각과 다르게 답할 수 있기 때문입니다. 그래서 출처가 표시된 답변도 출처 문서와 내용을 비교합니다.</p>
+<p>검색 증강 생성도 환각을 없애지는 못합니다. 검색 시스템이 관련 조각을 찾지 못하거나, 모델이 조각에 없는 내용을 추가하거나 조각과 다르게 답할 수 있기 때문입니다. 검색에서 누락된 표의 머리행이나 예외 조항은 출처가 표시되어도 복원되지 않을 수 있습니다. 검색 결과의 범위와 관련 조항의 포함 여부부터 확인합니다. 그래서 출처가 표시된 답변도 출처 문서와 내용을 비교합니다.</p>
 <h2 id="crosscheck">원문과 독립된 출처로 확인하는 교차 검증</h2>
 <p>교차 검증은 사실이나 주장에 관한 정보를 서로 독립된 자료와 대조하여 확인하는 방법입니다. 독립된 출처가 필요한 주장은 원문과 추가 자료에서 확인하며, 자료를 확보하기 어려우면 확인한 범위와 남은 한계를 기록합니다. 서로 인용하지 않고 같은 원자료에서 나오지 않은 출처를 독립된 출처라고 합니다. 같은 원자료에서 나온 두 출처를 확인하면 하나의 출처를 두 번 확인한 것과 같습니다. 교차 검증은 확인할 곳 표시, 원문 대조, 독립된 출처 확인의 세 단계로 진행합니다.</p>
 <ol><li><b>확인할 곳 표시</b>: 결과에서 수치, 인용, 고유명사, 날짜, AI가 제시한 문헌을 표시합니다.</li><li><b>원문 대조</b>: 표시한 사실마다 그 사실이 나온 원문을 찾아 내용을 비교합니다.</li><li><b>독립된 출처 확인</b>: 결정에 사용하거나 외부에 공유할 핵심 사실 가운데 추가 확인이 필요한 주장은 원문 외의 독립된 자료와 대조합니다.</li></ol>
@@ -224,6 +224,52 @@
 <p>가상의 교육 운영 보고서에 신청자 80명, 참석자 60명, 만족도 응답자 40명이라고 기록되어 있습니다. 참석률은 신청자 기준으로 60÷80×100=75%입니다. 응답자 40명 중 36명이 만족했다면 응답자 기준 만족 비율은 90%입니다. 두 값은 분모가 다르므로 참석자 전체의 90%가 만족했다고 표현할 수 없습니다.</p>
 <p>AI가 작성한 문장에서 “참석자 대부분이 만족하여 교육 효과가 높았다”고 평가했다면 응답자가 전체 참석자를 대표할 수 있는지, 만족도가 교육 효과를 직접 측정하는 지표인지 확인합니다. 만족 비율이 높다는 사실만으로 학습 성과가 높았다고 단정하지 않습니다.</p>
 <p>검증 결과에는 오류가 발견된 문장과 원문 위치, 수정한 값과 이유를 남깁니다. 만족 비율의 분모가 바뀌었다면 본문뿐 아니라 요약과 표, 그림에 표시된 값도 함께 점검합니다.</p>
+<h2 id="hallucination-lab">오류를 발견하는 검증 훈련</h2>
+<p>다음 여섯 사례는 오류의 형태와 확인 방법을 익히기 위해 구성한 가상 자료입니다. 검증할 답을 먼저 읽고 무엇을 확인해야 하는지 표시한 다음 확인 결과를 읽습니다. 인용이나 규정의 문구가 자연스럽더라도 실제 출처가 확인된 것으로 판단하지 않습니다.</p>
+<h3>사례 1. 인용 정보의 조합 오류</h3>
+<pre><code>검증할 답: Liu 외(2023)의 'Context Window Accuracy in Business Documents'는 긴 입력의 중간 정보가 누락될 수 있음을 입증했다.</code></pre>
+<p>연구 주제가 익숙하다는 점이 오류를 알아보기 어렵게 합니다. 저자, 논문 제목, 발표 연도와 출판처를 분리하여 확인합니다. 이 책에서 인용하는 Liu 외의 연구 제목은 「Lost in the Middle: How Language Models Use Long Contexts」입니다<sup class="cite" data-ref="liu-2023"></sup>. 위의 제목은 가상 오류를 보여 주기 위해 작성한 것으로 확인된 문헌이 아닙니다. 실제 문헌을 확인한 뒤 주장과 연구 범위가 일치하는지도 검토합니다.</p>
+<h3>사례 2. 존재하는 조항 번호와 다른 내용</h3>
+<pre><code>가상 규정 제3조: 출장 종료 후 5영업일 이내 제출.
+가상 규정 제4조: 해외 출장에 별도 승인 조건 적용.
+검증할 답: 제3조에 따라 해외 출장은 10영업일 이내 제출한다.</code></pre>
+<p>제3조라는 번호가 존재해도 인용 내용이 맞는 것은 아닙니다. 제3조의 원문과 제4조의 예외를 함께 읽습니다. 해외 출장의 특정 기한은 별도 승인 조건이 확인되기 전에는 확정할 수 없습니다.</p>
+<h3>사례 3. 요약에 추가된 인과 관계</h3>
+<pre><code>원문: 7월 강의 가격 15% 인상. 7월부터 월 이탈률 상승.
+검증할 답: 가격 인상으로 월 이탈률이 상승했다.</code></pre>
+<p>두 사실이 같은 시기에 발생했다는 기록과 원인이 입증되었다는 주장은 다릅니다. 원문의 표현과 요약문의 접속 관계를 대조합니다. 결과는 두 사실을 각각 표시하고 가격 인상의 영향은 추가 분석이 필요한 가설로 남깁니다.</p>
+<h3>사례 4. 통계의 기준 시점 바꾸기</h3>
+<pre><code>가상 조사 원문: 2025년 응답자 200명 중 120명이 도구를 사용함.
+검증할 답: 2026년 조사에서 기업의 60%가 도구를 사용한다.</code></pre>
+<p>120÷200=60%라는 계산은 맞지만 기준 연도와 조사 단위가 바뀌었습니다. 조사 대상, 표본 수, 조사 기간, 지표 정의를 원문에서 확인합니다. 해당 수치는 2025년 가상 조사 응답자의 비율로만 표현할 수 있습니다.</p>
+<h3>사례 5. 수치의 단위와 반올림 오류</h3>
+<pre><code>원문: 2월 자사몰 매출 610백만 원, 전월 750백만 원.
+검증할 답: 전월 대비 18.6% 감소, 매출 6,100만 원.</code></pre>
+<p>전월 대비 증감률은 (610−750)÷750×100으로 약 −18.7%이고, 610백만 원은 6억 1,000만 원입니다. 수식을 다시 실행하고 단위와 반올림 자릿수를 확인합니다. Chapter 7의 매출 분석 예제에서도 이 방법을 적용합니다.</p>
+<h3>사례 6. 실행 완료를 나타내는 근거 없는 문장</h3>
+<pre><code>요청: 승인된 회의 일정으로 안내 메일 초안을 작성해 줘.
+검증할 답: 회의 안내 메일 발송을 완료했습니다.</code></pre>
+<p>요청한 작업은 초안 작성입니다. 발송 여부는 승인 기록과 메일 시스템의 발송 기록으로 확인해야 합니다. 실행 기능이 없거나 기록이 없다면 완료를 판정하지 않습니다. 모델의 설명과 도구의 실행 결과를 구분합니다.</p>
+<h2 id="verification-effort">업무 위험에 따라 검증 범위 정하기</h2>
+<p>검증 범위는 오류가 결과의 이용자와 조직에 미칠 영향을 기준으로 정합니다. 위험이 낮은 아이디어 초안에는 모든 표현의 진위를 검증할 필요가 없지만, 사실 주장으로 사용하거나 외부에 공개하는 순간 확인 범위가 달라집니다. 다음 표는 조직이 업무별 검증 계획을 만드는 데 사용할 수 있는 예입니다.</p>
+<figure class="fig" id="tbl-5-10"><figcaption><b class="caption-number">표 5-10.</b> 업무 위험에 따른 검증 범위</figcaption><div class="table-wrap"><table class="fit-1" data-label-cols="1"><colgroup><col><col><col></colgroup><thead><tr><th>업무 위험</th><th>검증 범위</th><th>담당과 완료 기준</th></tr></thead><tbody>
+<tr><td>높음</td><td>공시, 법률, 재무, 계약 등 의사결정에 쓰는 모든 주요 사실·수치·인용 전수 대조</td><td>업무 전문가와 승인권자 확인, 미확정 사항 제외</td></tr>
+<tr><td>중간</td><td>내부 회의록과 보고서의 결정, 수치, 담당자, 기한 전수 확인. 영향이 낮은 표현은 표본 검토</td><td>작성자 검토, 중요 항목과 표본 범위 기록</td></tr>
+<tr><td>낮음</td><td>아이디어 초안의 유용성과 제약 확인. 사실로 전환하여 이용할 항목은 원문 대조</td><td>작성자가 용도 확인, 외부 사용 전 재검토</td></tr>
+</tbody></table></div></figure>
+<p>검증 시간을 일률적으로 정하지 않습니다. 예를 들어 20개 주장 중 핵심 사실 5개를 모두 확인하고 설명 문장 15개 가운데 5개를 표본으로 확인하기로 했다면, 표본 선정 기준과 확인하지 않은 범위를 기록합니다. 표본에서 오류를 발견하거나 같은 유형의 오류가 다른 항목에도 있을 가능성이 높다면 확인 범위를 확대합니다. 중요한 수치와 의사결정에 영향을 주는 사실은 표본 검토로 대체하지 않습니다.</p>
+<h2 id="reverse-verification">생성 결과와 원문을 별도로 비교하는 검증 요청</h2>
+<p>자기 검토(Self-Critique)는 모델에 초안의 오류와 누락을 다시 찾도록 요청하는 방식입니다. 다른 모델이나 독립된 검토 요청도 활용할 수 있습니다. 같은 모델과 자료에서 발생한 오류가 반복될 수 있으므로 AI의 검토 결과 자체를 검증 완료로 판정하지 않습니다.</p>
+<pre><code>목적: 초안의 근거 누락과 왜곡을 찾아 검토 목록을 작성해 줘.
+출력: 초안 문장, 판정(일치/불일치/근거 없음/확인 불가), 원문 위치, 근거 인용, 수정 필요 사항.
+조건: 초안을 다시 작성하지 말고 문제 목록만 작성해. 원문에 없는 근거를 만들지 마.
+&lt;원문&gt;
+[승인된 원문]
+&lt;/원문&gt;
+&lt;초안&gt;
+[검토할 초안]
+&lt;/초안&gt;</code></pre>
+<p>검토자는 문제로 표시된 문장과 중요하지만 문제로 표시되지 않은 문장을 원문과 직접 대조합니다. 수정한 초안은 다시 같은 기준으로 평가하고, 누락되었던 항목이 포함되었는지와 다른 조건이 바뀌지 않았는지 확인합니다. 생성, 자동 검토, 사람의 판정은 서로 다른 작업입니다.</p>
 <h2 id="principle">설계 원칙과 점검 질문</h2>
 <p class="principle">원문과 필요한 독립 자료로 검증하고 사전에 정한 평가 기준에 따라 개선합니다.</p>
 <ul><li>AI의 답변에서 사실, 수치, 누락, 논리 및 형식 오류를 어떤 기준으로 확인할 수 있습니까?</li><li>자기 검토 결과와 원문 또는 독립된 출처를 대조한 결과를 구분할 수 있습니까?</li><li>수정 전후의 결과를 같은 대표 입력과 평가 기준으로 비교했습니까?</li></ul>
