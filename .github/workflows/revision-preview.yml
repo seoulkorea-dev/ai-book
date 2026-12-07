@@ -153,8 +153,9 @@ jobs:
                                   return Math.max(1,ys.size);
                               };
                               const evaluate = () => {
-                                  const scores = rows.flatMap(row=>Array.from(row.cells).slice(n).map(lineCount));
-                                  return {wraps:scores.filter(v=>v>1).length, lines:scores.reduce((a,b)=>a+b,0)};
+                                  const rowScores = rows.map(row=>Array.from(row.cells).slice(n).map(lineCount));
+                                  const scores = rowScores.flat();
+                                  return {wraps:scores.filter(v=>v>1).length, lines:scores.reduce((a,b)=>a+b,0), rowLines:rowScores.reduce((a,b)=>a+Math.max(...b),0), maxCellLines:Math.max(...scores)};
                               };
                               const initial = evaluate();
                               let mode = detail.length===1?'single':'equal';
@@ -163,7 +164,7 @@ jobs:
                                   const consider = candidate => {
                                       apply(candidate);
                                       const score=evaluate();
-                                      if(score.wraps<bestScore.wraps || (score.wraps===bestScore.wraps && score.lines<bestScore.lines)) {
+                                      if(score.rowLines<=initial.rowLines && score.maxCellLines<=initial.maxCellLines && (score.lines<bestScore.lines || (score.lines===bestScore.lines && score.rowLines<bestScore.rowLines))) {
                                           best=candidate.slice(); bestScore=score;
                                       }
                                   };
@@ -182,7 +183,7 @@ jobs:
                                   apply(values);
                               }
                               const final=evaluate();
-                              if (final.wraps>initial.wraps || (final.wraps===initial.wraps && final.lines>initial.lines)) throw new Error('Layout worsened');
+                              if (final.lines>initial.lines || final.rowLines>initial.rowLines || final.maxCellLines>initial.maxCellLines) throw new Error('Layout worsened');
                               for(const row of rows) {
                                   for(let i=0;i<n;i++) if(lineCount(row.cells[i])!==1 || row.cells[i].scrollWidth>row.cells[i].clientWidth+1) throw new Error('Label overflow: '+row.cells[i].textContent);
                                   for(const cell of row.cells) {
@@ -246,8 +247,9 @@ jobs:
                                   return Math.max(1,ys.size);
                               };
                               const evaluate = () => {
-                                  const scores = rows.flatMap(row=>Array.from(row.cells).slice(n).map(lineCount));
-                                  return {wraps:scores.filter(v=>v>1).length, lines:scores.reduce((a,b)=>a+b,0)};
+                                  const rowScores = rows.map(row=>Array.from(row.cells).slice(n).map(lineCount));
+                                  const scores = rowScores.flat();
+                                  return {wraps:scores.filter(v=>v>1).length, lines:scores.reduce((a,b)=>a+b,0), rowLines:rowScores.reduce((a,b)=>a+Math.max(...b),0), maxCellLines:Math.max(...scores)};
                               };
                               const initial = evaluate();
                               let mode = detail.length===1?'single':'equal';
@@ -256,7 +258,7 @@ jobs:
                                   const consider = candidate => {
                                       apply(candidate);
                                       const score=evaluate();
-                                      if(score.wraps<bestScore.wraps || (score.wraps===bestScore.wraps && score.lines<bestScore.lines)) {
+                                      if(score.rowLines<=initial.rowLines && score.maxCellLines<=initial.maxCellLines && (score.lines<bestScore.lines || (score.lines===bestScore.lines && score.rowLines<bestScore.rowLines))) {
                                           best=candidate.slice(); bestScore=score;
                                       }
                                   };
@@ -275,7 +277,7 @@ jobs:
                                   apply(values);
                               }
                               const final=evaluate();
-                              if (final.wraps>initial.wraps || (final.wraps===initial.wraps && final.lines>initial.lines)) throw new Error('Layout worsened');
+                              if (final.lines>initial.lines || final.rowLines>initial.rowLines || final.maxCellLines>initial.maxCellLines) throw new Error('Layout worsened');
                               for(const row of rows) {
                                   for(let i=0;i<n;i++) if(lineCount(row.cells[i])!==1 || row.cells[i].scrollWidth>row.cells[i].clientWidth+1) throw new Error('Label overflow: '+row.cells[i].textContent);
                                   for(const cell of row.cells) {
