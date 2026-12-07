@@ -91,7 +91,7 @@ def build_chapter(source, titles):
     assert 'data-ref=' not in html
     assert "생성형 AI, 묻고 확인하고 활용하기" not in html
     if num == 1:
-        assert len(re.findall(r'<table\b', html)) == 4
+        assert len(re.findall(r'<table\b', html)) == 5
         assert len(re.findall(r'<svg\b', html)) == 2
     assert len(re.findall(r'<svg\b', html)) >= 1, f"Chapter {num}: missing figure"
     return html
