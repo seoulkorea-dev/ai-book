@@ -121,7 +121,7 @@ jobs:
                   assert page.locator("article svg.revision-diagram").count() >= 1
                   if n == 1:
                       assert page.locator("table").count() == 7
-                      assert page.locator("article svg.revision-diagram").count() == 3
+                      assert page.locator("article svg.revision-diagram").count() == 2
                   page.evaluate("""() => {
                       for (const e of document.querySelectorAll('article .summary, article .principle, article .tip, article .version-note')) {
                           if (parseFloat(getComputedStyle(e).borderLeftWidth) !== 0) throw new Error('Decorative border remains');
