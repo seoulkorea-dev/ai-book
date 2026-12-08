@@ -1,6 +1,6 @@
 # 도서별 기획 — 묻고 확인하여 활용하는 생성형 AI
 
-공통 IT 기술서 Guide: [공통화 기준](https://github.com/seoulkorea-dev/harness-book/tree/403baa10215cce5c1093a6fed67f49b69fad14db/standards).
+공통 IT 기술서 Guide: [공통화 기준](https://github.com/seoulkorea-dev/harness-book/tree/b0bce13143ab526d96f22c7b5bef1096d3808d14/standards).
 
 이 문서는 공통 Guide가 아니라 AI-Book에 적용하는 기획 정보입니다. 승인 도서명과 원고의 시작하며·목차·저자 지시에서 정리한 검토 기준이며 새로운 기술 범위나 목차를 확정하는 문서가 아닙니다.
 
