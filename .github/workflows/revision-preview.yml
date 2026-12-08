@@ -120,7 +120,7 @@ jobs:
                   assert page.locator("h1 .h-num").text_content().strip() == f"Chapter {n}", page.locator("h1").text_content()
                   assert page.locator("article svg.revision-diagram").count() >= 1
                   if n == 1:
-                      assert page.locator("table").count() == 8
+                      assert page.locator("table").count() == 7
                       assert page.locator("article svg.revision-diagram").count() == 3
                   page.evaluate("""() => {
                       for (const e of document.querySelectorAll('article .summary, article .principle, article .tip, article .version-note')) {
