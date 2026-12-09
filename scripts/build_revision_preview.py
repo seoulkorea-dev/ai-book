@@ -79,8 +79,8 @@ def build_chapter(source, titles):
         return f'<sup class="cite"><a href="../appendix/references.html#bib-{n}">{n}</a></sup>'
     body = re.sub(r'<sup class="cite" data-ref="([^"]+)"></sup>', citation, body)
     nav = "\n".join(f'<li><a href="#{ident}">{title}</a></li>' for ident, title in re.findall(r'<h2 id="([^"]+)">([^<]+)</h2>', body))
-    note = '<p class="preview-note" style="color:#625D52;font-size:14px">개정 집필 검토본 · 최종 출판 검수 전 · 20261207-expanded</p>'
-    shell = shell.replace("20261206-r5", "20261207-expanded").replace('href="../../index.html"', 'href="../index.html"').replace("생성형 AI, 묻고 확인하고 활용하기", "묻고 확인하여 활용하는 생성형 AI")
+    note = '<p class="preview-note" style="color:#625D52;font-size:14px">개정 집필 검토본, 최종 출판 검수 전, 20261210-rewrite</p>'
+    shell = shell.replace("20261206-r5", "20261210-rewrite").replace('href="../../index.html"', 'href="../index.html"').replace("생성형 AI, 묻고 확인하고 활용하기", "묻고 확인하여 활용하는 생성형 AI")
     shell = re.sub(r"<title>.*?</title>", f"<title>Chapter {num} {titles[num]} | 개정 검토본</title>", shell)
     items = "".join(f'<li><a href="ch{i:02d}.html"' + (' aria-current="page"' if i == num else "") + f'>Chapter {i} {title}</a></li>' for i, title in titles.items())
     shell = re.sub(r'(<nav class="sidenav"[^>]*>.*?<ul>).*?(</ul></nav>)', lambda m:m[1]+'<li><a href="../index.html">전체 목차</a></li><li><a href="../prologue.html">시작하며</a></li>'+items+'<li><a href="../epilogue.html">마치며</a></li><li><a href="../appendix/prompts.html">부록 1. 프롬프트 예문</a></li><li><a href="../appendix/terms.html">부록 2. 용어 풀이</a></li><li><a href="../appendix/references.html">부록 3. 참고 자료</a></li>'+m[2], shell, count=1, flags=re.S)
@@ -104,7 +104,7 @@ def supplementary_page(body, title, depth, titles):
     nav += "".join(f'<li><a href="{relative}chapters/ch{i:02d}.html">Chapter {i} {escape(t)}</a></li>' for i,t in titles.items())
     nav += f'<li><a href="{relative}epilogue.html">마치며</a></li>'
     nav += "".join(f'<li><a href="{relative}appendix/{p}.html">{t}</a></li>' for p,t in (("prompts","부록 1. 프롬프트 예문"),("terms","부록 2. 용어 풀이"),("references","부록 3. 참고 자료")))
-    return f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><link rel="stylesheet" href="{prefix}assets/style.css?v=20261207-expanded"><link rel="stylesheet" href="{prefix}assets/revision.css?v=20261207-expanded"></head><body><header class="topbar"><a class="brand" href="{relative}index.html">묻고 확인하여 활용하는 생성형 AI</a><span>개정 검토본</span></header><div class="layout"><nav class="sidenav" aria-label="개정 목차"><h2>개정 원고</h2><ul>{nav}</ul></nav><main id="main"><article>{body}</article></main></div></body></html>'
+    return f'<!DOCTYPE html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>{escape(title)}</title><link rel="stylesheet" href="{prefix}assets/style.css?v=20261210-rewrite"><link rel="stylesheet" href="{prefix}assets/revision.css?v=20261210-rewrite"></head><body><header class="topbar"><a class="brand" href="{relative}index.html">묻고 확인하여 활용하는 생성형 AI</a><span>개정 검토본</span></header><div class="layout"><nav class="sidenav" aria-label="개정 목차"><h2>개정 원고</h2><ul>{nav}</ul></nav><main id="main"><article>{body}</article></main></div></body></html>'
 
 def prepare_references(sources):
     intro = (ROOT / "src/revision/prologue.html").read_text(encoding="utf-8")
