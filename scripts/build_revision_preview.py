@@ -90,9 +90,9 @@ def build_chapter(source, titles):
     html = re.sub(r'(<aside class="pagetoc"[^>]*>.*?<ol>).*?(</ol></aside>)', lambda m:m[1]+nav+m[2], html, count=1, flags=re.S)
     assert 'data-ref=' not in html
     assert "생성형 AI, 묻고 확인하고 활용하기" not in html
-    if num == 1:
-        assert len(re.findall(r'<table\b', html)) == 7
-        assert len(re.findall(r'<svg\b', html)) == 2
+    # Verify preservation against the current source, not a historical count.
+    assert len(re.findall(r'<table\b', html)) == len(re.findall(r'<table\b', body))
+    assert len(re.findall(r'<svg\b', html)) == len(re.findall(r'<svg\b', body))
     assert len(re.findall(r'<svg\b', html)) >= 1, f"Chapter {num}: missing figure"
     return html
 
