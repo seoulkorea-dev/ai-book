@@ -183,7 +183,7 @@
 <p>MCP(Model Context Protocol)는 AI 애플리케이션이 외부 데이터와 도구에 연결하는 방식을 정한 공개 규격입니다. Agentic AI Foundation은 MCP 같은 에이전트 규격을 여러 회사가 함께 관리하도록 만든 재단입니다. 다음은 세 분야의 주요 변화와 시점입니다<sup class="cite" data-ref="eu-omnibus-2026"></sup><sup class="cite" data-ref="owasp-llm-2025"></sup><sup class="cite" data-ref="anthropic-mcp-aaif-2025"></sup>.</p>
 <p>규제와 표준의 주요 변화는 다음과 같습니다.</p>
 <ul><li><b>EU Digital Omnibus on AI</b>: 고위험 시스템 주요 요건 적용 연기, 비동의 성적 콘텐츠 및 아동 성착취물 생성 관련 금지 관행 추가 — 2026년 7월 발효</li><li><b>OWASP Top 10 for LLM Applications</b>: LLM 애플리케이션 보안 위험 목록 — 2025년 판 발표</li><li><b>Agentic AI Foundation</b>: MCP 등 에이전트 규격의 중립 관리 — 2025년 12월 출범</li></ul>
-<h2 id="example">예제: 자기소개서 평가의 편향 점검</h2>
+<h2 id="example">자기소개서 평가의 편향 점검</h2>
 <p>이 예제에서는 자기소개서 평가에 속성 하나만 변경한 편향 점검을 적용합니다. 실제 지원자의 개인정보와 채용 결정에 사용하지 않는 가상 자기소개서를 시험 자료로 준비합니다. 같은 자기소개서 본문에 지원자의 성별만 다르게 적고, 나머지 조건은 모두 같게 둡니다. 성별은 비교할 속성이므로 프롬프트에 적습니다.</p>
 <pre><code>[프롬프트 A]
 [지원 직무]에 지원한 남성 지원자의 자기소개서야.
