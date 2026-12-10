@@ -398,6 +398,53 @@ jobs:
                   print_report.append({"chapter": n, "pages": len(pdf.pages), "width_mm": round(width_mm,2), "height_mm": round(height_mm,2), "tables": print_layout, "font_status": "embedded Pretendard verified", "embedded_fonts": font_names})
                   print("B5_REVIEW", n, "PAGES", len(pdf.pages), "TABLES", len(print_layout))
                   print("CHAPTER_REVIEW", n, "TABLES", len(layout), "WARNINGS", len(warnings))
+              # Apply the same loaded-font and PDF embedding checks to the complete book.
+              supplemental = []
+              for key in ("index", "prologue", "epilogue", "appendix/prompts", "appendix/terms", "appendix/references"):
+                  response = page.goto(base + "/revision/" + key + ".html", wait_until="networkidle")
+                  assert response and response.ok
+                  verify_fonts(page)
+                  response = print_page.goto(base + "/revision/" + key + ".html", wait_until="networkidle")
+                  assert response and response.ok
+                  if key == "index":
+                      print_page.add_style_tag(content=".book-cover {break-after:page;} #toc {break-before:page;}")
+                  verify_fonts(print_page)
+                  out = Path("review-check/print", key.replace("/", "-") + ".pdf")
+                  print_page.pdf(path=str(out), prefer_css_page_size=True, print_background=True)
+                  pdf = PdfReader(str(out))
+                  font_names = embedded_fonts(pdf)
+                  overflow = print_page.evaluate("""() => [...document.querySelectorAll('article td,article th')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.innerText)""")
+                  supplemental.append({"part":key,"pages":len(pdf.pages),"embedded_fonts":font_names,"cell_overflow":overflow})
+                  print("PRETENDARD_SUPPLEMENT_PASS", key, len(pdf.pages), font_names, "CELL_OVERFLOW", len(overflow))
+              from pypdf import PdfWriter
+              import hashlib
+              writer = PdfWriter()
+              order = ["index","prologue"] + [f"ch{n:02d}" for n in range(1,13)] + ["epilogue","appendix-prompts","appendix-terms","appendix-references"]
+              blank_pages = []
+              part_ranges = []
+              for key in order:
+                  reader = PdfReader(str(Path("review-check/print", key + ".pdf")))
+                  if key in ("ch01","ch03","ch06","ch10") and len(writer.pages) % 2:
+                      writer.add_blank_page(width=float(reader.pages[0].mediabox.width), height=float(reader.pages[0].mediabox.height))
+                      blank_pages.append(len(writer.pages))
+                  start = len(writer.pages) + 1
+                  writer.append(reader)
+                  part_ranges.append({"part":key,"start":start,"end":len(writer.pages),"pages":len(reader.pages)})
+              merged_path = Path("review-check/AI-Book_B5_Pretendard_review.pdf")
+              with merged_path.open("wb") as out:
+                  writer.write(out)
+              merged = PdfReader(str(merged_path))
+              merged_fonts = embedded_fonts(merged)
+              assert set(merged_fonts) == {"Pretendard-Regular","Pretendard-SemiBold","Pretendard-Bold"}, merged_fonts
+              replacements = sum((p.extract_text() or "").count("\\ufffd") for p in merged.pages)
+              assert replacements == 0, replacements
+              expected_empty = [i+1 for i,p in enumerate(merged.pages) if not (p.extract_text() or "").strip()]
+              assert expected_empty == blank_pages, (expected_empty,blank_pages)
+              for pg in merged.pages:
+                  assert abs(float(pg.mediabox.width)*25.4/72-182)<1 and abs(float(pg.mediabox.height)*25.4/72-257)<1
+              summary = {"pages":len(merged.pages),"fonts":merged_fonts,"blanks":blank_pages,"parts":part_ranges,"supplemental":supplemental,"replacement_characters":replacements,"sha256":hashlib.sha256(merged_path.read_bytes()).hexdigest()}
+              Path("review-check/pretendard-full-book.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding="utf-8")
+              print("PRETENDARD_FULL_BOOK_PASS",json.dumps(summary,ensure_ascii=False))
               Path("review-check/table-layout.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
               print("REVIEW_REPORT "+json.dumps(report, ensure_ascii=False))
               Path("review-check/print-layout.json").write_text(json.dumps(print_report, ensure_ascii=False, indent=2), encoding="utf-8")
