@@ -295,6 +295,7 @@ jobs:
                   response = print_page.goto(base + "/revision/chapters/" + filename, wait_until="networkidle")
                   assert response.ok
                   verify_fonts(print_page)
+                  assert abs(print_page.locator("body").evaluate("(e)=>parseFloat(getComputedStyle(e).fontSize)")-14)<0.05
                   print_layout = print_page.evaluate("""() => Array.from(document.querySelectorAll('article table')).map(table => {
                               const n = Number(table.dataset.labelCols || 1);
                               const columns = Array.from(table.querySelectorAll('colgroup col'));
@@ -430,7 +431,29 @@ jobs:
                   start = len(writer.pages) + 1
                   writer.append(reader)
                   part_ranges.append({"part":key,"start":start,"end":len(writer.pages),"pages":len(reader.pages)})
-              merged_path = Path("review-check/AI-Book_B5_Pretendard_review.pdf")
+              # Use the same bundled Pretendard font for physical page numbers.
+              # Keep parity blanks unnumbered; all other printed numbers match PDF page indexes.
+              footer = browser.new_page()
+              footer.goto(base + "/revision/index.html", wait_until="networkidle")
+              footer.set_content("""<!doctype html><html><head><style>
+              @font-face {font-family:Pretendard;src:url('""" + base + """/assets/fonts/Pretendard-Regular.woff2') format('woff2');font-weight:400;}
+              @page {size:182mm 257mm;margin:0}
+              html,body {margin:0;padding:0}
+              section {position:relative;height:1mm;break-after:page}
+              section:last-child {break-after:auto}
+              .num {position:absolute;top:245mm;left:0;width:182mm;text-align:center;font-family:Pretendard;font-size:9pt;line-height:1;color:#625D52}
+              </style></head><body>""" + "".join(f'<section><span class="num">{i}</span></section>' for i in range(1,len(writer.pages)+1)) + "</body></html>")
+              footer.evaluate("document.fonts.ready")
+              footer_path = Path("review-check/print/page-numbers.pdf")
+              footer.pdf(path=str(footer_path), prefer_css_page_size=True, print_background=True)
+              footer_reader = PdfReader(str(footer_path))
+              assert len(footer_reader.pages) == len(writer.pages), "page-number count mismatch"
+              for i, pg in enumerate(writer.pages,1):
+                  if i not in blank_pages:
+                      assert (footer_reader.pages[i-1].extract_text() or "").strip() == str(i)
+                      pg.merge_page(footer_reader.pages[i-1], over=True)
+              footer.close()
+              merged_path = Path("review-check/AI-Book_B5_Pretendard_10.5pt_review.pdf")
               with merged_path.open("wb") as out:
                   writer.write(out)
               merged = PdfReader(str(merged_path))
@@ -438,11 +461,18 @@ jobs:
               assert set(merged_fonts) == {"Pretendard-Regular","Pretendard-SemiBold","Pretendard-Bold"}, merged_fonts
               replacements = sum((p.extract_text() or "").count("\\ufffd") for p in merged.pages)
               assert replacements == 0, replacements
+              controls = []
+              for i, pg in enumerate(merged.pages,1):
+                  extracted = pg.extract_text() or ""
+                  controls.extend((i,ord(c)) for c in extracted if ord(c)<32 and c not in "\\n\\r\\t")
+                  if i not in blank_pages:
+                      assert extracted.strip().endswith(str(i)), ("missing page number",i)
+              assert not controls, controls
               expected_empty = [i+1 for i,p in enumerate(merged.pages) if not (p.extract_text() or "").strip()]
               assert expected_empty == blank_pages, (expected_empty,blank_pages)
               for pg in merged.pages:
                   assert abs(float(pg.mediabox.width)*25.4/72-182)<1 and abs(float(pg.mediabox.height)*25.4/72-257)<1
-              summary = {"pages":len(merged.pages),"fonts":merged_fonts,"blanks":blank_pages,"parts":part_ranges,"supplemental":supplemental,"replacement_characters":replacements,"sha256":hashlib.sha256(merged_path.read_bytes()).hexdigest()}
+              summary = {"pages":len(merged.pages),"fonts":merged_fonts,"blanks":blank_pages,"parts":part_ranges,"supplemental":supplemental,"replacement_characters":replacements,"control_characters":len(controls),"numbered_pages":len(merged.pages)-len(blank_pages),"body_pt":10.5,"sha256":hashlib.sha256(merged_path.read_bytes()).hexdigest()}
               Path("review-check/pretendard-full-book.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding="utf-8")
               print("PRETENDARD_FULL_BOOK_PASS",json.dumps(summary,ensure_ascii=False))
               Path("review-check/table-layout.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
