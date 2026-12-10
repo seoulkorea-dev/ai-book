@@ -98,7 +98,7 @@ def inventory(root, guide_root, source, outputs, spec, revision, versions=None):
     if not output_groups:
         raise ValueError('missing requested output media')
     result = {'revision': revision, 'guide_files': files(root, guide_files),
-            'spec_files': files(root, [spec]), 'source_files': source_files,
+            'spec_files': files(root, [spec]) if spec is not None else [], 'source_files': source_files,
             'output_media': {k: sorted(v) for k, v in output_groups.items()},
             'gates': sorted(GUIDES.values()), 'figure_gates': sorted(GATES),
             'figures': fig}
@@ -147,7 +147,7 @@ def main():
     p.add_argument('--guide-root', required=True)
     p.add_argument('--source', action='append', required=True)
     p.add_argument('--output', action='append', required=True)
-    p.add_argument('--spec', required=True)
+    p.add_argument('--spec', help='optional explicit book specification reference; not required for common-guide review')
     p.add_argument('--revision', required=True)
     p.add_argument('--version', action='append', metavar='ARTIFACT=VERSION', help='optional version for a separately versioned artifact')
     p.add_argument('--review')

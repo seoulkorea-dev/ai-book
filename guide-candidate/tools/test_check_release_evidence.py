@@ -43,6 +43,26 @@ class ReleaseEvidence(unittest.TestCase):
         self.assertNotIn('regressions', self.inv)
         self.assertEqual(set(self.inv['figures']), {self.key})
 
+    def test_without_book_spec(self):
+        (self.root / 'BOOK_SPEC.md').unlink()
+        inv = inventory(self.root, 'common', ['src'], ['pdf=book.pdf'], None, 'rev-1')
+        self.assertEqual(inv['spec_files'], [])
+        self.assertEqual(check(inv, self.rep), [])
+
+    def test_explicit_missing_spec(self):
+        with self.assertRaisesRegex(ValueError, 'missing or outside root'):
+            inventory(self.root, 'common', ['src'], ['pdf=book.pdf'], 'missing.md', 'rev-1')
+
+    def test_cli_without_book_spec(self):
+        (self.root / 'BOOK_SPEC.md').unlink()
+        self.put('review.json', json.dumps(self.rep))
+        args = ['check_release_evidence.py', '--root', str(self.root), '--guide-root', 'common',
+                '--source', 'src', '--output', 'pdf=book.pdf', '--revision', 'rev-1',
+                '--review', str(self.root / 'review.json')]
+        with patch.object(sys, 'argv', args), contextlib.redirect_stdout(io.StringIO()) as out:
+            self.assertEqual(main(), 0)
+        self.assertEqual(json.loads(out.getvalue())['evidence_status'], 'PASS')
+
     def test_missing_guide_summary(self):
         del self.rep['gates']['PLAN']
         self.assertIn('missing or extra gates', str(self.errors()))

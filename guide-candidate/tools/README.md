@@ -52,10 +52,10 @@ PASS의 상세 근거는 별도 반복 기록하지 않는다. FAIL은 failures 
 
 ## 최종 합격 기록 검사 (확정)
 
-    python guide-candidate/tools/check_release_evidence.py --root . --guide-root guide-candidate/common --source src/revision --output pdf=proof/interior.pdf --spec docs/BOOK_SPEC.md --revision <source-commit>
-    python guide-candidate/tools/check_release_evidence.py --root . --guide-root guide-candidate/common --source src/revision --output pdf=proof/interior.pdf --spec docs/BOOK_SPEC.md --revision <source-commit> --review release-review.json
+    python guide-candidate/tools/check_release_evidence.py --root . --guide-root guide-candidate/common --source src/revision --output pdf=proof/interior.pdf --revision <source-commit>
+    python guide-candidate/tools/check_release_evidence.py --root . --guide-root guide-candidate/common --source src/revision --output pdf=proof/interior.pdf --revision <source-commit> --review release-review.json
 
-첫 명령은 실제 파일과 HTML의 그림 목록을 출력한다. 두 번째 명령은 동일 입력 범위의 요약 검수 기록을 확인한다. 회귀 목록 및 파일별 해시는 필수 입력이 아니다.
+첫 명령은 실제 파일과 HTML의 그림 목록을 출력한다. 두 번째 명령은 동일 입력 범위의 요약 검수 기록을 확인한다. 회귀 목록, 파일별 해시 및 BOOK_SPEC은 필수 입력이 아니다. 명세 파일을 별도 검수하거나 참조 대상으로 명시할 때만 --spec docs/BOOK_SPEC.md를 선택적으로 추가한다. 지정하지 않으면 spec_files는 빈 목록이다. 명시한 경로의 존재 확인은 명세 내용의 정합성 판정과 구분한다.
 
 ~~~json
 {
