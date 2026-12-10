@@ -36,7 +36,7 @@ jobs:
           a=json.load(open('guide-check/svg-before.json'))
           b=json.load(open('guide-check/svg-after.json'))
           assert len(a['figures'])==len(b['figures'])==20
-          assert a['counts']['FAIL']==8 and b['counts']['FAIL']==0, (a['counts'], b['counts'])
+          assert a['counts']['FAIL']==13 and b['counts']['FAIL']==0, (a['counts'], b['counts'])
           assert b['counts']['CANDIDATE']==3
           assert {r['figure'] for r in b['checks'] if r['status']=='CANDIDATE'}=={'fig-0-1'}
           assert b['quality_status']=='UNVERIFIED'
