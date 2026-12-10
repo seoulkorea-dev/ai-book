@@ -4,7 +4,7 @@
 
 ## 신규 공통 검사기 (후보)
 
-Python 3.10 이상, 표준 라이브러리만 사용한다. Chat Track과 Agent Track에서 동일한 명령을 사용한다.
+이 도구를 선택하면 Python 3.10 이상과 표준 라이브러리를 사용한다. 아래 명령 및 JSON 형식은 해당 도구의 인터페이스이며 공통 Guide의 필수 검수 방법이나 별도 파일 생성 요구가 아니다. Chat과 Agent에서 사용 가능한 수단으로 REVIEW_GUIDE 5절의 동일한 검수 범위를 확인한다.
 
 ```sh
 python tools/check_all.py --guide-root .
@@ -61,7 +61,7 @@ Q-011/Q-015의 기록 완전성과 SHA-256 파일 동일성만 점검한다. 호
 
 ## 통합 근거 완전성 검사와 회귀 검수 목록 (AI-Book 검증 후보)
 
-check_release_evidence.py와 regression_catalog.json은 Q-015/O-012/O-020의 공통 실행 자산이다. 기존 check_all.py는 정적 자동 검사, check_figure_evidence.py는 그림별 단독 검수 기록 확인, check_release_evidence.py는 최종 통합 검수 기록의 독립 목록·동일성 확인에 사용한다. 새 도구는 기존 자동 검사와 의미 판단을 대체하지 않는다. HTML 이외의 형식과 별도 승인 예외에는 검증된 동등한 실행 방법을 사용한다. 검토용 빌드에는 최종 합격 게이트를 강제하지 않는다. [실행 방법](../README.md)을 참조한다.
+check_release_evidence.py와 regression_catalog.json은 Q-015/O-012/O-020의 확인을 보조하는 선택적 실행 자산이다. 기존 check_all.py는 정적 자동 검사, check_figure_evidence.py는 그림별 단독 검수 기록 확인, check_release_evidence.py는 최종 통합 검수 기록의 독립 목록·동일성 확인에 사용한다. 새 도구는 기존 자동 검사와 의미 판단을 대체하지 않는다. 형식에 관계없이 REVIEW_GUIDE 5절에 따른 수동 대조 또는 동등한 방법을 사용할 수 있다. 검토용 빌드에는 최종 합격 게이트를 강제하지 않는다. [실행 방법](../README.md)을 참조한다.
 
 ## SVG 회귀 검사 (후보)
 
