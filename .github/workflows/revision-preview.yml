@@ -4,6 +4,7 @@ on:
   push:
     branches:
       - ai-book-reversion-20261205
+      - work-20261209
   workflow_dispatch:
     inputs:
       publish:
@@ -16,7 +17,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: ai-book-pages
+  group: ai-book-pages-${{ github.ref }}
   cancel-in-progress: false
 
 jobs:
@@ -25,6 +26,35 @@ jobs:
     steps:
       - name: Checkout review branch
         uses: actions/checkout@v6
+      - name: Verify SVG source integrity
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          import xml.etree.ElementTree as ET
+          files = [Path('src/revision/prologue.html'), *sorted(Path('src/revision/chapters').glob('ch*.html'))]
+          shapes = {'rect','line','path','circle','ellipse','polygon','polyline'}
+          all_ids = set()
+          count = 0
+          for file in files:
+              for source in re.findall(r'<svg\b[\s\S]*?</svg>', file.read_text(encoding='utf-8')):
+                  root = ET.fromstring(source)
+                  ids = [el.get('id') for el in root.iter() if el.get('id')]
+                  assert len(ids) == len(set(ids)), (file, 'duplicate SVG ID')
+                  assert not (all_ids & set(ids)), (file, 'cross-figure SVG ID', all_ids & set(ids))
+                  all_ids.update(ids)
+                  assert root.get('viewBox') and root.get('aria-label'), (file, 'missing viewBox or aria-label')
+                  for el in root.iter():
+                      tag = el.tag.rsplit('}', 1)[-1]
+                      if tag in shapes:
+                          assert el.get('id'), (file, tag, 'missing shape ID')
+                      if tag == 'text':
+                          assert all(el.get(k) for k in ('font-family','font-size','font-weight','fill')), (file, 'missing text attributes', el.text)
+                      assert tag not in {'image','script','foreignObject'}, (file, tag, 'unexpected embedded resource')
+                  assert set(re.findall(r'url\(#([^)]*)\)', source)) <= set(ids), (file, 'unresolved marker')
+                  count += 1
+          print('SVG_SOURCE_XML_PASS', count, 'figures;', len(all_ids), 'unique IDs')
+          PY
       - name: Build and validate review HTML
         run: python3 scripts/build_revision_preview.py
       - name: Install browser for CSS validation
@@ -221,6 +251,14 @@ jobs:
                       assert figure.is_visible()
                       bounds = figure.bounding_box()
                       assert bounds and bounds["width"] > 0 and bounds["height"] > 0
+                      outside = figure.evaluate("""svg => {
+                          const b = svg.viewBox.baseVal;
+                          return Array.from(svg.querySelectorAll('text')).filter(t => {
+                              const r = t.getBBox();
+                              return r.x < b.x - 0.5 || r.y < b.y - 0.5 || r.x + r.width > b.x + b.width + 0.5 || r.y + r.height > b.y + b.height + 0.5;
+                          }).map(t => t.textContent);
+                      }""")
+                      assert not outside, (filename, i, 'SVG text outside viewBox', outside)
                       figure.screenshot(path=f"review-check/figure-{n}-{i}.png")
                   report.append({"chapter": n, "tables": page.locator("article table").count(), "figures": page.locator("article svg.revision-diagram").count(), "layout": layout, "warnings": warnings})
                   Path("_site/revision/chapters", filename).write_text(page.content(), encoding="utf-8")
@@ -345,6 +383,7 @@ jobs:
             _site/
             review-check/
       - name: Upload Pages artifact
+        if: github.ref == 'refs/heads/ai-book-reversion-20261205' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish == true))
         uses: actions/upload-pages-artifact@v4
         with:
           path: _site
