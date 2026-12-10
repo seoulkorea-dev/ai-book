@@ -1,8 +1,8 @@
-# AI-Book 공통 Guide 실행 검증 후보
+# AI-Book 공통 Guide 확정 기준 및 실행 검증
 
-이 디렉터리는 AI-Book에서 완성도를 확인한 후 Book-kit으로 전달할 작업 자산이다. Book-kit의 기존 restructure-20261210 및 AI-Book work-20261209에는 병합하지 않는다. 기준 원본은 Book-kit 68dcd99799a1f038ff7e9651678fedae2418e15f이다.
+이 디렉터리는 저자가 확정한 공통 Guide와 AI-Book에서 적용 검증 중인 실행 자산이다. Book-kit 전달 및 도서 최종 승인과 구분한다. Book-kit의 기존 restructure-20261210 및 AI-Book work-20261209에는 병합하지 않는다. 기준 원본은 Book-kit 68dcd99799a1f038ff7e9651678fedae2418e15f이다.
 
-- common: 공통 Guide 6개 및 BOOK_SPEC 양식의 검증 후보. 규칙 소유와 ID를 유지한다.
+- common: 2026-12-10 확정된 공통 Guide 6개 및 별도 검토 대상인 BOOK_SPEC 양식. 규칙 소유와 ID를 유지한다.
 - chat/agent: 동일 공통 기준을 적용하는 실행 지침.
 - tools/regression_catalog.json: 기존 규칙에 연결한 회귀 검수 사례. 신규 Guide 규칙이 아니며 적용 대상이 없으면 구체적 N/A 사유를 기록한다.
 - tools/check_release_evidence.py: 실제 입력에서 추출한 규칙/그림/요청 매체 목록과 검수 기록을 대조하는 읽기 전용 검사기. HTML 어댑터는 figure 안의 그래픽 및 표를 구분한다. 다른 제작 형식, figure 밖의 그래픽, 원자료 및 의미·디자인 판단은 별도 검증한다.

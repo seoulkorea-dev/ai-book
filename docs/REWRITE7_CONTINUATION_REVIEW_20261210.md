@@ -44,3 +44,11 @@
 - 6개 Guide의 규칙 소유·개수 확인: P16/S27/W24/F25/Q17/O23. 모든 규칙 의미 충돌 및 중복의 독립 전수 검수 완료를 뜻하지 않는다. BOOK_SPEC 도서 명세 버전 0.2와 후보 양식 1.7은 구분하며 승인된 기존 기준을 변경하지 않았다.
 
 최종 상태: 저자 승인 준비 미완료(UNVERIFIED). 전 문장·표·예제의 의미 판정, 20개 그림의 규칙 25개 및 게이트 36개 적용·예외 근거, 전체 기술 주장과 인용 권리, 출판용 글꼴 적용 합본 출력의 육안 검수 및 Guide 의미 교차 검수가 남아 있다. main 병합, Book-kit 이관, Harness-book 변경, 공개 배포 및 저자 최종 승인은 수행하지 않았다.
+
+## 공통 Guide 확정 및 후속 검수 (2026-12-10)
+
+- 저자 지시로 현재 6개 Guide를 최종 기준으로 확정. 규칙 본문과 132개 ID를 유지하고 버전 및 상태 표기만 변경. AI-Book 629bd488f5de4e1b3106efb45683f1e48a0dd8d9, Harness-book 72c0bb1278db36c7809b3f41c51b9a8ae023bf66. 개별 도서의 최종 출판 승인, BOOK_SPEC 양식 승인 및 도구 연계 검증과 구분한다.
+- [그림 원본 20개 목록과 1차 의미 확인](FIGURE_SOURCE_REVIEW_20261210.md) 추가(ff2f420daa6526ca295d35999c83bd8ec4acac39). 규칙별 1,220개 판정 및 실제 출력 확인은 미완료.
+- 2장 기술 출처 직접 재확인: [Petrov 외, NeurIPS 2023](https://proceedings.neurips.cc/paper_files/paper/2023/hash/74bb24dca8334adce292883b4b651eda-Abstract-Conference.html)의 언어별 토큰화 차이, [Holtzman 외](https://arxiv.org/abs/1904.09751)의 nucleus sampling 2019년 공개, [Liu 외](https://aclanthology.org/2024.tacl-1.9/)의 정보 위치별 성능 차이(2023 사전 공개, 2024 정식 게재), [Anthropic API 이전 문서](https://platform.claude.com/docs/en/api/migration-2026-10-21) 및 [지원 중단 문서](https://platform.claude.com/docs/en/about-claude/model-deprecations)의 샘플링 매개변수 제한. 해당 범위에서 원고와 부합. 논문 전체 세부 대조, 72개 인용 전수 및 실제 API 실행 검증은 미완료.
+- Harness-book 기존 standards/BOOK_SPEC.md는 변경하지 않았으며, PLAN의 BOOK_SPEC_TEMPLATE.md 참조 및 REVIEW의 도구 참조는 Harness 저장소에 해당 자산을 별도 배치해야 하는 연계 사항으로 남아 있다. 6개 Guide 외 파일은 이번 Harness 변경 범위에 포함하지 않는다.
+- 원고 출판 검수 상태 UNVERIFIED. main 병합, Book-kit 이관, 공개 배포 보류.
