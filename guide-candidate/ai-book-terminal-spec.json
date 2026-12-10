@@ -1,0 +1,62 @@
+{
+  "fig-2-1": [
+    {
+      "type": "F3",
+      "body_id": "ai-f2-1-shape-13",
+      "header_id": "ai-f2-1-shape-13-header",
+      "title_id": "ai-f2-1-shape-13-title",
+      "description_id": "ai-f2-1-shape-13-description"
+    }
+  ],
+  "fig-3-1": [
+    {
+      "type": "F3",
+      "body_id": "ai-f3-1-shape-22",
+      "header_id": "ai-f3-1-shape-22-header",
+      "title_id": "ai-f3-1-shape-22-title",
+      "description_id": "ai-f3-1-shape-22-description"
+    },
+    {
+      "type": "F3",
+      "body_id": "ai-f3-1-limit-node",
+      "header_id": "ai-f3-1-limit-node-header",
+      "title_id": "ai-f3-1-limit-node-title",
+      "description_id": "ai-f3-1-limit-node-description"
+    }
+  ],
+  "fig-5-2": [
+    {
+      "type": "F3",
+      "body_id": "ai-f5-2-shape-24",
+      "header_id": "ai-f5-2-shape-24-header",
+      "title_id": "ai-f5-2-shape-24-title",
+      "description_id": "ai-f5-2-shape-24-description"
+    }
+  ],
+  "fig-6-1": [
+    {
+      "type": "F3",
+      "body_id": "ai-f6-1-shape-23",
+      "header_id": "ai-f6-1-shape-23-header",
+      "title_id": "ai-f6-1-shape-23-title",
+      "description_id": "ai-f6-1-shape-23-description"
+    },
+    {
+      "type": "F5",
+      "body_id": "ai-f6-1-shape-18"
+    }
+  ],
+  "fig-10-3": [
+    {
+      "type": "F3",
+      "body_id": "ai-f10-3-shape-21",
+      "header_id": "ai-f10-3-shape-21-header",
+      "title_id": "ai-f10-3-shape-21-title",
+      "description_id": "ai-f10-3-shape-21-description"
+    },
+    {
+      "type": "F5",
+      "body_id": "ai-f10-3-exception-node"
+    }
+  ]
+}

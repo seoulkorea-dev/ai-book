@@ -1,0 +1,50 @@
+name: Common guide validation (no deployment)
+on:
+  push:
+    branches: [guide-validation-20261210]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          fetch-depth: 0
+      - name: Test reusable checkers
+        run: python3 -m unittest discover -s guide-candidate/tools -p 'test_*.py' -v
+      - name: Validate actual guide definitions and references
+        run: |
+          mkdir -p guide-check
+          python3 guide-candidate/tools/check_all.py --guide-root guide-candidate > guide-check/guides.json
+          cat guide-check/guides.json
+      - name: Reproduce known figure defects and verify corrections
+        run: |
+          mkdir -p /tmp/original
+          git archive 0c1ffb3969054e96581baf065de497ae65b1b3ec src/revision | tar -x -C /tmp/original
+          set +e
+          python3 guide-candidate/tools/check_svg_regressions.py --source /tmp/original/src/revision --spec guide-candidate/ai-book-terminal-spec.json --guide guide-candidate/common/FIGURE_GUIDE.md > guide-check/svg-before.json
+          before=$?
+          python3 guide-candidate/tools/check_svg_regressions.py --source src/revision --spec guide-candidate/ai-book-terminal-spec.json --guide guide-candidate/common/FIGURE_GUIDE.md > guide-check/svg-after.json
+          after=$?
+          set -e
+          test "$before" -eq 1
+          test "$after" -eq 2
+          python3 - <<'PY'
+          import json
+          a=json.load(open('guide-check/svg-before.json'))
+          b=json.load(open('guide-check/svg-after.json'))
+          assert len(a['figures'])==len(b['figures'])==20
+          assert a['counts']['FAIL']==8 and b['counts']['FAIL']==0, (a['counts'], b['counts'])
+          assert b['counts']['CANDIDATE']==3
+          assert {r['figure'] for r in b['checks'] if r['status']=='CANDIDATE'}=={'fig-0-1'}
+          assert b['quality_status']=='UNVERIFIED'
+          print('Regression pilot',a['counts'],b['counts'])
+          PY
+      - name: Upload review evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: common-guide-validation-evidence
+          path: guide-check
