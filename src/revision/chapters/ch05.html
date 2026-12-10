@@ -186,7 +186,7 @@
 <text x="418" y="402" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">수정</text>
 <text x="384" y="444" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">가능한 한 한 요소씩</text>
 <path id="ai-f5-2-shape-22" d="M496 364 V308" fill="none" stroke="#8a8272" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#f42g)"/>
-<text x="508" y="344" font-size="20" fill="#625D52" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">3단계부터</text>
+<text x="508" y="344" font-size="20" fill="#625D52" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">3단계부터 재실행</text>
 <path id="ai-f5-2-shape-23" d="M860 308 V590" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f42a)"/>
 <text x="848" y="580" font-size="20" fill="#0284c7" font-weight="700" text-anchor="end" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">합격 또는 한도 도달</text>
 <rect id="ai-f5-2-shape-24" x="660" y="590" width="256" height="104" rx="10" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/><path id="ai-f5-2-shape-24-header" d="M670 591 H906 Q915 591 915 600 V627 H661 V600 Q661 591 670 591 Z" fill="#625D52"/><text id="ai-f5-2-shape-24-title" x="788" y="616" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">6. 기록</text><text id="ai-f5-2-shape-24-description" x="788" y="678" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">결과와 미해결 항목</text>
@@ -226,7 +226,7 @@
 <p>수정 기록은 3~5단계를 반복하는 동안 차수마다 남기고, 6단계 기록에서 합격한 프롬프트와 함께 저장합니다. 기록 항목은 차수, 변경한 요소, 결과, 다음에 할 일의 네 가지입니다. 차수마다 변경 내용과 결과의 차이를 남기면 같은 수정의 반복을 피하고, 결과가 개선된 차수의 변경을 찾을 수 있습니다.</p>
 <h3 id="verification-failure-case">검증에 실패한 결과의 개선</h3>
 <p>문서에 누락이 발견되면 먼저 원문에 필요한 정보가 있었는지 확인합니다. 원문에 정보가 없다면 자료를 보완하거나 확인 필요로 표시합니다. 원문에 정보가 있는데 결과에서 빠졌다면 요청의 추출 범위와 입력 자료의 처리 여부를 확인합니다.</p>
-<p>가상의 회의 결과 보고서에서 세 가지 결정 사항 가운데 하나가 누락되었다고 가정합니다. 첫 번째 개선에서는 결정 사항을 모두 추출하도록 지시를 구체화하고 같은 자료를 다시 사용합니다. 여전히 누락된다면 누락된 결정 사항이 표에 포함되어 있었는지, 해당 표가 제대로 읽혔는지 확인합니다.</p>
+<p>가상의 회의 결과 보고서에서 세 가지 결정 사항 가운데 하나가 누락되었다고 가정합니다. 첫 번째 개선에서는 결정 사항을 모두 추출하도록 지시를 구체화하고 동일한 자료를 다시 사용합니다. 여전히 누락된다면 누락된 결정 사항이 표에 포함되어 있었는지, 해당 표가 제대로 읽혔는지 확인합니다.</p>
 <pre><code>검토 결과: 결정 사항 3건 중 1건 누락.
 수정 대상: 결정 사항 추출 범위.
 유지 조건: 원문, 결과 형식, 모델 및 설정.
@@ -398,8 +398,8 @@
 &lt;초안&gt;
   검토할 초안을 여기에 붙여 넣으세요.
 &lt;/초안&gt;</code></pre>
-<p>검토자는 문제로 표시된 문장과 중요하지만 문제로 표시되지 않은 문장을 원문과 직접 대조합니다. 수정한 초안은 다시 같은 기준으로 평가하고, 누락되었던 항목이 포함되었는지와 다른 조건이 바뀌지 않았는지 확인합니다. 생성, 자동 검토, 사람의 판정은 서로 다른 작업입니다.</p>
+<p>검토자는 문제로 표시된 문장과 중요하지만 문제로 표시되지 않은 문장을 원문과 직접 대조합니다. 수정한 초안은 동일한 기준으로 다시 평가하고, 누락되었던 항목이 포함되었는지와 다른 조건이 바뀌지 않았는지 확인합니다. 생성, 자동 검토, 사람의 판정은 서로 다른 작업입니다.</p>
 <h2 id="principle">설계 원칙과 점검 질문</h2>
 <p class="principle">원문과 필요한 독립 자료로 검증하고 사전에 정한 평가 기준에 따라 개선합니다.</p>
-<ul><li>AI의 답변에서 사실, 수치, 누락, 논리 및 형식 오류를 어떤 기준으로 확인할 수 있습니까?</li><li>자기 검토 결과와 원문 또는 독립된 출처를 대조한 결과를 구분할 수 있습니까?</li><li>수정 전후의 결과를 같은 대표 입력과 평가 기준으로 비교했습니까?</li></ul>
+<ul><li>AI의 답변에서 사실, 수치, 누락, 논리 및 형식 오류를 어떤 기준으로 확인할 수 있습니까?</li><li>자기 검토 결과와 원문 또는 독립된 출처를 대조한 결과를 구분할 수 있습니까?</li><li>수정 전후의 결과를 동일한 대표 입력과 평가 기준으로 비교했습니까?</li></ul>
 
