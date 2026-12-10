@@ -137,7 +137,7 @@
 <h2 id="cycle">평가 기준을 먼저 정하는 개선 절차</h2>
 <p>교차 검증은 결과의 오류를 찾는 일입니다. 반면, 프롬프트 개선 절차는 오류가 덜 생기도록 프롬프트를 수정하는 일입니다. 개선 절차는 목표 정의, 평가 기준, 초안 실행, 평가, 수정, 기록의 여섯 단계입니다. 목표와 평가 기준, 개선 횟수 또는 시간 한도는 실행 전에 정합니다. 한도 안에서 불합격한 기준이 남아 있으면 초안 실행, 평가, 수정의 3~5단계를 반복합니다. 모든 기준에 합격하거나 한도에 도달하면 6단계 기록으로 넘어갑니다. 한도에 도달해도 기준을 충족하지 못했다면 미해결 항목을 기록하고 모델, 입력 자료 또는 업무 범위를 다시 검토합니다(그림 5-2).</p>
 <p>5단계 수정에서는 프롬프트 구성 요소(목적, 역할, 맥락, 출력 형식, 제약 조건) 가운데 가능한 한 하나씩 수정합니다. 한 번에 여러 요소를 수정하면 각 변경의 효과를 구분하기 어렵기 때문입니다. 서로 의존하는 조건은 함께 수정할 수 있으며 변경 범위를 기록합니다.</p>
-<figure class="fig diagram" id="fig-5-2"><div class="svg-wrap" role="img" aria-label="왼쪽 영역은 실행 전에 한 번 하는 단계로, 1 목표 정의 아래에 2 평가 기준이 있다. 오른쪽 영역은 정한 한도 안에서 반복하는 단계로, 3 초안 실행에서 4 평가로 가고, 기준 미달이고 한도 안이면 5 수정을 거쳐 3 초안 실행으로 돌아간다. 합격 또는 한도 도달 시 4 평가에서 6 기록으로 간다"><svg class="revision-diagram" viewBox="0 0 960 770" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, sans-serif" role="img" aria-label="목표와 평가 기준을 먼저 정하고 초안을 실행하여 평가합니다. 기준 미달이고 한도 안이면 요소 하나를 수정하여 다시 실행합니다. 합격 또는 한도 도달 시 결과와 미해결 항목을 기록합니다.">
+<figure class="fig diagram" id="fig-5-2"><div class="svg-wrap" role="img" aria-label="왼쪽 영역은 실행 전에 한 번 하는 단계로, 1 목표 정의 아래에 2 평가 기준이 있다. 오른쪽 영역은 정한 한도 안에서 반복하는 단계로, 3 초안 실행에서 4 평가로 가고, 기준 미달이고 한도 안이면 5 수정을 거쳐 3 초안 실행으로 돌아간다. 합격 또는 한도 도달 시 4 평가에서 6 기록으로 간다"><svg class="revision-diagram" viewBox="0 0 960 770" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, sans-serif" role="img" aria-label="목표와 평가 기준을 먼저 정하고 초안을 실행하여 평가합니다. 기준 미달이고 한도 안이면 가능한 한 요소 하나를 수정하여 다시 실행합니다. 합격 또는 한도 도달 시 결과와 미해결 항목을 기록합니다.">
 <defs>
 <marker id="f42a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
 <path id="ai-f5-2-shape-1" d="M0 0 L10 5 L0 10 z" fill="#0284c7"/>
@@ -147,7 +147,7 @@
 </marker>
 </defs>
 <rect id="ai-f5-2-shape-3" x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
-<text x="40" y="52" font-size="26" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">기준과 한도를 정하고, 한 요소씩 수정합니다</text>
+<text x="40" y="52" font-size="26" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">기준과 한도를 정하고, 요소별로 수정합니다</text>
 <text x="40" y="88" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">1, 2단계는 한 번, 3~5단계는 반복, 6단계는 종료 시</text>
 <rect id="ai-f5-2-shape-4" x="20" y="136" width="280" height="404" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
 <path id="ai-f5-2-shape-5" d="M20 180 V148 A12 12 0 0 1 32 136 H288 A12 12 0 0 1 300 148 V180 Z" fill="#0284c7"/>
@@ -184,7 +184,7 @@
 <circle id="ai-f5-2-shape-21" cx="392" cy="394" r="16" fill="#0284c7"/>
 <text x="392" y="401" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">5</text>
 <text x="418" y="402" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">수정</text>
-<text x="384" y="444" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">요소 하나만 수정</text>
+<text x="384" y="444" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">가능한 한 한 요소씩</text>
 <path id="ai-f5-2-shape-22" d="M496 364 V308" fill="none" stroke="#8a8272" stroke-width="2.5" stroke-dasharray="7 5" marker-end="url(#f42g)"/>
 <text x="508" y="344" font-size="20" fill="#625D52" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">3단계부터</text>
 <path id="ai-f5-2-shape-23" d="M860 308 V590" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f42a)"/>
