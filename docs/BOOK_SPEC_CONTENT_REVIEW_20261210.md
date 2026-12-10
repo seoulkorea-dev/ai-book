@@ -338,3 +338,16 @@ weighted 3.0 3.8 3.6
 ```
 
 이 기록은 검산 스크립트의 자체 실행 결과이며 제품 실행 또는 전체 실습, 외부 CSV 처리, 독립 검수 및 최종 출력의 합격으로 확대하지 않는다.
+
+
+## 8. 미확인 필수 내용의 공식 근거 대조 (2026-12-10)
+
+기준 원고: 81ef148fefa1e2b8fa0d588b79984ba6d19306b3. 적용: Q-005, W-021~W-023, S-023. 공개 공식 원문 확인일 2026-12-10. 이 검수는 아래 세 필수 내용에 한정하며, 전체 기술 주장, 제품 실행, 이용 권리 및 법률 전문가 검수는 별개이다.
+
+| ID | 근거와 확인 사항 | 조치 및 판정 |
+|---|---|---|
+| C-02-M07 | [Anthropic Messages API](https://platform.claude.com/docs/en/build-with-claude/working-with-messages), [API 2026-10-21 마이그레이션](https://platform.claude.com/docs/ko/api/migration-2026-10-21) 샘플링 매개변수 제거 절. Claude 4.7 이상 및 Mythos Preview의 기존 API 비기본값 오류와 새 API 모든 값 오류 구분. 새 버전에서는 매개변수 제거, 기존 동작 의존 시 이전 API 유지 또는 재평가. 동일 효과의 대체 설정 없음. | ch02#sampling 보완. 내용 및 해당 변경의 공식 근거 PASS. 제품 호출은 미실행. |
+| C-12-M04 | [EU 2024/1689](https://eur-lex.europa.eu/legal-content/EN/ALL/?uri=CELEX:32024R1689) 제5, 6, 50, 111, 113조 및 [EU 2026/1744](https://eur-lex.europa.eu/legal-content/EN/TXT/?uri=CELEX:32026R1744) 제1조 (5), (20), (39), (40), 제4조. 관보 2026-07-24, 발효 07-27. 표 12-6의 고위험 일정 2027-12-02, 2028-08-02 및 제50조 제2항 경과조치 2026-12-02 확인. [한국 법 제31조](https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031809497), [정부 2026-01-21 정책 발표](https://www.korea.kr/news/policyNewsView.do?newsId=148958380&pWise=mostViewNewsSub&pWiseSub=B5)에서 시행일 2026-01-22 및 1년 이상 계도 방침 확인. | ch12#regulation: 제4조 개정 문구 및 확인일 명시. 표 12-6 날짜 유지. 표의 핵심 적용 일정 및 설명 PASS. 계도 방침은 발표 사실 확인이며 향후 변경 가능. |
+| C-12-M07 | EU 제2조 제10항, 제3조 제4호, 제50조 제2/4항; [한국 법 제31조](https://www.law.go.kr/LSW/lsLinkCommonInfo.do?chrClsCd=010202&lsJoLnkSeq=1031809497), [시행령 제23조](https://www.law.go.kr/lsLinkCommonInfo.do?lspttninfSeq=198075) 2026-08-20 시행본의 명백한 이용 사실, 내부 업무 예외 및 표시 방법; [과기정통부 안내 지침 공개 요약](https://eiec.kdi.re.kr/policy/materialView.do?num=276195&pg=&pp=20&topic=P). | ch12#transparency: 사전 고지, 예술적 표현, 시행령 예외, 개인 사용자의 적용 범위 보완. 해당 법령 핵심 내용 PASS. 고시별 추가 예외 및 개별 사건 법률 판단은 범위 밖. |
+
+수정 후 필수 내용 자체 대조 집계: 78 PASS, 1 FAIL (C-01-M07 승인 보호), 0 UNVERIFIED (위 세 항목의 지정 공식 근거 확인 범위). 전체 기술 및 출판 검수와 혼동하지 않는다. 1장, BOOK_SPEC 상세 명세, 공통 가이드, 승인된 배포본과 main은 변경하지 않았다. 독립 검수 및 최종 매체 검수 미완료.
