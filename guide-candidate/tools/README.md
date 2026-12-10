@@ -62,3 +62,9 @@ Q-011/Q-015의 기록 완전성과 SHA-256 파일 동일성만 점검한다. 호
 ## 통합 근거 완전성 검사와 회귀 검수 목록 (AI-Book 검증 후보)
 
 check_release_evidence.py와 regression_catalog.json은 Q-015/O-012/O-020의 공통 실행 자산이다. 기존 check_all.py는 정적 자동 검사, check_figure_evidence.py는 그림별 단독 검수 기록 확인, check_release_evidence.py는 최종 통합 검수 기록의 독립 목록·동일성 확인에 사용한다. 새 도구는 기존 자동 검사와 의미 판단을 대체하지 않는다. HTML 이외의 형식과 별도 승인 예외에는 검증된 동등한 실행 방법을 사용한다. 검토용 빌드에는 최종 합격 게이트를 강제하지 않는다. [실행 방법](../README.md)을 참조한다.
+
+## SVG 회귀 검사 (후보)
+
+`python tools/check_svg_regressions.py --source <HTML 원고 경로> --spec <노드 명세 JSON> --guide common/FIGURE_GUIDE.md`
+
+도서별 의미 노드 명세는 원고를 읽고 독립적으로 결정한다. 기본 색상과 글자 크기, 연결선 기준은 지정한 Guide에서 읽는다. 상속된 SVG 속성, 마지막 직선 구간 및 화살촉 길이, 글자 크기, 명세된 F3/F5 노드의 원본 속성을 검사한다. 연결선 기하 계산은 보수적인 검토 후보이며, 렌더링, 접점, 실제 의미 및 전체 품질 판정은 별도이다. 노드 명세가 없는 그림은 미확인으로 기록한다. AI-Book의 실제 회귀 시험은 [검증 기록](../VALIDATION.md)에 있다.
