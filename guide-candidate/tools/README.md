@@ -48,7 +48,7 @@ JSON의 automatic_status는 실행한 자동 검사의 PASS, FAIL, UNVERIFIED를
 
 ## 시험 이력
 
-2026-12-10: Python 표준 라이브러리 unittest 21개 실행, 실패 0건, 건너뜀 0건. 로컬에서 검증한 두 Python 파일의 Git blob SHA가 저장소 반영본과 일치한다. 현행 가이드 전문 10개는 원격 GitHub 원문을 별도 정적 검사로 확인했다. 실제 도서 및 Agent 제품별 실행 시험은 아직 하지 않았다. 자세한 근거는 [이관 검수 기록](../archive/restructure-20261210-review.md)을 참조한다.
+2026-12-10: Python 표준 라이브러리 unittest 21개 실행, 실패 0건, 건너뜀 0건. 로컬에서 검증한 두 Python 파일의 Git blob SHA가 저장소 반영본과 일치한다. 현행 가이드 전문 10개는 원격 GitHub 원문을 별도 정적 검사로 확인했다. 실제 도서 및 Agent 제품별 실행 시험은 아직 하지 않았다. 자세한 근거는 [이관 검수 기록](https://github.com/seoulkorea-dev/book-kit/blob/68dcd99799a1f038ff7e9651678fedae2418e15f/archive/restructure-20261210-review.md)을 참조한다.
 
 ## 그림 검수 기록 및 반영 확인 검사 (후보)
 

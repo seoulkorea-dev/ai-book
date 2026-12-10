@@ -268,7 +268,7 @@
 </tbody></table></div></figure>
 <p>챗봇과 워크플로는 제품과 구현에 따라 도구를 사용할 수 있습니다. 에이전트와 워크플로를 구분할 때는 다음 작업이 미리 정한 경로에 따라 결정되는지, 모델이 목표와 실행 결과를 바탕으로 선택하는지 살펴봅니다. 예를 들어 영수증에서 금액을 추출하고 경비 규정과 대조하여 승인된 전표를 등록하는 업무는 고정 경로와 명확한 검증 조건을 갖는 워크플로부터 검토합니다. 규정이나 추가 증빙을 찾는 범위가 매번 달라진다면 제한된 검색과 판단을 에이전트에 맡길 수 있습니다.</p>
 <p>그림 10-3은 요청에 응답하는 챗봇, 경로를 미리 정하는 워크플로, 결과를 확인하고 다음 행동을 반복해서 결정하는 에이전트의 구조를 비교합니다. 워크플로에서도 검증 실패 시 미리 정한 예외 경로를 따를 수 있습니다. 에이전트는 추가 작업이 필요하고 실행 한도 안에서 허용된 도구만 반복하여 호출합니다.</p>
-<figure class="fig diagram" id="fig-10-3"><div class="svg-wrap"><svg class="revision-diagram" viewBox="0 0 960 690" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, Noto Sans CJK KR, sans-serif" role="img" aria-label="챗봇은 사용자 요청을 받아 모델이 응답합니다. 워크플로는 프로그램이 사전에 정한 경로에 따라 분류하고 검증을 통과하면 기록하며 실패하면 정해진 예외 경로를 따릅니다. 에이전트는 모델이 다음 행동을 결정하고 도구를 호출한 뒤 결과를 받아 반복하며 종료 또는 중단 조건에 도달하면 결과를 제공합니다.">
+<figure class="fig diagram" id="fig-10-3"><div class="svg-wrap"><svg class="revision-diagram" viewBox="0 0 960 730" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, Noto Sans CJK KR, sans-serif" role="img" aria-label="챗봇은 사용자 요청을 받아 모델이 응답합니다. 워크플로는 프로그램이 사전에 정한 경로에 따라 분류하고 검증을 통과하면 기록하며 실패하면 정해진 예외 경로를 따릅니다. 에이전트는 모델이 다음 행동을 결정하고 도구를 호출한 뒤 결과를 받아 반복하며 종료 또는 중단 조건에 도달하면 결과를 제공합니다.">
 <defs>
 <marker id="f103compare" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto">
 <path id="ai-f10-3-shape-1" d="M0 0 L10 5 L0 10 Z" fill="#0284C7"/>
@@ -320,13 +320,11 @@
 <rect id="ai-f10-3-shape-18" x="690" y="436" width="220" height="78" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
 <text x="800" y="468" font-size="23" font-weight="700" fill="#244555" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">모델</text>
 <text x="800" y="498" font-size="21" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">결과 확인</text>
-<path id="ai-f10-3-shape-19" d="M800 514 V563 H267 V514" stroke="#738B96" stroke-width="2.3" fill="none" stroke-dasharray="7 5" marker-end="url(#f103compare)"/>
-<text x="534" y="553" font-size="21" font-weight="400" fill="#625D52" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">추가 작업이 필요하고 실행 한도 안이면 반복</text>
-<path id="ai-f10-3-shape-20" d="M910 475 H940 V603 H910" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
-<rect id="ai-f10-3-shape-21" x="690" y="575" width="220" height="66" rx="9" fill="#EFF5F7" stroke="#0284C7" stroke-width="1.6"/>
-<text x="800" y="601" font-size="21" font-weight="700" fill="#244555" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">종료 또는 중단</text>
-<text x="800" y="626" font-size="20" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">결과 및 미완료 기록</text>
-<text x="25" y="678" font-size="20" font-weight="400" fill="#625D52" text-anchor="start" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">도구 호출만으로 에이전트인지 판단하지 않습니다. 실행 권한과 승인 조건은 별도로 정합니다.</text>
+<path id="ai-f10-3-shape-19" d="M750 514 V563 H267 V514" stroke="#738B96" stroke-width="2.3" fill="none" stroke-dasharray="7 5" marker-end="url(#f103compare)"/>
+<text x="500" y="553" font-size="21" font-weight="400" fill="#625D52" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">추가 작업이 필요하고 실행 한도 안이면 반복</text>
+<path id="ai-f10-3-shape-20" d="M880 514 V600" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
+<text id="ai-f10-3-end-condition" x="868" y="590" font-size="20" font-weight="400" fill="#625D52" text-anchor="end" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">종료 조건 충족 또는 실행 한도 도달</text><rect id="ai-f10-3-shape-21" x="655" y="600" width="255" height="82" rx="10" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/><path id="ai-f10-3-shape-21-header" d="M665 601 H900 Q909 601 909 610 V637 H656 V610 Q656 601 665 601 Z" fill="#625D52"/><text id="ai-f10-3-shape-21-title" x="782.5" y="626" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">종료</text><text id="ai-f10-3-shape-21-description" x="782.5" y="666" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">결과 및 미완료 기록</text>
+<text x="25" y="718" font-size="20" font-weight="400" fill="#625D52" text-anchor="start" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">도구 호출만으로 에이전트인지 판단하지 않습니다. 실행 권한과 승인 조건은 별도로 정합니다.</text>
 </svg></div><figcaption><b class="caption-number">그림 10-3.</b> 챗봇, 워크플로, 에이전트의 실행 구조</figcaption></figure>
 <h2 id="automation-blueprints">세 가지 업무 자동화의 설계 예</h2>
 <p>다음은 고객지원, 뉴스 조사, 경비 처리의 가상 설계입니다. 세 사례 모두 승인된 데이터와 도구를 전제로 하고 외부 발송과 기록 변경의 권한을 구분합니다. 세 업무에서 외부 발송과 기록 변경은 각각 정해진 승인 조건을 충족한 뒤 수행합니다. 승인이 거부되거나 확인할 정보가 부족하면 실행하지 않습니다.</p>
