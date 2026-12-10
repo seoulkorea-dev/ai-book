@@ -155,7 +155,7 @@ figure.fig figcaption { font-size: 17px; color: var(--muted); margin-top: 0.5rem
 figure.fig figcaption b { color: var(--ink); }
 
 /* 저자 승인: 한글·영문 및 코드/프롬프트 모두 Pretendard. 원문 공백과 들여쓰기는 보존. */
-pre, code { font-family: var(--font); font-variant-numeric: tabular-nums; }
+pre, code { font-family: var(--font); font-variant-numeric: normal; font-feature-settings:"tnum" 0; }
 code { background: var(--panel); padding: 0.05em 0.3em; border-radius: 3px; font-size: 0.9em; }
 pre {
   background: var(--panel);

@@ -414,8 +414,23 @@ jobs:
                   print_page.pdf(path=str(out), prefer_css_page_size=True, print_background=True)
                   pdf = PdfReader(str(out))
                   font_names = embedded_fonts(pdf)
+                  # Each appendix entry must keep its title and full body together on one PDF page.
+                  import unicodedata
+                  import re
+                  def compact(t):
+                      return re.sub(r"\s+", "", unicodedata.normalize("NFKC", t)).casefold()
+                  paired_count = 0
+                  if key in ("appendix/prompts", "appendix/terms"):
+                      selectors = (".appendix-prompt-entry", "h3", "pre") if key.endswith("prompts") else (".definition-entry", "dt", "dd")
+                      groups = print_page.evaluate("""([sel, a, b]) => [...document.querySelectorAll("article "+sel)].map(e => [e.querySelector(a).textContent, e.querySelector(b).textContent])""", list(selectors))
+                      expected = print_page.locator("article " + selectors[1]).count()
+                      assert len(groups) == expected and expected > 0, ("unpaired appendix entries", key, len(groups), expected)
+                      pages_text = [compact(p.extract_text() or "") for p in pdf.pages]
+                      for title, content in groups:
+                          assert any(compact(title) in t and compact(content) in t for t in pages_text), ("split or missing appendix entry", key, title)
+                      paired_count = len(groups)
                   overflow = print_page.evaluate("""() => [...document.querySelectorAll('article td,article th')].filter(e => e.scrollWidth > e.clientWidth + 1).map(e => e.innerText)""")
-                  supplemental.append({"part":key,"pages":len(pdf.pages),"embedded_fonts":font_names,"cell_overflow":overflow})
+                  supplemental.append({"part":key,"pages":len(pdf.pages),"embedded_fonts":font_names,"cell_overflow":overflow,"paired_entries":paired_count})
                   print("PRETENDARD_SUPPLEMENT_PASS", key, len(pdf.pages), font_names, "CELL_OVERFLOW", len(overflow))
               from pypdf import PdfWriter
               import hashlib
@@ -470,11 +485,13 @@ jobs:
                   if i not in blank_pages:
                       assert extracted.strip().endswith(str(i)), ("missing page number",i)
               assert not controls, controls
+              private_use = [(i,ord(c)) for i,pg in enumerate(merged.pages,1) for c in (pg.extract_text() or "") if 0xE000 <= ord(c) <= 0xF8FF or 0xF0000 <= ord(c) <= 0x10FFFD]
+              assert not private_use, ("unexpected private-use PDF text", private_use[:30],len(private_use))
               expected_empty = [i+1 for i,p in enumerate(merged.pages) if not (p.extract_text() or "").strip()]
               assert expected_empty == blank_pages, (expected_empty,blank_pages)
               for pg in merged.pages:
                   assert abs(float(pg.mediabox.width)*25.4/72-182)<1 and abs(float(pg.mediabox.height)*25.4/72-257)<1
-              summary = {"pages":len(merged.pages),"fonts":merged_fonts,"blanks":blank_pages,"parts":part_ranges,"supplemental":supplemental,"replacement_characters":replacements,"control_characters":len(controls),"numbered_pages":len(merged.pages)-len(blank_pages),"body_pt":10.5,"sha256":hashlib.sha256(merged_path.read_bytes()).hexdigest()}
+              summary = {"pages":len(merged.pages),"fonts":merged_fonts,"blanks":blank_pages,"parts":part_ranges,"supplemental":supplemental,"replacement_characters":replacements,"control_characters":len(controls),"private_use_characters":len(private_use),"numbered_pages":len(merged.pages)-len(blank_pages),"body_pt":10.5,"sha256":hashlib.sha256(merged_path.read_bytes()).hexdigest()}
               Path("review-check/pretendard-full-book.json").write_text(json.dumps(summary,ensure_ascii=False,indent=2),encoding="utf-8")
               print("PRETENDARD_FULL_BOOK_PASS",json.dumps(summary,ensure_ascii=False))
               Path("review-check/table-layout.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
