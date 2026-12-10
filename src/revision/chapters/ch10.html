@@ -329,74 +329,7 @@
 <text x="25" y="678" font-size="20" font-weight="400" fill="#625D52" text-anchor="start" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">도구 호출만으로 에이전트인지 판단하지 않습니다. 실행 권한과 승인 조건은 별도로 정합니다.</text>
 </svg></div><figcaption><b class="caption-number">그림 10-3.</b> 챗봇, 워크플로, 에이전트의 실행 구조</figcaption></figure>
 <h2 id="automation-blueprints">세 가지 업무 자동화의 설계 예</h2>
-<p>다음은 고객지원, 뉴스 조사, 경비 처리의 가상 설계입니다. 세 사례 모두 승인된 데이터와 도구를 전제로 하고 외부 발송과 기록 변경의 권한을 구분합니다. 그림 10-4에서 각 행의 마지막 실행은 바로 앞의 승인 조건을 충족했을 때만 이루어집니다. 승인이 거부되거나 확인할 정보가 부족하면 실행하지 않습니다.</p>
-<figure class="fig diagram" id="fig-10-4"><div class="svg-wrap"><svg class="revision-diagram" viewBox="0 0 960 477" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, Noto Sans CJK KR, sans-serif" role="img" aria-label="도구 호출과 사람의 승인을 분리하여 실행합니다; 고객 문의 CRM 조회 → 모델 유형 분류 → 실행 준비 회신 및 등록안 → 담당자 근거 및 승인 → CRM 등록, 회신; 뉴스 조사 공개 출처 → 모델 관련 기사 선택 → 실행 준비 출처 포함 요약 → 담당자 내용 및 승인 → 메일, Slack 브리핑 전달; 경비 자료 영수증 조회 → 모델 필수 값 추출 → 실행 준비 규정 대조, 계산 → 담당자 증빙 및 승인 → ERP 전표 기록">
-<defs>
-<marker id="f104arr" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-<path id="ai-f10-4-shape-1" d="M0 0 L10 5 L0 10 Z" fill="#0284C7"/>
-</marker>
-</defs>
-<rect id="ai-f10-4-shape-2" x="16" y="16" width="928" height="76" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="36" y="62" font-size="26" font-weight="700" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">도구 호출과 사람의 승인을 분리하여 실행합니다</text>
-<rect id="ai-f10-4-shape-3" x="16" y="108" width="156" height="88" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="94" y="143" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">고객 문의</text>
-<text x="94" y="173" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">CRM 조회</text>
-<path id="ai-f10-4-shape-4" d="M172 152 H209" stroke="#0284C7" stroke-width="2" fill="none" marker-end="url(#f104arr)"/>
-<rect id="ai-f10-4-shape-5" x="209" y="108" width="156" height="88" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="287" y="143" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">모델</text>
-<text x="287" y="173" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">유형 분류</text>
-<path id="ai-f10-4-shape-6" d="M365 152 H402" stroke="#0284C7" stroke-width="2" fill="none" marker-end="url(#f104arr)"/>
-<rect id="ai-f10-4-shape-7" x="402" y="108" width="156" height="88" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="480" y="143" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">실행 준비</text>
-<text x="480" y="173" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">회신 및 등록안</text>
-<path id="ai-f10-4-shape-8" d="M558 152 H595" stroke="#0284C7" stroke-width="2" fill="none" marker-end="url(#f104arr)"/>
-<rect id="ai-f10-4-shape-9" x="595" y="108" width="156" height="88" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
-<text x="673" y="143" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">담당자</text>
-<text x="673" y="173" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">근거 및 승인</text>
-<path id="ai-f10-4-shape-10" d="M751 152 H788" stroke="#0284C7" stroke-width="2" fill="none" marker-end="url(#f104arr)"/>
-<rect id="ai-f10-4-shape-11" x="788" y="108" width="156" height="88" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="866" y="143" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">CRM</text>
-<text x="866" y="173" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">등록, 회신</text>
-<rect id="ai-f10-4-shape-12" x="16" y="223" width="156" height="88" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="94" y="258" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">뉴스 조사</text>
-<text x="94" y="288" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">공개 출처</text>
-<path id="ai-f10-4-shape-13" d="M172 267 H209" stroke="#0284C7" stroke-width="2" fill="none" marker-end="url(#f104arr)"/>
-<rect id="ai-f10-4-shape-14" x="209" y="223" width="156" height="88" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="287" y="258" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">모델</text>
-<text x="287" y="288" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">관련 기사 선택</text>
-<path id="ai-f10-4-shape-15" d="M365 267 H402" stroke="#0284C7" stroke-width="2" fill="none" marker-end="url(#f104arr)"/>
-<rect id="ai-f10-4-shape-16" x="402" y="223" width="156" height="88" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="480" y="258" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">실행 준비</text>
-<text x="480" y="288" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">출처 포함 요약</text>
-<path id="ai-f10-4-shape-17" d="M558 267 H595" stroke="#0284C7" stroke-width="2" fill="none" marker-end="url(#f104arr)"/>
-<rect id="ai-f10-4-shape-18" x="595" y="223" width="156" height="88" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
-<text x="673" y="258" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">담당자</text>
-<text x="673" y="288" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">내용 및 승인</text>
-<path id="ai-f10-4-shape-19" d="M751 267 H788" stroke="#0284C7" stroke-width="2" fill="none" marker-end="url(#f104arr)"/>
-<rect id="ai-f10-4-shape-20" x="788" y="223" width="156" height="88" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="866" y="258" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">메일, Slack</text>
-<text x="866" y="288" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">브리핑 전달</text>
-<rect id="ai-f10-4-shape-21" x="16" y="338" width="156" height="88" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="94" y="373" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">경비 자료</text>
-<text x="94" y="403" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">영수증 조회</text>
-<path id="ai-f10-4-shape-22" d="M172 382 H209" stroke="#0284C7" stroke-width="2" fill="none" marker-end="url(#f104arr)"/>
-<rect id="ai-f10-4-shape-23" x="209" y="338" width="156" height="88" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="287" y="373" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">모델</text>
-<text x="287" y="403" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">필수 값 추출</text>
-<path id="ai-f10-4-shape-24" d="M365 382 H402" stroke="#0284C7" stroke-width="2" fill="none" marker-end="url(#f104arr)"/>
-<rect id="ai-f10-4-shape-25" x="402" y="338" width="156" height="88" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="480" y="373" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">실행 준비</text>
-<text x="480" y="403" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">규정 대조, 계산</text>
-<path id="ai-f10-4-shape-26" d="M558 382 H595" stroke="#0284C7" stroke-width="2" fill="none" marker-end="url(#f104arr)"/>
-<rect id="ai-f10-4-shape-27" x="595" y="338" width="156" height="88" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
-<text x="673" y="373" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">담당자</text>
-<text x="673" y="403" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">증빙 및 승인</text>
-<path id="ai-f10-4-shape-28" d="M751 382 H788" stroke="#0284C7" stroke-width="2" fill="none" marker-end="url(#f104arr)"/>
-<rect id="ai-f10-4-shape-29" x="788" y="338" width="156" height="88" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
-<text x="866" y="373" font-size="21" font-weight="700" text-anchor="middle" fill="#244555" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">ERP</text>
-<text x="866" y="403" font-size="19" text-anchor="middle" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">전표 기록</text>
-<text x="16" y="467" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">승인 실패, 자료 누락, 권한 오류 시 실행하지 않고 담당자에게 전달합니다.</text>
-</svg></div><figcaption><b class="caption-number">그림 10-4.</b> 업무별 실행 준비와 승인 후 처리</figcaption></figure>
+<p>다음은 고객지원, 뉴스 조사, 경비 처리의 가상 설계입니다. 세 사례 모두 승인된 데이터와 도구를 전제로 하고 외부 발송과 기록 변경의 권한을 구분합니다. 세 업무에서 외부 발송과 기록 변경은 각각 정해진 승인 조건을 충족한 뒤 수행합니다. 승인이 거부되거나 확인할 정보가 부족하면 실행하지 않습니다.</p>
 <h3>고객 문의 분류와 CRM 등록</h3>
 <p>입력은 문의 ID와 승인된 고객지원 규정입니다. 읽기 도구로 문의 내용과 해당 주문 상태를 조회하여 입력 자료에 포함하고, 모델이 분류 기준으로 문의 유형을 정합니다. 회신 초안과 CRM 기록 후보를 생성한 뒤 형식 검증을 거칩니다. 담당자는 고객의 요청, 주문, 규정의 근거를 확인하고 승인합니다. 승인된 내용과 수신자에 한해서만 등록 및 발송을 수행합니다.</p>
 <p>문의 ID로 중복 등록 여부를 확인하고, 조회 실패나 환불 금액 불일치가 발생하면 담당자에게 전달합니다. 시험에서는 정상 문의, 복합 문의, 자료 안에 외부 명령이 있는 문의를 각각 처리하고 발송 및 등록 기록을 확인합니다.</p>
