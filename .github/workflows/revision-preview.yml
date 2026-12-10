@@ -71,6 +71,35 @@ jobs:
           import threading
           from pathlib import Path
           from playwright.sync_api import sync_playwright
+          from pypdf import PdfReader
+
+          def verify_fonts(page):
+              page.evaluate("""async () => {
+                  await Promise.all([400,600,700].map(w => document.fonts.load(`${w} 16px Pretendard`, "한글 English 123")));
+                  await document.fonts.ready;
+                  for (const w of [400,600,700]) {
+                      if (![...document.fonts].some(f => f.family.replaceAll('"', '') === "Pretendard" && f.weight === String(w) && f.status === "loaded")) throw Error("Pretendard not loaded: " + w);
+                  }
+                  for (const el of document.querySelectorAll("article *")) {
+                      if (el.childNodes.length && [...el.childNodes].some(n => n.nodeType === 3 && n.textContent.trim()) && !getComputedStyle(el).fontFamily.startsWith("Pretendard") && !getComputedStyle(el).fontFamily.startsWith('"Pretendard"')) throw Error("Non-Pretendard CSS: " + el.tagName + " " + getComputedStyle(el).fontFamily);
+                  }
+              }""")
+
+          def embedded_fonts(pdf):
+              found = set()
+              for pg in pdf.pages:
+                  fonts = pg["/Resources"].get("/Font", {}).get_object() if pg["/Resources"].get("/Font") else {}
+                  for value in fonts.values():
+                      font = value.get_object()
+                      name = str(font.get("/BaseFont", "")).split("+")[-1]
+                      assert name in {"Pretendard-Regular", "Pretendard-SemiBold", "Pretendard-Bold"}, ("unexpected PDF font", name)
+                      desc = font.get("/DescendantFonts")
+                      face = desc[0].get_object() if desc else font
+                      descriptor = face.get("/FontDescriptor")
+                      assert descriptor and any(k in descriptor.get_object() for k in ("/FontFile", "/FontFile2", "/FontFile3")), ("unembedded font", name)
+                      found.add(name)
+              assert {"Pretendard-Regular", "Pretendard-Bold"} <= found, found
+              return sorted(found)
           handler = functools.partial(http.server.SimpleHTTPRequestHandler, directory="_site")
           server = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
           threading.Thread(target=server.serve_forever, daemon=True).start()
@@ -126,7 +155,6 @@ jobs:
               print("INTRODUCTION_ROADMAP_PASS")
               report = []
               print_report = []
-              from pypdf import PdfReader
               print_page = browser.new_page(viewport={"width": 567, "height": 831}, device_scale_factor=1)
               print_page.emulate_media(media="print")
               Path("review-check/print").mkdir(exist_ok=True)
@@ -134,7 +162,7 @@ jobs:
                   filename = f"ch{n:02d}.html"
                   response = page.goto(base + "/revision/chapters/" + filename, wait_until="networkidle")
                   assert response.ok
-                  page.evaluate("document.fonts.ready")
+                  verify_fonts(page)
                   expected_dividers = 2 if n in (1, 3, 6, 10) else 1
                   assert page.locator(".book-divider").count() == expected_dividers
                   assert page.locator(".chapter-divider").count() == 1
@@ -266,7 +294,7 @@ jobs:
                   page.screenshot(path=f"review-check/{filename[:-5]}.png", full_page=True)
                   response = print_page.goto(base + "/revision/chapters/" + filename, wait_until="networkidle")
                   assert response.ok
-                  print_page.evaluate("document.fonts.ready")
+                  verify_fonts(print_page)
                   print_layout = print_page.evaluate("""() => Array.from(document.querySelectorAll('article table')).map(table => {
                               const n = Number(table.dataset.labelCols || 1);
                               const columns = Array.from(table.querySelectorAll('colgroup col'));
@@ -353,6 +381,8 @@ jobs:
                   pdf_path = Path("review-check/print", filename.replace(".html", ".pdf"))
                   print_page.pdf(path=str(pdf_path), prefer_css_page_size=True, print_background=True)
                   pdf = PdfReader(str(pdf_path))
+                  font_names = embedded_fonts(pdf)
+                  print("PRETENDARD_PDF_PASS", n, font_names)
                   for cover_index, cover in enumerate(print_page.locator(".book-divider").all()):
                       expected = cover.get_attribute("aria-label").replace(" 간지","")
                       printed = pdf.pages[cover_index].extract_text() or ""
@@ -365,7 +395,7 @@ jobs:
                   width_mm = float(size.width) * 25.4 / 72
                   height_mm = float(size.height) * 25.4 / 72
                   assert abs(width_mm-182)<1 and abs(height_mm-257)<1, (width_mm, height_mm)
-                  print_report.append({"chapter": n, "pages": len(pdf.pages), "width_mm": round(width_mm,2), "height_mm": round(height_mm,2), "tables": print_layout, "font_status": "Bookk Gothic not bundled; fallback proof only"})
+                  print_report.append({"chapter": n, "pages": len(pdf.pages), "width_mm": round(width_mm,2), "height_mm": round(height_mm,2), "tables": print_layout, "font_status": "embedded Pretendard verified", "embedded_fonts": font_names})
                   print("B5_REVIEW", n, "PAGES", len(pdf.pages), "TABLES", len(print_layout))
                   print("CHAPTER_REVIEW", n, "TABLES", len(layout), "WARNINGS", len(warnings))
               Path("review-check/table-layout.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")

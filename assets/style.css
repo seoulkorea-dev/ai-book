@@ -17,8 +17,7 @@
   --focus: #2f6fd0;
   --nav-gray: #6e6e6e;
   --nav-gray-dark: #3f3f3f;
-  --font: "Pretendard", -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo",
-          "Malgun Gothic", "Noto Sans KR", sans-serif;
+  --font: "Pretendard", sans-serif;
 }
 
 * { box-sizing: border-box; }
@@ -155,8 +154,8 @@ figure.fig { margin: 1.6rem 0; }
 figure.fig figcaption { font-size: 17px; color: var(--muted); margin-top: 0.5rem; }
 figure.fig figcaption b { color: var(--ink); }
 
-/* 고정폭 글꼴에 없는 한글은 Pretendard로 표시 */
-pre, code { font-family: "D2Coding", Consolas, "SFMono-Regular", "Pretendard", monospace; }
+/* 저자 승인: 한글·영문 및 코드/프롬프트 모두 Pretendard. 원문 공백과 들여쓰기는 보존. */
+pre, code { font-family: var(--font); font-variant-numeric: tabular-nums; }
 code { background: var(--panel); padding: 0.05em 0.3em; border-radius: 3px; font-size: 0.9em; }
 pre {
   background: var(--panel);
@@ -235,11 +234,11 @@ figcaption ul.capnote li { margin: 0.1rem 0; }
 .book-cover-art { display: block; width: 100%; height: auto; flex-shrink: 0; }
 .book-cover-body { flex: 1; display: flex; flex-direction: column; justify-content: space-between; padding: 12px 36px 24px; }
 .book-cover-meta { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-bottom: 12px; }
-.book-cover-kicker, .book-cover-series, .book-cover-edition { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 11px; text-transform: uppercase; }
+.book-cover-kicker, .book-cover-series, .book-cover-edition { font-family: var(--font); font-size: 11px; text-transform: uppercase; }
 .book-cover-kicker { letter-spacing: 0.2em; font-weight: 600; color: #0284c7; }
 .book-cover-series { letter-spacing: 0.2em; color: #625D52; white-space: nowrap; }
 .book-cover h1 { margin: 0 0 10px; }
-.book-cover h1 .h-title { font-size: 38px; font-weight: 800; line-height: 1.12; letter-spacing: -0.025em; color: #2B2A26; }
+.book-cover h1 .h-title { font-size: 38px; font-weight: 700; line-height: 1.12; letter-spacing: -0.025em; color: #2B2A26; }
 .book-cover-accent, .book-cover-line { display: block; }
 .book-cover-accent { color: #0284c7; }
 .book-cover-line:first-of-type { margin-top: 4px; }

@@ -14,7 +14,7 @@ article .table-wrap table :is(th,td):first-child, article .table-wrap table[data
 @media (max-width:600px) { article .table-wrap table { min-width:540px; } }
 @media print {
   @page { size:182mm 257mm; margin:16mm 16mm 17mm; }
-  html { font-size:11pt; } body { font-family:"Bookk Gothic","부크크 고딕",Pretendard,sans-serif; font-size:11pt; line-height:1.65; }
+  html { font-size:11pt; } body { font-family:var(--font); font-size:11pt; line-height:1.65; }
   .layout { display:block!important; padding:0!important; max-width:none!important; } main { padding:0!important; max-width:none!important; }
   .topbar,.sidenav,.pagetoc,.pager,.preview-note,.site-foot,.skip { display:none!important; }
   h1 { break-after:avoid; margin:0 0 12pt; } h1 .h-num { font-size:11pt; margin-bottom:5pt; } h1 .h-title { font-size:19pt; line-height:1.3; }
@@ -49,7 +49,7 @@ article .table-wrap table :is(th,td):first-child, article .table-wrap table[data
 article .prompt-box { background:#f4f5f7; border:0; border-radius:0; padding:0.75rem 0.9rem; margin:0.85rem 0; color:#000; }
 article .prompt-label { font-family:Pretendard,sans-serif; font-weight:700; font-size:0.85rem; line-height:1.3; color:#000; margin:0 0 0.4rem; break-after:avoid; }
 article .prompt-box pre, article .prompt-box pre code { color:#000; padding:0; margin:0; border:0; background:transparent; white-space:pre-wrap; overflow-wrap:anywhere; word-break:normal; line-height:1.5; font-size:0.9rem; }
-article .prompt-input, article .prompt-input code { font-family:"NanumGothicCoding","D2Coding",Consolas,"Pretendard",monospace; }
+article .prompt-input, article .prompt-input code { font-family:var(--font); font-variant-numeric:tabular-nums; }
 article .prompt-output, article .prompt-output code { font-family:Pretendard,sans-serif; }
 article .prompt-data, article .prompt-data code { font-family:Pretendard,sans-serif; }
 article .prompt-output-box { background:#fff; border:1px solid #d6dce0; }
