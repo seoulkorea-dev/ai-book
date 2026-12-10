@@ -1,13 +1,13 @@
-"""Display-only transformation for the reviewed 119 source pre blocks."""
+"""Display-only transformation for the reviewed 112 source pre blocks."""
 import re
 import hashlib
 import warnings
 from html import unescape
 
-COUNTS = {'ch01':0,'ch02':7,'ch03':23,'ch04':6,'ch05':11,'ch06':9,'ch07':11,'ch08':11,'ch09':6,'ch10':0,'ch11':0,'ch12':2,'prompts':33}
+COUNTS = {'ch01':0,'ch02':0,'ch03':23,'ch04':6,'ch05':11,'ch06':9,'ch07':11,'ch08':11,'ch09':6,'ch10':0,'ch11':0,'ch12':2,'prompts':33}
 DIGESTS = {
 'ch01':'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
-'ch02':'528329612f35d7f39642906e054245f5af2f268cc38f878f0e44298b6f9c1de1',
+'ch02':'e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855',
 'ch03':'fa2233ffdd040f427fc185633e1ece23de5ef0b2f20455bc9615305775629e6d',
 'ch04':'6c3caf8e44b6ccde1ba5d5417b1092c1ff52b88b24f7caefff954c7455dd6b27',
 'ch05':'fb946ca58c4ac71a1a8bb00ee9dd8375c4b8ed144213e9e0e0de71f7a9a28bc6',
@@ -48,7 +48,7 @@ def display_examples(body, key):
         if key=='ch12' and i==2:
             a,b=v.removeprefix('[프롬프트 A]\n').split('\n\n[프롬프트 B]\n',1)
             return box('프롬프트 A',a,'input')+'\n'+box('프롬프트 B',b,'input')
-        if (key=='ch02' and i<=5) or (key=='ch05' and 5<=i<=10):
+        if key=='ch05' and 5<=i<=10:
             markers=list(MIXED.finditer(v)); parts=[]
             if not markers: raise ValueError(f'{key}/{i}: missing reviewed markers')
             if markers[0].start(): parts.append(box('입력 자료',v[:markers[0].start()].rstrip('\n'),'data'))
