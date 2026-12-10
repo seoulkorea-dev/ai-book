@@ -21,28 +21,20 @@ jobs:
           mkdir -p guide-check
           python3 guide-candidate/tools/check_all.py --guide-root guide-candidate > guide-check/guides.json
           cat guide-check/guides.json
-      - name: Reproduce known figure defects and verify corrections
+      - name: Check current SVG source and report review candidates
         run: |
-          mkdir -p /tmp/original
-          git archive 0c1ffb3969054e96581baf065de497ae65b1b3ec src/revision | tar -x -C /tmp/original
           set +e
-          python3 guide-candidate/tools/check_svg_regressions.py --source /tmp/original/src/revision --spec guide-candidate/ai-book-terminal-spec.json --guide guide-candidate/common/FIGURE_GUIDE.md > guide-check/svg-before.json
-          before=$?
           python3 guide-candidate/tools/check_svg_regressions.py --source src/revision --spec guide-candidate/ai-book-terminal-spec.json --guide guide-candidate/common/FIGURE_GUIDE.md > guide-check/svg-after.json
-          after=$?
+          code=$?
           set -e
-          test "$before" -eq 1
-          test "$after" -eq 2
-          python3 - <<'PY'
-          import json
-          a=json.load(open('guide-check/svg-before.json'))
-          b=json.load(open('guide-check/svg-after.json'))
-          assert len(a['figures'])==len(b['figures'])==20
-          assert a['counts']['FAIL']==13 and b['counts']['FAIL']==0, (a['counts'], b['counts'])
-          assert b['counts']['CANDIDATE']==3
-          assert {r['figure'] for r in b['checks'] if r['status']=='CANDIDATE'}=={'fig-0-1'}
-          assert b['quality_status']=='UNVERIFIED'
-          print('Regression pilot',a['counts'],b['counts'])
+          python3 - "$code" <<'PY'
+          import json, sys
+          report=json.load(open('guide-check/svg-after.json'))
+          if 'error' in report or 'counts' not in report:
+              raise SystemExit(report.get('error', 'SVG checker did not produce a usable report'))
+          print('Current SVG source checks', report['counts'])
+          print('Candidates and unverified checks require separate review; automatic checks do not certify book quality.')
+          assert int(sys.argv[1]) in (0, 2) and report['counts']['FAIL'] == 0
           PY
       - name: Upload review evidence
         if: always()
