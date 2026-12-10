@@ -29,3 +29,18 @@
 - 공통 Guide 132개 규칙의 독립 의미 교차 검수 및 최종 종료 조건 충족.
 
 현재 판정: UNVERIFIED. 자동 검사나 작업 진행 상태를 최종 품질 승인으로 확대하지 않는다.
+
+
+## 실행 결과 및 승인 전 미해결 항목 (후속 확인)
+
+검증 대상 원고·도구: 3733bc06c4d48c6d73b546da05738266de9a85f5. 아래 기록 추가는 원고 변경이 아니다.
+
+- [공통 Guide 검증 Actions 48499123527](https://github.com/seoulkorea-dev/ai-book/actions/runs/48499123527): success. 단위시험 70개 OK; 복리, 정제(충돌 포함), 가중치, 원고 CSV 매출 계산 확인 성공. Guide 규칙 132개와 그림 게이트 36개 정의·참조 검사 성공. SVG 검사 512 PASS, 0 FAIL, 3 CANDIDATE, 13 UNVERIFIED(검사 항목 수이며 전체 그림 품질 판정이 아님).
+- [웹·B5 시험 출력 Actions 48499123384](https://github.com/seoulkorea-dev/ai-book/actions/runs/48499123384): success. 12장 시험 출력 합계 201쪽, 본문 표 86개, 웹 레이아웃 경고 0건. B5 규격 자동 검사 성공. 출판용 부크크 고딕 미포함으로 대체 글꼴 시험 출력이며 기존 242쪽 합본과 별개다. Pages 공개 배포는 SKIPPED.
+- [시험 출력 및 검수 근거](https://github.com/seoulkorea-dev/ai-book/actions/runs/48499123384/artifacts/16380625917).
+- 그림 0-1: shape-12/13/14의 연결 간격 32px, 마커 보수적 점유폭 17.5px, 유효 직선 14.5px로 F-013 기준 22px 미달 후보. 승인된 원본 유지. 예외 승인 또는 수정 후 재검증 필요. BOOK_SPEC에 신규 예외를 승인한 것으로 기록하지 않는다.
+- 인용: 본문에서 72개 고유 키 확인. 빌드 기준 CITATIONS 및 appendix/references.html로 누락 검사 성공. 별도 research/bibliography.json의 66개 기록은 현행 빌드의 출처 목록과 동일하지 않으므로 해당 파일만으로 누락 판정하지 않는다. 실제 원문 적합성 및 인용 권리 전수 검증은 미완료.
+- 2장 기술 사실 일부 대조: GPT-4 기술보고서 https://arxiv.org/html/2303.08774, Constitutional AI https://arxiv.org/abs/2212.08073, nucleus sampling https://arxiv.org/abs/1904.09751, Lost in the Middle https://arxiv.org/abs/2307.03172 및 토큰화 언어별 차이 연구 확인. Anthropic 2026-10-21 API 이전 문서와 thinking 문서의 샘플링 파라미터 제한 대조. 실제 API 호출 시험 및 전체 출처·세부 주장 확인은 미완료.
+- 6개 Guide의 규칙 소유·개수 확인: P16/S27/W24/F25/Q17/O23. 모든 규칙 의미 충돌 및 중복의 독립 전수 검수 완료를 뜻하지 않는다. BOOK_SPEC 도서 명세 버전 0.2와 후보 양식 1.7은 구분하며 승인된 기존 기준을 변경하지 않았다.
+
+최종 상태: 저자 승인 준비 미완료(UNVERIFIED). 전 문장·표·예제의 의미 판정, 20개 그림의 규칙 25개 및 게이트 36개 적용·예외 근거, 전체 기술 주장과 인용 권리, 출판용 글꼴 적용 합본 출력의 육안 검수 및 Guide 의미 교차 검수가 남아 있다. main 병합, Book-kit 이관, Harness-book 변경, 공개 배포 및 저자 최종 승인은 수행하지 않았다.
