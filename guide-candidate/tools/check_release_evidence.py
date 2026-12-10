@@ -57,7 +57,7 @@ class Figures(HTMLParser):
                 raise ValueError(f'figure without graphic or table: {key}')
 
 
-def inventory(root, guide_root, source, outputs, spec, revision):
+def inventory(root, guide_root, source, outputs, spec, revision, versions=None):
     root = Path(root).resolve()
     guide_files = [f'{guide_root}/{name}_GUIDE.md' for name in GUIDES.values()]
     source_files = files(root, source)
@@ -97,11 +97,16 @@ def inventory(root, guide_root, source, outputs, spec, revision):
         output_groups.setdefault(medium, set()).update(values)
     if not output_groups:
         raise ValueError('missing requested output media')
-    return {'revision': revision, 'guide_files': files(root, guide_files),
+    result = {'revision': revision, 'guide_files': files(root, guide_files),
             'spec_files': files(root, [spec]), 'source_files': source_files,
             'output_media': {k: sorted(v) for k, v in output_groups.items()},
             'gates': sorted(GUIDES.values()), 'figure_gates': sorted(GATES),
             'figures': fig}
+    if versions is not None:
+        if not isinstance(versions, dict) or not versions or not all(nonblank(k) and nonblank(v) for k, v in versions.items()):
+            raise ValueError('invalid optional artifact versions')
+        result['versions'] = versions
+    return result
 
 
 def check(expected, report):
@@ -144,10 +149,19 @@ def main():
     p.add_argument('--output', action='append', required=True)
     p.add_argument('--spec', required=True)
     p.add_argument('--revision', required=True)
+    p.add_argument('--version', action='append', metavar='ARTIFACT=VERSION', help='optional version for a separately versioned artifact')
     p.add_argument('--review')
     a = p.parse_args()
     try:
-        expected = inventory(a.root, a.guide_root, a.source, a.output, a.spec, a.revision)
+        versions = None
+        if a.version:
+            versions = {}
+            for value in a.version:
+                key, sep, version = value.partition('=')
+                if not sep or not nonblank(key) or not nonblank(version) or key in versions:
+                    raise ValueError('invalid or duplicate --version ARTIFACT=VERSION')
+                versions[key] = version
+        expected = inventory(a.root, a.guide_root, a.source, a.output, a.spec, a.revision, versions)
         if not a.review:
             print(json.dumps(expected, ensure_ascii=False, indent=2))
             return 0

@@ -140,6 +140,23 @@ class ReleaseEvidence(unittest.TestCase):
         self.row['outputs'] = {'web': {'url': url, 'location': '#fig-1', 'comparison_status': 'PASS'}}
         self.assertEqual(check(inv, self.rep), [])
 
+    def test_optional_artifact_versions(self):
+        inv = inventory(self.root, 'common', ['src'], ['pdf=book.pdf'], 'BOOK_SPEC.md', 'rev-1',
+                        {'guide': '1.9', 'output': 'proof-2'})
+        self.rep['versions'] = {'guide': '1.9', 'output': 'proof-2'}
+        self.assertEqual(check(inv, self.rep), [])
+        self.rep['versions']['output'] = 'proof-1'
+        self.assertIn('versions', str(check(inv, self.rep)))
+
+    def test_cli_optional_version(self):
+        args = ['check_release_evidence.py', '--root', str(self.root), '--guide-root', 'common',
+                '--source', 'src', '--output', 'pdf=book.pdf', '--spec', 'BOOK_SPEC.md', '--revision', 'rev-1',
+                '--version', 'guide=1.9']
+        self.rep['versions'] = {'guide': '1.9'}
+        self.put('review.json', json.dumps(self.rep))
+        with patch.object(sys, 'argv', args + ['--review', str(self.root / 'review.json')]), contextlib.redirect_stdout(io.StringIO()):
+            self.assertEqual(main(), 0)
+
     def test_cli_no_registry(self):
         args = ['check_release_evidence.py', '--root', str(self.root), '--guide-root', 'common',
                 '--source', 'src', '--output', 'pdf=book.pdf', '--spec', 'BOOK_SPEC.md', '--revision', 'rev-1']

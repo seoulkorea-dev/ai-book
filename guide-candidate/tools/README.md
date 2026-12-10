@@ -2,7 +2,7 @@
 
 2026-12-10 저자의 수정 지시에 따른 실행 규격 확정안. 개별 Guide의 버전 및 승인 상태는 원문 관리 표가 기준이다. 도구의 검사 결과, 원고 품질 판정, 출판 승인은 별개다. Python 3.10 이상 표준 라이브러리를 사용한다.
 
-## 정적 검사 (확정안)
+## 정적 검사 (확정)
 
     python guide-candidate/tools/check_all.py --guide-root guide-candidate
     python guide-candidate/tools/check_all.py --html-dir /path/to/html --svg-dir /path/to/svg
@@ -18,7 +18,7 @@
 
 가이드 정보는 details.guides.metadata에 파일별 version, status로 출력한다. 번호 범위는 기본 페이지 단위이며 도서가 단일 번호 체계이면 --number-scope book을 지정한다. 자동 검사 범위를 넘어서는 문맥과 렌더 품질은 별도 확인한다.
 
-## 그림 기록 검사 (확정안)
+## 그림 기록 검사 (확정)
 
     python guide-candidate/tools/check_figure_evidence.py --root . --inventory figure-inventory.json --review figure-review.json
 
@@ -50,7 +50,7 @@
 
 PASS의 상세 근거는 별도 반복 기록하지 않는다. FAIL은 failures 배열에 rule, reason 및 필요 시 gate를 남긴다. N/A는 {"status":"N/A","reason":"승인된 예외 사유"}로 기록한다. UNVERIFIED는 필수 검수 미확인 상태이며 최종 합격이 아니다. 요청 매체는 로컬 path 또는 HTTP(S) url과 location을 사용한다. 로컬 파일의 존재와 목록 일치만 검사하며 원격 URL의 접근 및 시각 반영은 검수자가 확인한다. 그림이 없는 원고는 빈 목록이 가능하다.
 
-## 최종 합격 기록 검사 (확정안)
+## 최종 합격 기록 검사 (확정)
 
     python guide-candidate/tools/check_release_evidence.py --root . --guide-root guide-candidate/common --source src/revision --output pdf=proof/interior.pdf --spec docs/BOOK_SPEC.md --revision <source-commit>
     python guide-candidate/tools/check_release_evidence.py --root . --guide-root guide-candidate/common --source src/revision --output pdf=proof/interior.pdf --spec docs/BOOK_SPEC.md --revision <source-commit> --review release-review.json
@@ -75,7 +75,7 @@ PASS의 상세 근거는 별도 반복 기록하지 않는다. FAIL은 failures 
 }
 ~~~
 
-6개 Guide의 요약은 적용 필수 기준 전체를 실제로 검수한 결과를 나타낸다. 그림별 기록은 Gate A~D로 요약한다. 개별 규칙을 검수하지 않아도 된다는 뜻이 아니다. 필수 판정의 미확인, 미해결 FAIL, 누락, 잘못된 매체 위치는 오류로 기록한다. 다른 출력 버전이 있는 경우 검수 기록에 versions를 별도로 관리하며, 해당 검사 입력에 같은 versions를 제공할 수 있다. 버전 문자열의 진실성, Git Commit의 실체, URL 접근, 렌더 및 의미 품질은 자동 확인하지 않는다. 변경 원고나 기준의 영향 범위는 REVIEW_GUIDE Q-014에 따라 재검수한다.
+6개 Guide의 요약은 적용 필수 기준 전체를 실제로 검수한 결과를 나타낸다. 그림별 기록은 Gate A~D로 요약한다. 개별 규칙을 검수하지 않아도 된다는 뜻이 아니다. 필수 판정의 미확인, 미해결 FAIL, 누락, 잘못된 매체 위치는 오류로 기록한다. 다른 출력 버전이 있는 경우 선택적 --version output=proof-2 등을 추가하고 검수 기록의 versions에 동일한 값을 기록한다. 단독 그림 검사에서는 목록과 검수 기록에 같은 versions를 제공할 수 있다. 버전 문자열의 진실성, Git Commit의 실체, URL 접근, 렌더 및 의미 품질은 자동 확인하지 않는다. 변경 원고나 기준의 영향 범위는 REVIEW_GUIDE Q-014에 따라 재검수한다.
 
 ## SVG 및 참고 사례
 
