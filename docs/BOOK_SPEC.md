@@ -6,7 +6,7 @@
 | 도서 명세 버전 | 0.1 |
 | 승인 상태 | 기존 승인값 계승, 신규 세부 명세 검토 후보 |
 | 승인 근거 | docs/book-plan.md, 기존 개정 기획안, 최신 개정 원고 및 2026-12-09 재작성 지시 |
-| 적용 가이드 | [공통 가이드 6종](https://github.com/seoulkorea-dev/harness-book/tree/772e82962a18e8b3e33493fa8d40d5007e9bbf57/standards) 및 BOOK_SPEC 양식 |
+| 적용 가이드 | [공통 가이드 6종](https://github.com/seoulkorea-dev/harness-book/tree/e04b13b731d98db5e28850942943d99dfb5997d6/standards) 및 BOOK_SPEC 양식 |
 | 기준 원고 | b7502526297fe336a9f2af8a8b2e6a2225e029b2 |
 
 ## 1. 도서 기본 정보
