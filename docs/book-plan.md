@@ -1,6 +1,6 @@
 # 도서별 기획 — 묻고 확인하여 활용하는 생성형 AI
 
-현재 재작성 명세: [BOOK_SPEC.md](BOOK_SPEC.md) v0.1 (기존 승인값 계승, 세부 명세 검토 후보). 적용 공통 가이드: [확정 기준](https://github.com/seoulkorea-dev/harness-book/tree/e04b13b731d98db5e28850942943d99dfb5997d6/standards).
+현재 재작성 명세: [BOOK_SPEC.md](BOOK_SPEC.md) v0.2 (기존 승인값 계승, 신규 상세 명세 저자 검토 후보). 개별 설명 수단은 [BOOK_SPEC_ASSETS.md](BOOK_SPEC_ASSETS.md), 기획 검수는 [BOOK_SPEC_REVIEW_20261210.md](BOOK_SPEC_REVIEW_20261210.md)를 참조한다. 적용 공통 가이드: [확정 기준](https://github.com/seoulkorea-dev/harness-book/tree/e04b13b731d98db5e28850942943d99dfb5997d6/standards).
 
 아래 기획은 기존 승인 요구와 변경 이력을 보존한 문서이며, 신규 명세와 상충하는 후보값은 확정하지 않습니다. 이전 공통 가이드: [이력](https://github.com/seoulkorea-dev/harness-book/tree/b0bce13143ab526d96f22c7b5bef1096d3808d14/standards).
 
