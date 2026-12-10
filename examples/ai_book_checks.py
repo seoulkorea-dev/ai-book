@@ -74,7 +74,54 @@ def weighted():
         assert scores==list(map(D,expected))
         print("weighted",*scores)
 
+
+def sales():
+    """Compare actual Chapter 7 CSV and Table 7-5 expectations."""
+    import re
+    from html import unescape
+    from pathlib import Path
+    chapter = Path(__file__).resolve().parents[1] / "src/revision/chapters/ch07.html"
+    blocks = re.findall(r"<pre><code>([\s\S]*?)</code></pre>", chapter.read_text(encoding="utf-8"))
+    matches = [unescape(b) for b in blocks if b.startswith("월,채널,카테고리,")]
+    assert len(matches) == 1, "Missing or duplicate Chapter 7 sales input"
+    rows = list(csv.reader(StringIO(matches[0])))[1:]
+    assert len(rows) == 10
+    monthly, channels, categories, previous = {}, {}, {}, {}
+    mismatches, flagged, affected = [], [], []
+    for month, channel, category, amount, reported_mom, customers, reported_unit, note in rows:
+        m, revenue, n = int(month.rstrip("월")), int(amount), int(customers)
+        key = (m, channel, category)
+        assert key not in previous
+        monthly[m] = monthly.get(m, 0) + revenue
+        channels[channel] = channels.get(channel, 0) + revenue
+        categories[category] = categories.get(category, 0) + revenue
+        unit = round1(D(revenue)*100/n)
+        if unit != D(reported_unit):
+            mismatches.append((key, "unit", unit))
+        prior = previous.get((m-1, channel, category))
+        if reported_mom:
+            assert prior is not None
+            mom = round1((D(revenue)/prior[0]-1)*100)
+            if mom != D(reported_mom.rstrip("%")):
+                mismatches.append((key, "mom", mom))
+            if prior[1]:
+                affected.append(key)
+        quality = any(x in note for x in ("테스트 데이터", "누락 의심", "임시 집계"))
+        if quality:
+            flagged.append(key)
+        previous[key] = (revenue, quality)
+    assert monthly == {1:1200, 2:1080, 3:1350, 4:1320}
+    assert channels == {"자사몰":3430, "오픈마켓":1520}
+    assert categories == {"패션잡화":4600, "디지털가전":350}
+    assert sum(monthly.values()) == sum(channels.values()) == sum(categories.values()) == 4950
+    assert [round1((D(monthly[m])/monthly[m-1]-1)*100) for m in (2,3,4)] == list(map(D,("-10.0","25.0","-2.2")))
+    assert mismatches == [((2,"자사몰","패션잡화"),"unit",D("6.0")), ((2,"자사몰","패션잡화"),"mom",D("-18.7"))]
+    assert flagged == [(3,"자사몰","디지털가전"), (3,"오픈마켓","패션잡화"), (4,"오픈마켓","패션잡화")]
+    assert affected == [(4,"자사몰","디지털가전"), (4,"오픈마켓","패션잡화")]
+    print("sales", monthly, channels, categories, "mismatches", len(mismatches), "flagged", len(flagged), "affected", len(affected))
+
 if __name__ == "__main__":
     compound()
     clean()
     weighted()
+    sales()
