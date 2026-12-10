@@ -44,3 +44,23 @@ article .table-wrap table :is(th,td):first-child, article .table-wrap table[data
   .book-divider { width:150mm; max-width:100%; height:218mm; aspect-ratio:auto; margin:0; padding:1.72%; break-inside:avoid; break-after:page; page-break-after:always; print-color-adjust:exact; }
   .book-divider-panel { print-color-adjust:exact; }
 }
+
+/* Prompt presentation: black labels, neutral panels, no decorative left bars. */
+article .prompt-box { background:#f4f5f7; border:0; border-radius:0; padding:0.75rem 0.9rem; margin:0.85rem 0; color:#000; }
+article .prompt-label { font-family:Pretendard,sans-serif; font-weight:700; font-size:0.85rem; line-height:1.3; color:#000; margin:0 0 0.4rem; break-after:avoid; }
+article .prompt-box pre, article .prompt-box pre code { color:#000; padding:0; margin:0; border:0; background:transparent; white-space:pre-wrap; overflow-wrap:anywhere; word-break:normal; line-height:1.5; font-size:0.9rem; }
+article .prompt-input, article .prompt-input code { font-family:"NanumGothicCoding","D2Coding",Consolas,"Pretendard",monospace; }
+article .prompt-output, article .prompt-output code { font-family:Pretendard,sans-serif; }
+article .prompt-data, article .prompt-data code { font-family:Pretendard,sans-serif; }
+article .prompt-output-box { background:#fff; border:1px solid #d6dce0; }
+@media print {
+  @page {size:182mm 257mm; margin:16mm 16mm 17mm;}
+  html,body {font-size:11pt!important;}
+  body {line-height:1.65!important;}
+  article .prompt-box {padding:10pt 12pt; margin:12pt 0; break-inside:avoid; print-color-adjust:exact;}
+  article .prompt-label {font-size:8.5pt; margin-bottom:6pt;}
+  article .prompt-box pre, article .prompt-box pre code {font-size:9pt; line-height:1.5;}
+  article .prompt-box pre.prompt-output, article .prompt-box pre.prompt-output code {font-size:9pt;}
+  article #fig-1-1 .svg-wrap {width:92%!important; margin-inline:auto!important;}
+  article .figure-intro-keep {break-inside:avoid; break-after:avoid;}
+}
