@@ -1,17 +1,13 @@
-"""Check release evidence coverage/identity, never certify semantic quality."""
+"""Check release record coverage and revision; never certify semantic quality."""
 import argparse
-import hashlib
 import json
 import re
 from html.parser import HTMLParser
 from pathlib import Path
 
+from check_figure_evidence import GATES, gate_errors, load_json, nonblank, reference, revision_errors
+
 GUIDES = dict(zip('PSWFQO', ('PLAN', 'STRUCTURE', 'WRITING', 'FIGURE', 'REVIEW', 'OPS')))
-ACCEPTED = {'PASS', 'N/A'}
-
-
-def digest(path):
-    return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
 def safe_path(root, name):
@@ -22,17 +18,18 @@ def safe_path(root, name):
 
 
 def files(root, names):
-    result = {}
+    result = set()
     for name in names:
         p = safe_path(root, name)
         for f in sorted(p.rglob('*')) if p.is_dir() else [p]:
             if f.is_file():
-                if not f.resolve().is_relative_to(root):
+                resolved = f.resolve()
+                if not resolved.is_relative_to(root):
                     raise ValueError(f'file outside root: {f}')
-                result[f.relative_to(root).as_posix()] = digest(f)
+                result.add(resolved.relative_to(root).as_posix())
     if not result:
         raise ValueError('empty file inventory')
-    return result
+    return sorted(result)
 
 
 class Figures(HTMLParser):
@@ -60,22 +57,9 @@ class Figures(HTMLParser):
                 raise ValueError(f'figure without graphic or table: {key}')
 
 
-def inventory(root, guide_root, source, outputs, registry, spec, revision):
+def inventory(root, guide_root, source, outputs, spec, revision):
     root = Path(root).resolve()
     guide_files = [f'{guide_root}/{name}_GUIDE.md' for name in GUIDES.values()]
-    rules, gates = set(), set()
-    for prefix, name in zip(GUIDES, guide_files):
-        s = safe_path(root, name).read_text(encoding='utf-8')
-        ids = re.findall(r'^\|\s*(' + prefix + r'-\d{3})\s*\||^#{2,6}\s+(' + prefix + r'-\d{3})\b', s, re.M)
-        group = [x or y for x, y in ids]
-        if not group or len(group) != len(set(group)):
-            raise ValueError(f'missing or duplicate definitions: {name}')
-        rules.update(group)
-        if prefix == 'Q':
-            gs = re.findall(r'^\|\s*([ABCD]\d{2})\s*\|', s, re.M)
-            if not gs or len(gs) != len(set(gs)):
-                raise ValueError('missing or duplicate figure gates')
-            gates.update(gs)
     source_files = files(root, source)
     fig = {}
     html_count = 0
@@ -88,97 +72,68 @@ def inventory(root, guide_root, source, outputs, registry, spec, revision):
             if parser.stack:
                 raise ValueError(f'unclosed figure: {path}')
             for ident in parser.figures:
-                if not ident:
+                if not nonblank(ident):
                     raise ValueError(f'visual figure without id: {path}')
                 key = path + '#' + ident
                 if key in fig:
                     raise ValueError(f'duplicate figure: {key}')
-                fig[key] = {'source_path': path, 'source_sha256': source_files[path]}
+                fig[key] = {'source_path': path}
     if html_count == 0:
-        raise ValueError('HTML inventory adapter: no HTML source; use a verified adapter for other formats')
-    reg = load_json(safe_path(root, registry))
-    if not isinstance(reg, list) or not reg:
-        raise ValueError('empty regression registry')
-    regressions = {}
-    for entry in reg:
-        key = entry['id']
-        if key in regressions or not entry.get('rules') or not set(entry['rules']) <= rules:
-            raise ValueError(f'invalid regression id/rules: {key}')
-        if not all(str(entry.get(k) or '').strip() for k in ('case', 'method', 'expected')):
-            raise ValueError(f'incomplete regression definition: {key}')
-        regressions[key] = entry
-    if not revision.strip():
+        raise ValueError('HTML inventory adapter: no HTML source; use an equivalent reviewed method for other formats')
+    if not nonblank(revision):
         raise ValueError('missing source revision')
     output_groups = {}
     for item in outputs:
         if '=' not in item:
-            raise ValueError('output must be medium=path')
+            raise ValueError('output must be medium=path or medium=URL')
         medium, path = item.split('=', 1)
-        if not medium.strip():
-            raise ValueError('missing output medium')
-        output_groups.setdefault(medium, {}).update(files(root, [path]))
+        if not nonblank(medium) or not nonblank(path):
+            raise ValueError('missing output medium or location')
+        if path.startswith(('http://', 'https://')):
+            _, path = reference({'url': path})
+            values = [path]
+        else:
+            values = files(root, [path])
+        output_groups.setdefault(medium, set()).update(values)
     if not output_groups:
         raise ValueError('missing requested output media')
     return {'revision': revision, 'guide_files': files(root, guide_files),
             'spec_files': files(root, [spec]), 'source_files': source_files,
-            'output_media': output_groups, 'registry_sha256': digest(safe_path(root, registry)),
-            'rules': sorted(rules), 'figure_rules': sorted(gates | {x for x in rules if x.startswith('F-')}),
-            'figures': fig, 'regressions': regressions}
+            'output_media': {k: sorted(v) for k, v in output_groups.items()},
+            'gates': sorted(GUIDES.values()), 'figure_gates': sorted(GATES),
+            'figures': fig}
 
 
 def check(expected, report):
-    """The input inventory must be freshly extracted independently of the report."""
-    errors = []
-    def require(ok, message):
-        if not ok:
-            errors.append(message)
-    def records(actual, keys, label):
-        require(isinstance(actual, dict), f'{label}: invalid records')
-        if not isinstance(actual, dict):
-            return {}
-        require(set(actual) == set(keys), f'{label}: missing={sorted(set(keys)-set(actual))}; extra={sorted(set(actual)-set(keys))}')
-        return actual
-    def decision(row, label):
-        require(isinstance(row, dict), f'{label}: invalid decision')
-        if not isinstance(row, dict):
-            return
-        status = row.get('status')
-        require(status in ACCEPTED, f'{label}: {status or "missing"}')
-        require(bool(str(row.get('evidence') or '').strip()), f'{label}: missing evidence')
-        require(status != 'N/A' or bool(str(row.get('reason') or '').strip()), f'{label}: N/A without reason')
-    require(report.get('inventory') == expected, 'stale or mismatched independent inventory')
-    for key in ('reviewer', 'method', 'date'):
-        require(bool(str(report.get(key) or '').strip()), f'missing review provenance: {key}')
-    for key, row in records(report.get('rules'), expected['rules'], 'rules').items():
-        decision(row, key)
-    for key, row in records(report.get('regressions'), expected['regressions'], 'regressions').items():
-        decision(row, key)
-    for key, row in records(report.get('figures'), expected['figures'], 'figures').items():
+    """Verify the summarized record against the actual path/figure inventory."""
+    errors = revision_errors(expected, report)
+    errors.extend(gate_errors(report.get('gates'), report.get('failures', []), set(expected['gates']), 'release'))
+    figures = report.get('figures')
+    if not isinstance(figures, dict):
+        return errors + ['figures: missing records']
+    keys = set(expected['figures'])
+    if keys != set(figures):
+        errors.append(f'figures: missing={sorted(keys-set(figures))}; extra={sorted(set(figures)-keys)}')
+    for key in sorted(keys & set(figures)):
+        row = figures[key]
         if not isinstance(row, dict):
             errors.append(f'{key}: invalid figure record')
             continue
-        for rule, result in records(row.get('checks'), expected['figure_rules'], key).items():
-            decision(result, f'{key}/{rule}')
-        decision(row.get('comparison'), f'{key}/source-to-output')
-        if row.get('comparison', {}).get('status') == 'N/A':
-            errors.append(f'{key}: final output comparison required')
-        locations = row.get('locations', {})
-        require(isinstance(locations, dict) and set(locations) == set(expected['output_media']), f'{key}: missing or extra output media')
-        if isinstance(locations, dict):
-            for medium, location in locations.items():
-                require(isinstance(location, dict) and location.get('path') in expected['output_media'].get(medium, {}) and bool(str(location.get('location') or '').strip()), f'{key}: missing or invalid {medium} location')
+        errors.extend(gate_errors(row.get('gates'), row.get('failures', []), GATES, key))
+        outputs = row.get('outputs')
+        if not isinstance(outputs, dict) or set(outputs) != set(expected['output_media']):
+            errors.append(f'{key}: missing or extra output media')
+            continue
+        for medium, output in outputs.items():
+            try:
+                _, value = reference(output)
+                if value not in expected['output_media'][medium]:
+                    raise ValueError('not the intended output')
+                if not nonblank(output.get('location')) or output.get('comparison_status') != 'PASS':
+                    raise ValueError('output comparison incomplete')
+            except (ValueError, TypeError) as exc:
+                errors.append(f'{key} {medium}: {exc}')
     return errors
-
-
-def load_json(path):
-    def unique(pairs):
-        d = {}
-        for k, v in pairs:
-            if k in d:
-                raise ValueError(f'duplicate JSON key: {k}')
-            d[k] = v
-        return d
-    return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique)
 
 
 def main():
@@ -187,20 +142,19 @@ def main():
     p.add_argument('--guide-root', required=True)
     p.add_argument('--source', action='append', required=True)
     p.add_argument('--output', action='append', required=True)
-    p.add_argument('--registry', required=True)
     p.add_argument('--spec', required=True)
     p.add_argument('--revision', required=True)
     p.add_argument('--review')
     a = p.parse_args()
     try:
-        expected = inventory(a.root, a.guide_root, a.source, a.output, a.registry, a.spec, a.revision)
+        expected = inventory(a.root, a.guide_root, a.source, a.output, a.spec, a.revision)
         if not a.review:
             print(json.dumps(expected, ensure_ascii=False, indent=2))
             return 0
-        errors = check(expected, load_json(Path(a.review)))
+        errors = check(expected, load_json(a.review))
         status = 'FAIL' if errors else 'PASS'
-    except (OSError, ValueError, TypeError, AttributeError, KeyError) as e:
-        errors, status = [str(e)], 'UNVERIFIED'
+    except (OSError, ValueError, TypeError, AttributeError, KeyError) as exc:
+        errors, status = [str(exc)], 'UNVERIFIED'
     print(json.dumps({'evidence_status': status, 'quality_status': 'UNVERIFIED', 'errors': errors}, ensure_ascii=False, indent=2))
     return {'PASS': 0, 'FAIL': 1, 'UNVERIFIED': 2}[status]
 

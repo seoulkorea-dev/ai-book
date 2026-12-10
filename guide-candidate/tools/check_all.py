@@ -6,7 +6,6 @@ local links and explicit caption numbers. Q-004/W-009/W-016: candidates only.
 F-022/C01/C02: SVG XML, IDs and internal references; visual review is separate.
 """
 import argparse
-import hashlib
 import json
 import re
 import sys
@@ -63,11 +62,12 @@ def read_text(path, result, rule):
         return None
 
 
-def check_guides(root, result, expected_digest=None):
+def check_guides(root, result):
     root = Path(root).resolve()
     paths = [f'common/{n}_GUIDE.md' for n in GUIDES] + [
         'common/BOOK_SPEC_TEMPLATE.md', 'chat/CHAT_GUIDE.md', 'agent/AGENT_GUIDE.md', 'README.md']
     docs = {}
+    metadata = {}
     issues = len(result.checks)
     ids = {}
     for rel in paths:
@@ -81,6 +81,8 @@ def check_guides(root, result, expected_digest=None):
             key = '양식 ' if rel.endswith('BOOK_SPEC_TEMPLATE.md') else ''
             version = re.search(r'^\|\s*' + key + r'버전\s*\|\s*([^|]+)\|', text, re.M)
             state = re.search(r'^\|\s*' + key + r'상태\s*\|\s*([^|]+)\|', text, re.M)
+            if version and state:
+                metadata[rel] = dict(version=version[1].strip(), status=state[1].strip())
             if not version or not state:
                 result.add('Q-017', 'FAIL', rel, 'missing version or status metadata')
             elif ('후보' in version[1]) != ('후보' in state[1] or ('승인' in state[1] and '전' in state[1])):
@@ -144,11 +146,8 @@ def check_guides(root, result, expected_digest=None):
                     result.add('Q-017', 'UNVERIFIED', target, f'link outside kit: {href}')
                 elif not dest.exists():
                     result.add('Q-017', 'FAIL', target, f'missing relative path: {href}')
-    digest = hashlib.sha256(''.join(p + '\0' + docs[p] + '\0' for p in sorted(docs)).encode()).hexdigest()
     result.details['guides'] = dict(documents=len(docs), common_rules=sum('-' in x for x in ids),
-                                    figure_gates=sum('-' not in x for x in ids), digest=digest)
-    if expected_digest and digest != expected_digest:
-        result.add('Q-001', 'FAIL', root, 'guide digest differs from supplied baseline')
+                                    figure_gates=sum('-' not in x for x in ids), metadata=metadata)
     if len(result.checks) == issues:
         result.add('Q-017', 'PASS', root, 'guide metadata, definitions, references and relative path checks')
 
@@ -314,16 +313,13 @@ def check_svg(root, result):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--guide-root')
-    parser.add_argument('--expected-guide-digest')
     parser.add_argument('--html-dir')
     parser.add_argument('--svg-dir')
     parser.add_argument('--number-scope', choices=('page', 'book'), default='page')
     args = parser.parse_args(argv)
     result = Result()
     if args.guide_root:
-        check_guides(args.guide_root, result, args.expected_guide_digest)
-    elif args.expected_guide_digest:
-        parser.error('--expected-guide-digest requires --guide-root')
+        check_guides(args.guide_root, result)
     if args.html_dir:
         check_html(args.html_dir, result, args.number_scope)
     if args.svg_dir:

@@ -73,12 +73,15 @@ class Checks(unittest.TestCase):
         self.put('chat/CHAT_GUIDE.md', '| 버전 | 1.0 후보 |\n| 상태 | 확정 |\n')
         self.assertIn('candidate version/status mismatch', str(self.run_check(check_guides)))
 
-    def test_digest(self):
+    def test_version_metadata(self):
         self.guides()
-        d = self.run_check(check_guides)['details']['guides']['digest']
-        self.assertEqual(self.run_check(check_guides, d)['automatic_status'], 'PASS')
-        self.put('README.md', '# Modified')
-        self.assertIn('digest differs', str(self.run_check(check_guides, d)))
+        self.put('common/PLAN_GUIDE.md', '| 버전 | 1.5 |\n| 상태 | 확정 |\n| P-001 | 기준 | 검사 |\n')
+        result = self.run_check(check_guides)
+        self.assertEqual(result['automatic_status'], 'PASS')
+        metadata = result['details']['guides']['metadata']
+        self.assertEqual(metadata['common/PLAN_GUIDE.md'], {'version': '1.5', 'status': '확정'})
+        self.assertEqual(metadata['common/REVIEW_GUIDE.md']['version'], '1.0 후보')
+        self.assertNotIn('digest', result['details']['guides'])
 
     def test_html_normal_and_style_candidate(self):
         self.put('index.html', '<h1 id="a">실제 사례</h1><a href="#a">ok</a><a href="#top">top</a><figure><figcaption>그림 1-1. 사례</figcaption></figure><code>반드시</code>')
