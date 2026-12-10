@@ -433,6 +433,8 @@ jobs:
                   part_ranges.append({"part":key,"start":start,"end":len(writer.pages),"pages":len(reader.pages)})
               # Use the same bundled Pretendard font for physical page numbers.
               # Keep parity blanks unnumbered; all other printed numbers match PDF page indexes.
+              empty_before_numbering = [i+1 for i,pg in enumerate(writer.pages) if not (pg.extract_text() or "").strip()]
+              assert empty_before_numbering == blank_pages, (empty_before_numbering, blank_pages)
               footer = browser.new_page()
               footer.goto(base + "/revision/index.html", wait_until="networkidle")
               footer.set_content("""<!doctype html><html><head><style>
@@ -459,12 +461,12 @@ jobs:
               merged = PdfReader(str(merged_path))
               merged_fonts = embedded_fonts(merged)
               assert set(merged_fonts) == {"Pretendard-Regular","Pretendard-SemiBold","Pretendard-Bold"}, merged_fonts
-              replacements = sum((p.extract_text() or "").count("\\ufffd") for p in merged.pages)
+              replacements = sum((p.extract_text() or "").count(chr(0xFFFD)) for p in merged.pages)
               assert replacements == 0, replacements
               controls = []
               for i, pg in enumerate(merged.pages,1):
                   extracted = pg.extract_text() or ""
-                  controls.extend((i,ord(c)) for c in extracted if ord(c)<32 and c not in "\\n\\r\\t")
+                  controls.extend((i,ord(c)) for c in extracted if ord(c)<32 and ord(c) not in (9,10,13))
                   if i not in blank_pages:
                       assert extracted.strip().endswith(str(i)), ("missing page number",i)
               assert not controls, controls
