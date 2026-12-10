@@ -89,73 +89,6 @@
 <p>도구 선택은 제품 유형 결정, 데이터 반출 가능 여부 판단, 후보 비교의 세 단계로 진행합니다. 첫 단계에서는 작업 목적에 따라 사용할 제품 유형을 정합니다.</p>
 <p>데이터 반출 가능 여부는 자료에 내부 정보, 개인정보, 고유식별정보 또는 영업 비밀이 포함되어 있는지와 조직의 이용 정책을 기준으로 판단합니다. 공개 자료도 계약이나 이용 조건에 따른 제한이 없는지 확인합니다.</p>
 <p>데이터를 외부로 보낼 수 없다면 오픈 가중치 모델의 직접 운영이나 내부 설치형 제품 등 데이터 반출을 통제할 수 있는 운영 환경을 검토합니다. 내부 환경에서도 외부 도구 호출, 로그, 백업 및 갱신 과정의 데이터 이동을 확인합니다. 데이터를 외부로 보낼 수 있는 경우에는 승인된 외부 서비스도 후보에 포함할 수 있습니다. 어느 경우든 표 10-1의 선택 기준과 추가 확인 항목을 바탕으로 요구를 충족하는 후보를 비교하며, 필수 조건을 충족하는 후보가 없으면 선택을 보류합니다.</p>
-<p>그림 10-1은 위에서 아래로 읽습니다.</p>
-<ul><li>1 영역에서는 작업 목적을 범용 대화형 제품과 특화 도구 유형으로 연결합니다. 이미지 생성과 영상 생성은 한 줄로 묶어 표시했습니다.</li><li>2 데이터 반출 가능 여부에서는 반출이 불가능하면 오른쪽에서 내부 운영 환경을 검토한 후 3 후보 비교로 이어지며, 가능하면 바로 3 후보 비교로 이어집니다.</li></ul>
-<figure class="fig diagram" id="fig-10-1"><div class="svg-wrap" role="img" aria-label="위의 1 영역에서 작업 목적 여섯 가지가 각각 제품 유형으로 이어진다. 글쓰기, 요약, 분석은 범용 대화형 제품, 최신 정보와 출처 확인은 검색 특화 도구, 회사 문서와 메일 작업은 업무 도구 내장 도구, 코드 작성과 수정은 코딩 도구, 이미지와 영상 제작은 이미지 생성, 영상 생성 도구, 자료 기반 질의와 인용 확인은 문서 기반 조사 도구이다. 아래의 2 데이터 반출 가능 여부에서 보낼 수 없으면 오른쪽의 내부 운영 환경 검토로 가고, 보낼 수 있으면 아래의 3 후보 비교로 가며 내부 운영 환경도 후보 비교로 이어진다 필수 조건을 충족하는 후보를 선택 대상으로 두며, 충족 후보가 없으면 선택을 보류합니다."><svg class="revision-diagram" viewBox="0 0 960 1120" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, sans-serif" role="img" aria-label="작업 목적에 맞는 제품 유형을 정하고 데이터 외부 전송 가능 여부를 확인한 뒤 후보를 비교합니다. 외부 전송이 불가하면 내부 운영 환경을 검토한 뒤 후보를 비교합니다. 필수 조건을 충족하는 후보를 선택 대상으로 두며, 충족 후보가 없으면 선택을 보류합니다.">
-<defs>
-<marker id="f101-arrow" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-<path id="ai-f10-1-shape-1" d="M0 0 L10 5 L0 10 z" fill="#0284c7"/>
-</marker>
-<marker id="f101-hold-marker" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path id="ai-f10-1-hold-marker-shape" d="M0 0 L10 5 L0 10 Z" fill="#738B96"/></marker></defs>
-<rect id="ai-f10-1-shape-2" x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
-<text x="40" y="52" font-size="26" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">작업 목적으로 유형을 정하고, 데이터 반출 여부와 선택 기준으로 좁힙니다</text>
-<text x="40" y="88" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">제품 유형 → 데이터 반출 가능 여부 → 후보 비교</text>
-<rect id="ai-f10-1-shape-3" x="20" y="136" width="920" height="466" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
-<path id="ai-f10-1-shape-4" d="M20 180 V148 A12 12 0 0 1 32 136 H928 A12 12 0 0 1 940 148 V180 Z" fill="#0284c7"/>
-<circle id="ai-f10-1-shape-5" cx="50" cy="158" r="14" fill="#FFFFFF"/>
-<text x="50" y="165" font-size="20" fill="#0284c7" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">1</text>
-<text x="74" y="166" font-size="22" fill="#FFFFFF" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">작업 목적으로 제품 유형 정하기</text>
-<rect id="ai-f10-1-shape-6" x="44" y="200" width="380" height="56" rx="12" fill="#FFFFFF" stroke="#8a8272" stroke-width="1.4"/>
-<text x="64" y="236" font-size="20" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">글쓰기, 요약, 분석</text>
-<path id="ai-f10-1-shape-7" d="M424 228 H500" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f101-arrow)"/>
-<rect id="ai-f10-1-shape-8" x="500" y="200" width="416" height="56" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<text x="520" y="236" font-size="20" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">범용 대화형 제품</text>
-<rect id="ai-f10-1-shape-9" x="44" y="266" width="380" height="56" rx="12" fill="#FFFFFF" stroke="#8a8272" stroke-width="1.4"/>
-<text x="64" y="302" font-size="20" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">최신 정보, 출처 확인</text>
-<path id="ai-f10-1-shape-10" d="M424 294 H500" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f101-arrow)"/>
-<rect id="ai-f10-1-shape-11" x="500" y="266" width="416" height="56" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<text x="520" y="302" font-size="20" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">검색 특화 도구</text>
-<rect id="ai-f10-1-shape-12" x="44" y="332" width="380" height="56" rx="12" fill="#FFFFFF" stroke="#8a8272" stroke-width="1.4"/>
-<text x="64" y="368" font-size="20" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">회사 문서, 메일 작업</text>
-<path id="ai-f10-1-shape-13" d="M424 360 H500" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f101-arrow)"/>
-<rect id="ai-f10-1-shape-14" x="500" y="332" width="416" height="56" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<text x="520" y="368" font-size="20" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">업무 도구 내장 도구</text>
-<rect id="ai-f10-1-shape-15" x="44" y="398" width="380" height="56" rx="12" fill="#FFFFFF" stroke="#8a8272" stroke-width="1.4"/>
-<text x="64" y="434" font-size="20" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">코드 작성, 수정</text>
-<path id="ai-f10-1-shape-16" d="M424 426 H500" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f101-arrow)"/>
-<rect id="ai-f10-1-shape-17" x="500" y="398" width="416" height="56" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<text x="520" y="434" font-size="20" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">코딩 도구</text>
-<rect id="ai-f10-1-shape-18" x="44" y="464" width="380" height="56" rx="12" fill="#FFFFFF" stroke="#8a8272" stroke-width="1.4"/>
-<text x="64" y="500" font-size="20" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">이미지, 영상 제작</text>
-<path id="ai-f10-1-shape-19" d="M424 492 H500" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f101-arrow)"/>
-<rect id="ai-f10-1-shape-20" x="500" y="464" width="416" height="56" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<text x="520" y="500" font-size="20" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">이미지 생성, 영상 생성 도구</text>
-<rect id="ai-f10-1-shape-21" x="44" y="530" width="380" height="56" rx="12" fill="#FFFFFF" stroke="#8a8272" stroke-width="1.4"/>
-<text x="64" y="566" font-size="20" fill="#2B2A26" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">자료 기반 질의, 인용 확인</text>
-<path id="ai-f10-1-shape-22" d="M424 558 H500" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f101-arrow)"/>
-<rect id="ai-f10-1-shape-23" x="500" y="530" width="416" height="56" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<text x="520" y="566" font-size="20" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">문서 기반 조사 도구</text>
-<path id="ai-f10-1-shape-24" d="M400 602 V638" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f101-arrow)"/>
-<rect id="ai-f10-1-shape-25" x="200" y="638" width="400" height="104" rx="12" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.4"/>
-<circle id="ai-f10-1-shape-26" cx="228" cy="668" r="16" fill="#0284c7"/>
-<text x="228" y="675" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">2</text>
-<text x="254" y="676" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">데이터 반출 가능 여부</text>
-<text x="220" y="718" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">입력 데이터의 외부 전송 가능 여부</text>
-<path id="ai-f10-1-shape-27" d="M600 690 H660" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f101-arrow)"/>
-<text x="629" y="678" font-size="20" fill="#625D52" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">불가</text>
-<rect id="ai-f10-1-shape-28" x="660" y="638" width="280" height="104" rx="12" fill="#F8F8F6" stroke="#8a8272" stroke-width="1.4"/>
-<text x="680" y="676" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">내부 운영 환경</text>
-<text x="680" y="718" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">검토</text>
-<path id="ai-f10-1-shape-29" d="M400 742 V790" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f101-arrow)"/>
-<text x="412" y="774" font-size="20" fill="#0284c7" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">가능</text>
-<rect id="ai-f10-1-shape-30" x="200" y="790" width="400" height="104" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<circle id="ai-f10-1-shape-31" cx="228" cy="820" r="16" fill="#0284c7"/>
-<text x="228" y="827" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">3</text>
-<text x="254" y="828" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">후보 비교</text>
-<text x="220" y="870" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">선택 기준, 추가 확인 항목 비교</text>
-<path id="ai-f10-1-internal-to-compare" d="M800 742 V842 H600" fill="none" stroke="#0284C7" stroke-width="2.5" marker-end="url(#f101-arrow)"/><text x="680" y="830" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">내부 후보</text><path id="ai-f10-1-accept-edge" d="M310 894 V958" fill="none" stroke="#0284C7" stroke-width="2.5" marker-end="url(#f101-arrow)"/><text id="ai-f10-1-accept-label" x="297" y="934" font-size="20" font-weight="700" fill="#0284C7" text-anchor="end" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">필수 조건 충족</text><path id="ai-f10-1-hold-edge" d="M490 894 V916 H720 V958" fill="none" stroke="#738B96" stroke-width="2.3" stroke-dasharray="7 5" marker-end="url(#f101-hold-marker)"/><text id="ai-f10-1-hold-label" x="707" y="946" font-size="20" font-weight="700" fill="#625D52" text-anchor="end" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">필수 조건 미충족</text><rect id="ai-f10-1-accept-node" x="160" y="958" width="300" height="84" rx="10" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/><path id="ai-f10-1-accept-node-header" d="M170 959 H450 Q459 959 459 968 V995 H161 V968 Q161 959 170 959 Z" fill="#625D52"/><text id="ai-f10-1-accept-node-title" x="310" y="984" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">선택 후보</text><text id="ai-f10-1-accept-node-description" x="310" y="1026" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">요구 충족 후보</text><rect id="ai-f10-1-hold-node" x="570" y="958" width="300" height="84" rx="10" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/><text id="ai-f10-1-hold-title" x="720" y="991" font-size="22" font-weight="700" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">선택 보류</text><text id="ai-f10-1-hold-description" x="720" y="1023" font-size="20" font-weight="400" fill="#625D52" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">충족 후보 없음</text>
-<text x="24" y="1095" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">* 확인 위치와 날짜 기록</text>
-</svg></div><figcaption><b class="caption-number">그림 10-1.</b> 도구 선택 흐름</figcaption></figure>
 <h2 id="tracking">종류별로 확인하는 변화 정보</h2>
 <p>도구의 기능과 정책은 빠르게 변경되므로, 비교에 사용하는 정보는 원문으로 확인한 뒤 비교 결과에 반영합니다. 비교에 사용하는 정보는 제품 변화, 연구 결과, 성능 수치, 도입률 통계의 네 가지로 나눕니다. 종류마다 확인할 곳과 기준이 다릅니다. 이 장의 제품 사례는 집필 시점의 정보를 바탕으로 하며, Gemini Notebook 명칭 변경과 MCP 관련 발표는 2026년 12월 8일 공식 자료로 다시 확인했습니다. 제품별 기능과 정책은 읽는 시점에 달라져 있을 수 있습니다.</p>
 <ul><li><b>제품 변화</b>: 제품 공식 공지와 개발 문서의 변경 기록을 확인합니다.</li><li><b>연구 결과</b>: 논문 원문과 발표 기관을 확인합니다.</li><li><b>성능 수치</b>: 발표 주체가 측정한 값인지, 제삼자가 재현한 값인지 구분합니다.</li><li><b>도입률 통계</b>: 시범 사용과 실제 운영을 구분했는지 확인합니다.</li></ul>
@@ -179,57 +112,57 @@
 <ul><li><b>모델</b>: 다음 행동을 정합니다.</li><li><b>도구</b>: 검색, 파일 조작 같은 작업을 실행합니다.</li><li><b>메모리</b>: 대화 기록과 작업 메모를 담습니다.</li><li><b>루프</b>: 도구 호출, 결과 확인, 다음 행동 결정을 반복합니다.</li><li><b>통제</b>: 권한 제한, 사람 승인, 종료 조건을 정합니다.</li></ul>
 <p>이 장에서는 에이전트의 자율성을 설명하기 위해 개별 실행에 대한 확인 범위와 모델에 위임한 작업 선택 범위를 기준으로 제안, 승인 실행, 범위 자율, 자율 실행의 네 가지로 나눕니다. 제안 단계는 할 일을 제안만 하고, 승인 실행 단계는 지정된 승인자의 허락을 받은 작업만 실행합니다. 범위 자율 단계는 정해진 권한 안에서 스스로 실행하고, 자율 실행 단계는 목표와 사전에 설정된 권한 및 통제 범위 안에서 도구 선택과 실행을 스스로 결정합니다.</p>
 <p>자율성 단계와 AI에 맡기는 방식은 구분 기준이 다릅니다. AI에 맡길 때는 사람의 관여 방식인 자동화와 증강을 선택하고, 도구를 통한 대리 실행의 필요 여부도 정합니다. 반면, 자율성 단계는 에이전트에 도구 실행을 맡기지 않는 제안 단계부터, 사람의 개별 확인 없이 실행할 수 있는 범위를 정하는 단계까지를 구분합니다.</p>
-<p>그림 10-2는 네 단계를 왼쪽에서 오른쪽으로 자율성 순서로 놓고, 위 영역에는 AI가 수행하는 일, 아래 영역에는 각 단계에서 직접 확인하고 결정할 역할을 배치한 것입니다. 맨 아래 칸은 단계와 관계없이 지키는 공통 규칙입니다.</p>
-<figure class="fig diagram" id="fig-10-2"><div class="svg-wrap" role="img" aria-label="맨 위 화살표는 오른쪽으로 갈수록 자율성이 높아짐을 뜻한다. AI가 하는 일 영역에는 1 제안, 2 승인 실행, 3 범위 자율, 4 자율 실행이 왼쪽에서 오른쪽으로 있고, 아래 사람의 역할 영역에는 각각 직접 실행, 단계마다 승인, 권한 설정과 결과 검토, 목표 설정과 사후 감사가 있다. 맨 아래 칸은 모든 단계에서 되돌리기 어려운 작업은 사람이 승인한다는 공통 규칙이다"><svg class="revision-diagram" viewBox="0 0 960 700" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, sans-serif" role="img" aria-label="제안, 승인 실행, 범위 자율, 자율 실행의 네 단계에서 AI와 사람의 역할을 비교합니다. 모든 단계에서 되돌리기 어려운 작업은 사람이 승인합니다.">
+<p>그림 10-1는 네 단계를 왼쪽에서 오른쪽으로 자율성 순서로 놓고, 위 영역에는 AI가 수행하는 일, 아래 영역에는 각 단계에서 직접 확인하고 결정할 역할을 배치한 것입니다. 맨 아래 칸은 단계와 관계없이 지키는 공통 규칙입니다.</p>
+<figure class="fig diagram" id="fig-10-1"><div class="svg-wrap" role="img" aria-label="맨 위 화살표는 오른쪽으로 갈수록 자율성이 높아짐을 뜻한다. AI가 하는 일 영역에는 1 제안, 2 승인 실행, 3 범위 자율, 4 자율 실행이 왼쪽에서 오른쪽으로 있고, 아래 사람의 역할 영역에는 각각 직접 실행, 단계마다 승인, 권한 설정과 결과 검토, 목표 설정과 사후 감사가 있다. 맨 아래 칸은 모든 단계에서 되돌리기 어려운 작업은 사람이 승인한다는 공통 규칙이다"><svg class="revision-diagram" viewBox="0 0 960 700" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, sans-serif" role="img" aria-label="제안, 승인 실행, 범위 자율, 자율 실행의 네 단계에서 AI와 사람의 역할을 비교합니다. 모든 단계에서 되돌리기 어려운 작업은 사람이 승인합니다.">
 <defs>
 <marker id="f81a" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="5" markerHeight="5" orient="auto">
-<path id="ai-f10-2-shape-1" d="M0 0 L10 5 L0 10 z" fill="#0284c7"/>
+<path id="ai-f10-1-shape-1" d="M0 0 L10 5 L0 10 z" fill="#0284c7"/>
 </marker>
 </defs>
-<rect id="ai-f10-2-shape-2" x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
+<rect id="ai-f10-1-shape-2" x="20" y="16" width="920" height="96" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
 <text x="40" y="52" font-size="26" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">자율성이 높아질수록 사람의 확인 방식이 달라집니다</text>
 <text x="40" y="88" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">왼쪽에서 오른쪽으로 갈수록 사람 확인 없이 실행되는 작업이 늘어남</text>
-<path id="ai-f10-2-shape-3" d="M40 142 H916" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f81a)"/>
+<path id="ai-f10-1-shape-3" d="M40 142 H916" fill="none" stroke="#0284c7" stroke-width="2.5" marker-end="url(#f81a)"/>
 <text x="478" y="168" font-size="20" fill="#625D52" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">자율성 높아짐</text>
-<rect id="ai-f10-2-shape-4" x="20" y="188" width="920" height="176" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
-<path id="ai-f10-2-shape-5" d="M20 232 V200 A12 12 0 0 1 32 188 H928 A12 12 0 0 1 940 200 V232 Z" fill="#0284c7"/>
+<rect id="ai-f10-1-shape-4" x="20" y="188" width="920" height="176" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
+<path id="ai-f10-1-shape-5" d="M20 232 V200 A12 12 0 0 1 32 188 H928 A12 12 0 0 1 940 200 V232 Z" fill="#0284c7"/>
 <text x="40" y="218" font-size="22" fill="#FFFFFF" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">AI가 하는 일</text>
-<rect id="ai-f10-2-shape-6" x="20" y="388" width="920" height="128" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
-<path id="ai-f10-2-shape-7" d="M20 432 V400 A12 12 0 0 1 32 388 H928 A12 12 0 0 1 940 400 V432 Z" fill="#0284c7"/>
+<rect id="ai-f10-1-shape-6" x="20" y="388" width="920" height="128" rx="14" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.6"/>
+<path id="ai-f10-1-shape-7" d="M20 432 V400 A12 12 0 0 1 32 388 H928 A12 12 0 0 1 940 400 V432 Z" fill="#0284c7"/>
 <text x="40" y="418" font-size="22" fill="#FFFFFF" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">사람의 역할</text>
-<rect id="ai-f10-2-shape-8" x="40" y="244" width="202" height="104" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<circle id="ai-f10-2-shape-9" cx="68" cy="274" r="16" fill="#0284c7"/>
+<rect id="ai-f10-1-shape-8" x="40" y="244" width="202" height="104" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<circle id="ai-f10-1-shape-9" cx="68" cy="274" r="16" fill="#0284c7"/>
 <text x="68" y="281" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">1</text>
 <text x="92" y="282" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">제안</text>
 <text x="56" y="324" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">할 일 제안</text>
-<rect id="ai-f10-2-shape-10" x="40" y="440" width="202" height="60" rx="12" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.4"/>
+<rect id="ai-f10-1-shape-10" x="40" y="440" width="202" height="60" rx="12" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.4"/>
 <text x="141" y="484" font-size="20" fill="#2B2A26" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">직접 실행</text>
-<rect id="ai-f10-2-shape-11" x="266" y="244" width="202" height="104" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<circle id="ai-f10-2-shape-12" cx="294" cy="274" r="16" fill="#0284c7"/>
+<rect id="ai-f10-1-shape-11" x="266" y="244" width="202" height="104" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<circle id="ai-f10-1-shape-12" cx="294" cy="274" r="16" fill="#0284c7"/>
 <text x="294" y="281" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">2</text>
 <text x="318" y="282" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">승인 실행</text>
 <text x="282" y="324" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">승인한 작업만</text>
-<rect id="ai-f10-2-shape-13" x="266" y="440" width="202" height="60" rx="12" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.4"/>
+<rect id="ai-f10-1-shape-13" x="266" y="440" width="202" height="60" rx="12" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.4"/>
 <text x="367" y="484" font-size="20" fill="#2B2A26" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">단계마다 승인</text>
-<rect id="ai-f10-2-shape-14" x="492" y="244" width="202" height="104" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<circle id="ai-f10-2-shape-15" cx="520" cy="274" r="16" fill="#0284c7"/>
+<rect id="ai-f10-1-shape-14" x="492" y="244" width="202" height="104" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<circle id="ai-f10-1-shape-15" cx="520" cy="274" r="16" fill="#0284c7"/>
 <text x="520" y="281" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">3</text>
 <text x="544" y="282" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">범위 자율</text>
 <text x="508" y="324" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">권한 안에서 실행</text>
-<rect id="ai-f10-2-shape-16" x="492" y="440" width="202" height="60" rx="12" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.4"/>
+<rect id="ai-f10-1-shape-16" x="492" y="440" width="202" height="60" rx="12" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.4"/>
 <text x="593" y="484" font-size="20" fill="#2B2A26" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">권한 설정, 결과 검토</text>
-<rect id="ai-f10-2-shape-17" x="718" y="244" width="202" height="104" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
-<circle id="ai-f10-2-shape-18" cx="746" cy="274" r="16" fill="#0284c7"/>
+<rect id="ai-f10-1-shape-17" x="718" y="244" width="202" height="104" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.4"/>
+<circle id="ai-f10-1-shape-18" cx="746" cy="274" r="16" fill="#0284c7"/>
 <text x="746" y="281" font-size="20" fill="#FFFFFF" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">4</text>
 <text x="770" y="282" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">자율 실행</text>
 <text x="734" y="324" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">목표에 따라 실행</text>
-<rect id="ai-f10-2-shape-19" x="718" y="440" width="202" height="60" rx="12" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.4"/>
+<rect id="ai-f10-1-shape-19" x="718" y="440" width="202" height="60" rx="12" fill="#FFFFFF" stroke="#0284c7" stroke-width="1.4"/>
 <text x="819" y="484" font-size="20" fill="#2B2A26" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">권한 설정, 사후 감사</text>
-<rect id="ai-f10-2-shape-20" x="20" y="540" width="920" height="72" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
+<rect id="ai-f10-1-shape-20" x="20" y="540" width="920" height="72" rx="12" fill="#e0f2fe" stroke="#0284c7" stroke-width="1.6"/>
 <text x="40" y="584" font-size="22" fill="#2B2A26" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">모든 단계 공통: 되돌리기 어려운 작업은 사람이 승인</text>
 <text x="24" y="664" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">* 되돌리기 어려운 작업은 결제, 삭제, 외부 발송처럼 실행 뒤 취소하기 어려운 작업</text>
-</svg></div><figcaption><b class="caption-number">그림 10-2.</b> 에이전트 자율성 단계</figcaption></figure>
-<p>그림 10-2의 단계별 대표 사례는 다음과 같습니다.</p>
+</svg></div><figcaption><b class="caption-number">그림 10-1.</b> 에이전트 자율성 단계</figcaption></figure>
+<p>그림 10-1의 단계별 대표 사례는 다음과 같습니다.</p>
 <ul><li><b>1. 제안</b>: 메일 답장 초안 제시</li><li><b>2. 승인 실행</b>: 코드 수정을 보여 주고 승인받아 저장</li><li><b>3. 범위 자율</b>: 지정 폴더의 문서만 정리</li><li><b>4. 자율 실행</b>: 여러 사이트를 조사해 보고서 작성</li></ul>
 <p>단계가 높을수록 사전에 정한 권한 안에서 개별 승인 절차를 거치지 않고 실행할 수 있는 작업의 범위가 넓어집니다. 따라서 조직은 결제, 삭제, 외부 발송처럼 되돌리기 어려운 작업에 단계와 관계없이 사람의 승인을 둡니다. 이 규칙은 사람의 검토를 에이전트에 적용한 것입니다.</p>
 <p>승인 규칙을 프롬프트에 지시로만 적으면, 외부 자료나 사용자 입력에 포함된 공격 지시인 프롬프트 인젝션(Prompt Injection)으로 인해 모델이 원래 지시와 다른 행동을 선택할 수 있습니다. 그래서 조직은 제품이 제공하는 권한 설정이나 승인 기능으로, 되돌리기 어려운 작업이 사람의 승인 없이는 실행되지 않게 설정합니다.</p>
@@ -268,65 +201,65 @@
 <tr><td>에이전트</td><td>목표와 권한 안에서 모델이 다음 행동 선택</td><td>여러 자료를 탐색하고 필요한 도구를 선택하는 업무</td></tr>
 </tbody></table></div></figure>
 <p>챗봇과 워크플로는 제품과 구현에 따라 도구를 사용할 수 있습니다. 에이전트와 워크플로를 구분할 때는 다음 작업이 미리 정한 경로에 따라 결정되는지, 모델이 목표와 실행 결과를 바탕으로 선택하는지 살펴봅니다. 예를 들어 영수증에서 금액을 추출하고 경비 규정과 대조하여 승인된 전표를 등록하는 업무는 고정 경로와 명확한 검증 조건을 갖는 워크플로부터 검토합니다. 규정이나 추가 증빙을 찾는 범위가 매번 달라진다면 제한된 검색과 판단을 에이전트에 맡길 수 있습니다.</p>
-<p>그림 10-3은 요청에 응답하는 챗봇, 경로를 미리 정하는 워크플로, 결과를 확인하고 다음 행동을 반복해서 결정하는 에이전트의 구조를 비교합니다. 워크플로에서도 검증 실패 시 미리 정한 예외 경로를 따를 수 있습니다. 에이전트는 추가 작업이 필요하고 실행 한도 안에서 허용된 도구만 반복하여 호출합니다.</p>
-<figure class="fig diagram" id="fig-10-3"><div class="svg-wrap"><svg class="revision-diagram" viewBox="0 0 960 730" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, Noto Sans CJK KR, sans-serif" role="img" aria-label="챗봇은 사용자 요청을 받아 모델이 응답합니다. 워크플로는 프로그램이 사전에 정한 경로에 따라 분류하고 검증을 통과하면 기록하며 실패하면 정해진 예외 경로를 따릅니다. 에이전트는 모델이 다음 행동을 결정하고 도구를 호출한 뒤 결과를 받아 반복하며 종료 또는 중단 조건에 도달하면 결과를 제공합니다.">
+<p>그림 10-2은 요청에 응답하는 챗봇, 경로를 미리 정하는 워크플로, 결과를 확인하고 다음 행동을 반복해서 결정하는 에이전트의 구조를 비교합니다. 워크플로에서도 검증 실패 시 미리 정한 예외 경로를 따를 수 있습니다. 에이전트는 추가 작업이 필요하고 실행 한도 안에서 허용된 도구만 반복하여 호출합니다.</p>
+<figure class="fig diagram" id="fig-10-2"><div class="svg-wrap"><svg class="revision-diagram" viewBox="0 0 960 730" xmlns="http://www.w3.org/2000/svg" font-family="Pretendard, Noto Sans CJK KR, sans-serif" role="img" aria-label="챗봇은 사용자 요청을 받아 모델이 응답합니다. 워크플로는 프로그램이 사전에 정한 경로에 따라 분류하고 검증을 통과하면 기록하며 실패하면 정해진 예외 경로를 따릅니다. 에이전트는 모델이 다음 행동을 결정하고 도구를 호출한 뒤 결과를 받아 반복하며 종료 또는 중단 조건에 도달하면 결과를 제공합니다.">
 <defs>
 <marker id="f103compare" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto">
-<path id="ai-f10-3-shape-1" d="M0 0 L10 5 L0 10 Z" fill="#0284C7"/>
+<path id="ai-f10-2-shape-1" d="M0 0 L10 5 L0 10 Z" fill="#0284C7"/>
 </marker>
-<marker id="f103exception" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path id="ai-f10-3-exception-marker" d="M0 0 L10 5 L0 10 Z" fill="#738B96"/></marker>
+<marker id="f103exception" viewBox="0 0 10 10" refX="10" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path id="ai-f10-2-exception-marker" d="M0 0 L10 5 L0 10 Z" fill="#738B96"/></marker>
 </defs>
-<rect id="ai-f10-3-shape-2" x="20" y="16" width="920" height="76" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<rect id="ai-f10-2-shape-2" x="20" y="16" width="920" height="76" rx="10" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <text x="40" y="62" font-size="26" font-weight="700" fill="#2B2A26" text-anchor="start" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">업무의 다음 실행 경로를 정하는 주체가 다릅니다</text>
 <text x="25" y="130" font-size="23" font-weight="700" fill="#036892" text-anchor="start" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">챗봇</text>
-<rect id="ai-f10-3-shape-3" x="170" y="110" width="195" height="78" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<rect id="ai-f10-2-shape-3" x="170" y="110" width="195" height="78" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <text x="267.5" y="142" font-size="23" font-weight="700" fill="#244555" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">사용자</text>
 <text x="267.5" y="172" font-size="21" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">요청</text>
-<path id="ai-f10-3-shape-4" d="M365 149 H430" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
-<rect id="ai-f10-3-shape-5" x="430" y="110" width="195" height="78" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<path id="ai-f10-2-shape-4" d="M365 149 H430" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
+<rect id="ai-f10-2-shape-5" x="430" y="110" width="195" height="78" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
 <text x="527.5" y="142" font-size="23" font-weight="700" fill="#244555" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">모델</text>
 <text x="527.5" y="172" font-size="21" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">응답 생성</text>
-<path id="ai-f10-3-shape-6" d="M625 149 H690" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
-<rect id="ai-f10-3-shape-7" x="690" y="110" width="220" height="78" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path id="ai-f10-2-shape-6" d="M625 149 H690" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
+<rect id="ai-f10-2-shape-7" x="690" y="110" width="220" height="78" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <text x="800" y="142" font-size="23" font-weight="700" fill="#244555" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">사용자</text>
 <text x="800" y="172" font-size="21" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">응답 확인</text>
 <text x="25" y="238" font-size="23" font-weight="700" fill="#036892" text-anchor="start" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">워크플로</text>
-<rect id="ai-f10-3-shape-8" x="170" y="218" width="195" height="78" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<rect id="ai-f10-2-shape-8" x="170" y="218" width="195" height="78" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <text x="267.5" y="250" font-size="23" font-weight="700" fill="#244555" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">분류</text>
 <text x="267.5" y="280" font-size="21" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">정해진 단계</text>
-<path id="ai-f10-3-shape-9" d="M365 257 H430" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
-<rect id="ai-f10-3-shape-10" x="430" y="218" width="195" height="78" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path id="ai-f10-2-shape-9" d="M365 257 H430" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
+<rect id="ai-f10-2-shape-10" x="430" y="218" width="195" height="78" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <text x="527.5" y="250" font-size="23" font-weight="700" fill="#244555" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">검증</text>
 <text x="527.5" y="280" font-size="21" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">조건 확인</text>
-<path id="ai-f10-3-shape-11" d="M625 257 H690" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
-<rect id="ai-f10-3-shape-12" x="690" y="218" width="220" height="78" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path id="ai-f10-2-shape-11" d="M625 257 H690" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
+<rect id="ai-f10-2-shape-12" x="690" y="218" width="220" height="78" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <text x="800" y="250" font-size="23" font-weight="700" fill="#244555" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">기록</text>
 <text x="800" y="280" font-size="21" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">통과 시 실행</text>
-<path id="ai-f10-3-exception-edge" d="M527.5 296 V342" stroke="#738B96" stroke-width="2.3" fill="none" stroke-dasharray="7 5" marker-end="url(#f103exception)"/>
+<path id="ai-f10-2-exception-edge" d="M527.5 296 V342" stroke="#738B96" stroke-width="2.3" fill="none" stroke-dasharray="7 5" marker-end="url(#f103exception)"/>
 <text x="540" y="329" font-size="20" fill="#625D52" font-weight="700" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">검증 실패</text>
-<rect id="ai-f10-3-exception-node" x="430" y="342" width="195" height="66" rx="9" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/>
+<rect id="ai-f10-2-exception-node" x="430" y="342" width="195" height="66" rx="9" fill="#F8FAFC" stroke="#94A3B8" stroke-width="1.6" stroke-dasharray="7 5"/>
 <text x="527.5" y="368" font-size="21" fill="#244555" font-weight="700" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">예외 경로</text>
 <text x="527.5" y="393" font-size="20" fill="#2B2A26" font-weight="400" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">사전 정의 절차</text>
 <text x="25" y="456" font-size="23" font-weight="700" fill="#036892" text-anchor="start" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">에이전트</text>
 <text x="25" y="486" font-size="20" fill="#625D52" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif" font-weight="400">목표 입력</text>
-<path id="ai-f10-3-shape-13" d="M125 475 H170" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
-<rect id="ai-f10-3-shape-14" x="170" y="436" width="195" height="78" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<path id="ai-f10-2-shape-13" d="M125 475 H170" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
+<rect id="ai-f10-2-shape-14" x="170" y="436" width="195" height="78" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
 <text x="267.5" y="468" font-size="23" font-weight="700" fill="#244555" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">모델</text>
 <text x="267.5" y="498" font-size="21" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">행동 판단</text>
-<path id="ai-f10-3-shape-15" d="M365 475 H430" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
-<rect id="ai-f10-3-shape-16" x="430" y="436" width="195" height="78" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
+<path id="ai-f10-2-shape-15" d="M365 475 H430" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
+<rect id="ai-f10-2-shape-16" x="430" y="436" width="195" height="78" rx="9" fill="#FFFFFF" stroke="#0284C7" stroke-width="1.6"/>
 <text x="527.5" y="468" font-size="23" font-weight="700" fill="#244555" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">도구</text>
 <text x="527.5" y="498" font-size="21" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">허용 범위 실행</text>
-<path id="ai-f10-3-shape-17" d="M625 475 H690" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
-<rect id="ai-f10-3-shape-18" x="690" y="436" width="220" height="78" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
+<path id="ai-f10-2-shape-17" d="M625 475 H690" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
+<rect id="ai-f10-2-shape-18" x="690" y="436" width="220" height="78" rx="9" fill="#E0F2FE" stroke="#0284C7" stroke-width="1.6"/>
 <text x="800" y="468" font-size="23" font-weight="700" fill="#244555" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">모델</text>
 <text x="800" y="498" font-size="21" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">결과 확인</text>
-<path id="ai-f10-3-shape-19" d="M750 514 V563 H267 V514" stroke="#738B96" stroke-width="2.3" fill="none" stroke-dasharray="7 5" marker-end="url(#f103compare)"/>
+<path id="ai-f10-2-shape-19" d="M750 514 V563 H267 V514" stroke="#738B96" stroke-width="2.3" fill="none" stroke-dasharray="7 5" marker-end="url(#f103compare)"/>
 <text x="500" y="553" font-size="21" font-weight="400" fill="#625D52" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">추가 작업이 필요하고 실행 한도 안이면 반복</text>
-<path id="ai-f10-3-shape-20" d="M880 514 V600" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
-<text id="ai-f10-3-end-condition" x="868" y="590" font-size="20" font-weight="400" fill="#625D52" text-anchor="end" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">종료 조건 충족 또는 실행 한도 도달</text><rect id="ai-f10-3-shape-21" x="655" y="600" width="255" height="82" rx="10" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/><path id="ai-f10-3-shape-21-header" d="M665 601 H900 Q909 601 909 610 V637 H656 V610 Q656 601 665 601 Z" fill="#625D52"/><text id="ai-f10-3-shape-21-title" x="782.5" y="626" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">종료</text><text id="ai-f10-3-shape-21-description" x="782.5" y="666" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">결과 및 미완료 기록</text>
+<path id="ai-f10-2-shape-20" d="M880 514 V600" stroke="#0284C7" stroke-width="2.3" fill="none" marker-end="url(#f103compare)"/>
+<text id="ai-f10-2-end-condition" x="868" y="590" font-size="20" font-weight="400" fill="#625D52" text-anchor="end" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">종료 조건 충족 또는 실행 한도 도달</text><rect id="ai-f10-2-shape-21" x="655" y="600" width="255" height="82" rx="10" fill="#FFFFFF" stroke="#78716C" stroke-width="1.6"/><path id="ai-f10-2-shape-21-header" d="M665 601 H900 Q909 601 909 610 V637 H656 V610 Q656 601 665 601 Z" fill="#625D52"/><text id="ai-f10-2-shape-21-title" x="782.5" y="626" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">종료</text><text id="ai-f10-2-shape-21-description" x="782.5" y="666" font-size="20" font-weight="400" fill="#2B2A26" text-anchor="middle" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">결과 및 미완료 기록</text>
 <text x="25" y="718" font-size="20" font-weight="400" fill="#625D52" text-anchor="start" font-family="Pretendard, Noto Sans CJK KR, Malgun Gothic, sans-serif">도구 호출 여부와 에이전트 판별 기준 구분, 실행 권한 및 승인 조건 별도 설정</text>
-</svg></div><figcaption><b class="caption-number">그림 10-3.</b> 챗봇, 워크플로, 에이전트의 실행 구조</figcaption></figure>
+</svg></div><figcaption><b class="caption-number">그림 10-2.</b> 챗봇, 워크플로, 에이전트의 실행 구조</figcaption></figure>
 <h2 id="automation-blueprints">세 가지 업무 자동화의 설계 예</h2>
 <p>다음은 고객지원, 뉴스 조사, 경비 처리의 가상 설계입니다. 세 사례 모두 승인된 데이터와 도구를 전제로 하고 외부 발송과 기록 변경의 권한을 구분합니다. 세 업무에서 외부 발송과 기록 변경은 각각 정해진 승인 조건을 충족한 뒤 수행합니다. 승인이 거부되거나 확인할 정보가 부족하면 실행하지 않습니다.</p>
 <h3>고객 문의 분류와 CRM 등록</h3>

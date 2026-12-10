@@ -46,17 +46,17 @@
       "body_id": "ai-f6-1-shape-18"
     }
   ],
-  "fig-10-3": [
+  "fig-10-2": [
     {
       "type": "F3",
-      "body_id": "ai-f10-3-shape-21",
-      "header_id": "ai-f10-3-shape-21-header",
-      "title_id": "ai-f10-3-shape-21-title",
-      "description_id": "ai-f10-3-shape-21-description"
+      "body_id": "ai-f10-2-shape-21",
+      "header_id": "ai-f10-2-shape-21-header",
+      "title_id": "ai-f10-2-shape-21-title",
+      "description_id": "ai-f10-2-shape-21-description"
     },
     {
       "type": "F5",
-      "body_id": "ai-f10-3-exception-node"
+      "body_id": "ai-f10-2-exception-node"
     }
   ],
   "fig-2-2": [
@@ -77,19 +77,6 @@
       "header_id": "ai-f2-2-shape-12-header",
       "title_id": "ai-f2-2-shape-12-title",
       "description_id": "ai-f2-2-shape-12-description"
-    }
-  ],
-  "fig-10-1": [
-    {
-      "type": "F3",
-      "body_id": "ai-f10-1-accept-node",
-      "header_id": "ai-f10-1-accept-node-header",
-      "title_id": "ai-f10-1-accept-node-title",
-      "description_id": "ai-f10-1-accept-node-description"
-    },
-    {
-      "type": "F5",
-      "body_id": "ai-f10-1-hold-node"
     }
   ]
 }
